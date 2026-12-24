@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Monitoring</title><link>https://acethecloud.com/tags/monitoring/</link><description>Recent content in Monitoring on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 09 May 2026 10:20:00 +0530</lastBuildDate><atom:link href="https://acethecloud.com/tags/monitoring/index.xml" rel="self" type="application/rss+xml"/><item><title>Production LLM Systems Tutorial 5: Monitoring and Observability</title><link>https://acethecloud.com/blog/production-llm-systems-monitoring-observability/</link><pubDate>Sat, 09 May 2026 10:20:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-monitoring-observability/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/05-observability-layers.svg" alt="LLM observability layers for system metrics, answer quality, drift, privacy, and request tracing" loading="lazy" /&gt;
 &lt;figcaption&gt;LLM observability needs system health, quality signals, drift detection, privacy controls, and trace correlation.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Layer 1: System observability&lt;span class="hx:absolute hx:-mt-20" id="layer-1-system-observability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="layer-1-system-observability"&gt;Layer 1: System observability&lt;span class="hx:absolute hx:-mt-20" id="layer-1-system-observability"&gt;&lt;/span&gt;
 &lt;a href="#layer-1-system-observability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;System metrics answer: &amp;ldquo;Is the service healthy?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;table&gt;
@@ -97,7 +97,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;That trace tells you what to fix.&lt;/p&gt;
-&lt;h2&gt;Layer 2: Quality observability&lt;span class="hx:absolute hx:-mt-20" id="layer-2-quality-observability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="layer-2-quality-observability"&gt;Layer 2: Quality observability&lt;span class="hx:absolute hx:-mt-20" id="layer-2-quality-observability"&gt;&lt;/span&gt;
 &lt;a href="#layer-2-quality-observability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Quality metrics answer: &amp;ldquo;Is the system useful and safe?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;table&gt;
@@ -139,7 +139,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;LLM-as-judge can help, but do not treat it as truth. Judges have bias. They can prefer longer answers, familiar wording, and their own model family&amp;rsquo;s style. Calibrate judges against human-labeled examples and use pairwise comparisons when subjective quality matters.&lt;/p&gt;
-&lt;h2&gt;Layer 3: Drift observability&lt;span class="hx:absolute hx:-mt-20" id="layer-3-drift-observability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="layer-3-drift-observability"&gt;Layer 3: Drift observability&lt;span class="hx:absolute hx:-mt-20" id="layer-3-drift-observability"&gt;&lt;/span&gt;
 &lt;a href="#layer-3-drift-observability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Drift metrics answer: &amp;ldquo;Is the input or output distribution changing?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Watch:&lt;/p&gt;
 &lt;ul&gt;
@@ -154,7 +154,7 @@ data-copied-label="Copied!"
 &lt;li&gt;cost per task&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Example: if retrieval scores drop after a document migration, the model may still answer fluently, but evidence quality has degraded. That is a RAG incident, even if uptime is perfect.&lt;/p&gt;
-&lt;h2&gt;Trace schema&lt;span class="hx:absolute hx:-mt-20" id="trace-schema"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="trace-schema"&gt;Trace schema&lt;span class="hx:absolute hx:-mt-20" id="trace-schema"&gt;&lt;/span&gt;
 &lt;a href="#trace-schema" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use one trace per user request and child spans for each operation:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;trace: request_id=req_123
@@ -209,7 +209,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2&gt;Privacy rules&lt;span class="hx:absolute hx:-mt-20" id="privacy-rules"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="privacy-rules"&gt;Privacy rules&lt;span class="hx:absolute hx:-mt-20" id="privacy-rules"&gt;&lt;/span&gt;
 &lt;a href="#privacy-rules" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Prompt and response capture is sensitive. Before storing traces:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;redact PII&lt;/li&gt;
@@ -220,7 +220,7 @@ data-copied-label="Copied!"
 &lt;li&gt;avoid logging secrets in tool arguments&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;For high-risk domains, store structured summaries and references instead of raw prompts by default.&lt;/p&gt;
-&lt;h2&gt;Alerting&lt;span class="hx:absolute hx:-mt-20" id="alerting"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="alerting"&gt;Alerting&lt;span class="hx:absolute hx:-mt-20" id="alerting"&gt;&lt;/span&gt;
 &lt;a href="#alerting" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Useful alerts are tied to user impact:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -257,14 +257,14 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Do not alert on every odd model answer. Use sampling, eval thresholds, and aggregate trends.&lt;/p&gt;
-&lt;h2&gt;Tooling&lt;span class="hx:absolute hx:-mt-20" id="tooling"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tooling"&gt;Tooling&lt;span class="hx:absolute hx:-mt-20" id="tooling"&gt;&lt;/span&gt;
 &lt;a href="#tooling" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Common tools include Langfuse, LangSmith, Arize Phoenix, Helicone, Weights &amp;amp; Biases, and OpenTelemetry-based pipelines. The exact vendor matters less than the trace model. If your trace does not show retrieval, prompt version, model route, tool calls, token usage, and cost, you will still be debugging blind.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;OpenTelemetry, &amp;ldquo;Semantic conventions for generative AI systems&amp;rdquo;: &lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/"target="_blank" rel="noopener"&gt;https://opentelemetry.io/docs/specs/semconv/gen-ai/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Langfuse, &amp;ldquo;LLM Observability and Application Tracing&amp;rdquo;: &lt;a href="https://langfuse.com/docs/observability/overview"target="_blank" rel="noopener"&gt;https://langfuse.com/docs/observability/overview&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Arize Phoenix documentation: &lt;a href="https://arize.com/docs/phoenix"target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Helicone documentation: &lt;a href="https://docs.helicone.ai/getting-started/platform-overview"target="_blank" rel="noopener"&gt;https://docs.helicone.ai/getting-started/platform-overview&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenTelemetry, &amp;ldquo;Semantic conventions for generative AI systems&amp;rdquo;: &lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener"&gt;https://opentelemetry.io/docs/specs/semconv/gen-ai/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Langfuse, &amp;ldquo;LLM Observability and Application Tracing&amp;rdquo;: &lt;a href="https://langfuse.com/docs/observability/overview" target="_blank" rel="noopener"&gt;https://langfuse.com/docs/observability/overview&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Arize Phoenix documentation: &lt;a href="https://arize.com/docs/phoenix" target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Helicone documentation: &lt;a href="https://docs.helicone.ai/getting-started/platform-overview" target="_blank" rel="noopener"&gt;https://docs.helicone.ai/getting-started/platform-overview&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Your Token Bill Has a Leak: Cost Monitoring for Hidden LLM Waste</title><link>https://acethecloud.com/blog/cost-monitoring-hidden-token-leaks/</link><pubDate>Wed, 06 May 2026 09:20:00 +0530</pubDate><guid>https://acethecloud.com/blog/cost-monitoring-hidden-token-leaks/</guid><description>
 &lt;p&gt;LLM cost leaks rarely announce themselves.&lt;/p&gt;
 &lt;p&gt;They hide in places that feel harmless:&lt;/p&gt;
@@ -279,7 +279,7 @@ data-copied-label="Copied!"
 &lt;li&gt;&amp;ldquo;temporary&amp;rdquo; debug context that became permanent&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The bill arrives later. It is always on time.&lt;/p&gt;
-&lt;h2&gt;Start with token accounting, not vibes&lt;span class="hx:absolute hx:-mt-20" id="start-with-token-accounting-not-vibes"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="start-with-token-accounting-not-vibes"&gt;Start with token accounting, not vibes&lt;span class="hx:absolute hx:-mt-20" id="start-with-token-accounting-not-vibes"&gt;&lt;/span&gt;
 &lt;a href="#start-with-token-accounting-not-vibes" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every request should produce a usage record:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -347,7 +347,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;A cost dashboard that ignores hidden work will make the wrong team look innocent.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Hidden leak 1: schema bloat&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-1-schema-bloat"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-1-schema-bloat"&gt;Hidden leak 1: schema bloat&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-1-schema-bloat"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-1-schema-bloat" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Tool schemas are useful. They are also repetitive. A large agent with dozens of tools can send thousands of schema tokens per request.&lt;/p&gt;
 &lt;p&gt;Mitigations:&lt;/p&gt;
 &lt;ul&gt;
@@ -358,7 +358,7 @@ data-copied-label="Copied!"
 &lt;li&gt;measure schema tokens separately&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If the tool list grows every sprint, your token bill is doing product management without permission.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 2: RAG over-retrieval&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-2-rag-over-retrieval"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-2-rag-over-retrieval"&gt;Hidden leak 2: RAG over-retrieval&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-2-rag-over-retrieval"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-2-rag-over-retrieval" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;RAG systems love stuffing context. The model may use three paragraphs while the prompt carries twenty.&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;ul&gt;
@@ -370,7 +370,7 @@ data-copied-label="Copied!"
 &lt;li&gt;per-source token cost&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If a chunk never supports an answer, it should not keep getting invited to dinner.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 3: retries and fallbacks&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-3-retries-and-fallbacks"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-3-retries-and-fallbacks"&gt;Hidden leak 3: retries and fallbacks&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-3-retries-and-fallbacks"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-3-retries-and-fallbacks" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Retries are necessary. Blind retries are expensive.&lt;/p&gt;
 &lt;p&gt;Record:&lt;/p&gt;
 &lt;ul&gt;
@@ -382,7 +382,7 @@ data-copied-label="Copied!"
 &lt;li&gt;user-visible success&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;A retry after a malformed JSON output is different from a retry after a timeout. One may need constrained decoding. The other may need queue control.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 4: agents that do not stop&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-4-agents-that-do-not-stop"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-4-agents-that-do-not-stop"&gt;Hidden leak 4: agents that do not stop&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-4-agents-that-do-not-stop"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-4-agents-that-do-not-stop" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Agents can burn tokens in tool loops:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;search -&amp;gt; summarize -&amp;gt; search again -&amp;gt; summarize again -&amp;gt; rethink -&amp;gt; search&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -407,7 +407,7 @@ data-copied-label="Copied!"
 &lt;li&gt;max repeated tool/action pairs&lt;/li&gt;
 &lt;li&gt;no-progress detector&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;Hidden leak 5: cancellation that does not propagate&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;Hidden leak 5: cancellation that does not propagate&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-5-cancellation-that-does-not-propagate" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;If the user closes the tab, the backend should stop generating. If the stream disconnects and the GPU keeps decoding for 30 seconds, those tokens are pure waste.&lt;/p&gt;
 &lt;p&gt;Every streaming system needs:&lt;/p&gt;
 &lt;ul&gt;
@@ -417,7 +417,7 @@ data-copied-label="Copied!"
 &lt;li&gt;aborted stream metrics&lt;/li&gt;
 &lt;li&gt;cleanup for held KV cache and queue slots&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;Cost dashboard that actually helps&lt;span class="hx:absolute hx:-mt-20" id="cost-dashboard-that-actually-helps"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="cost-dashboard-that-actually-helps"&gt;Cost dashboard that actually helps&lt;span class="hx:absolute hx:-mt-20" id="cost-dashboard-that-actually-helps"&gt;&lt;/span&gt;
 &lt;a href="#cost-dashboard-that-actually-helps" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;At minimum:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -489,7 +489,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;Use real numbers from your stack. The categories are the point; the sample values are placeholders.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Budget controls&lt;span class="hx:absolute hx:-mt-20" id="budget-controls"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="budget-controls"&gt;Budget controls&lt;span class="hx:absolute hx:-mt-20" id="budget-controls"&gt;&lt;/span&gt;
 &lt;a href="#budget-controls" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dashboards are not enough. Add controls:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;per-tenant daily and monthly budgets&lt;/li&gt;
@@ -531,7 +531,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2&gt;The metric to optimize&lt;span class="hx:absolute hx:-mt-20" id="the-metric-to-optimize"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-metric-to-optimize"&gt;The metric to optimize&lt;span class="hx:absolute hx:-mt-20" id="the-metric-to-optimize"&gt;&lt;/span&gt;
 &lt;a href="#the-metric-to-optimize" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Do not optimize for lowest token count. Optimize for:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cost per successful task inside SLO&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -548,21 +548,21 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;Sometimes a longer prompt prevents a retry. Sometimes a bigger model avoids escalation. Sometimes a semantic cache hit is safe and saves everything. Sometimes cutting context makes the answer cheap and wrong.&lt;/p&gt;
 &lt;p&gt;Cost monitoring should help engineering make those tradeoffs consciously.&lt;/p&gt;
-&lt;h2&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-worth-reading"&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
 &lt;a href="#sources-worth-reading" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://platform.openai.com/docs/api-reference"target="_blank" rel="noopener"&gt;OpenAI usage and token details&lt;/a&gt; for request usage fields such as cached and reasoning tokens.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://cookbook.openai.com/examples/completions_usage_api"target="_blank" rel="noopener"&gt;OpenAI Usage API cookbook&lt;/a&gt; for organization-level usage analysis.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/"target="_blank" rel="noopener"&gt;OpenTelemetry GenAI semantic conventions&lt;/a&gt; for tracing generative AI requests.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.litellm.ai/docs/proxy/spend_tracking"target="_blank" rel="noopener"&gt;LiteLLM spend tracking&lt;/a&gt; for practical multi-provider cost controls.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://platform.openai.com/docs/api-reference" target="_blank" rel="noopener"&gt;OpenAI usage and token details&lt;/a&gt; for request usage fields such as cached and reasoning tokens.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://cookbook.openai.com/examples/completions_usage_api" target="_blank" rel="noopener"&gt;OpenAI Usage API cookbook&lt;/a&gt; for organization-level usage analysis.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener"&gt;OpenTelemetry GenAI semantic conventions&lt;/a&gt; for tracing generative AI requests.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.litellm.ai/docs/proxy/spend_tracking" target="_blank" rel="noopener"&gt;LiteLLM spend tracking&lt;/a&gt; for practical multi-provider cost controls.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>From Black Box to Glass Box: Using Explainable AI and Model Monitoring to Improve AI Performance and Transparency 💪🏻</title><link>https://acethecloud.com/blog/explainable-ai/</link><pubDate>Fri, 16 Dec 2022 18:18:07 +0600</pubDate><guid>https://acethecloud.com/blog/explainable-ai/</guid><description>
-&lt;h3&gt;Background&lt;span class="hx:absolute hx:-mt-20" id="background"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="background"&gt;Background&lt;span class="hx:absolute hx:-mt-20" id="background"&gt;&lt;/span&gt;
 &lt;a href="#background" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Artificial intelligence (AI) has the potential to revolutionize many industries and transform the way we live and work. However, as AI systems become more complex and sophisticated, it can be challenging to understand how they are making decisions and why they are making those decisions. This lack of transparency can be a significant barrier to the adoption of AI, as it can make it difficult for organizations to trust and rely on these systems.&lt;/p&gt;
 &lt;p&gt;Enter explainable AI (XAI), a set of techniques and technologies that help make AI systems more transparent and interpretable. XAI techniques allow users to understand how an AI system is making decisions and why it is making those decisions, which can help organizations build trust in their AI systems and make more informed decisions about how to use them.&lt;/p&gt;
 &lt;p&gt;In addition to &lt;strong&gt;XAI&lt;/strong&gt;, another key tool for improving AI performance and transparency is &lt;strong&gt;Model Monitoring&lt;/strong&gt;. Model monitoring is the process of monitoring the performance and accuracy of machine learning models over time. It helps organizations ensure that their models are performing as expected and delivering accurate results, and can help identify areas where models are underperforming or experiencing drift.&lt;/p&gt;
 &lt;p&gt;By combining XAI techniques with model monitoring, organizations can turn their AI systems from &amp;ldquo;black boxes&amp;rdquo; into &amp;ldquo;glass boxes,&amp;rdquo; giving them a deeper understanding of how their models are functioning and how they can be improved. Here are some key benefits of using XAI and model monitoring together:&lt;/p&gt;
 &lt;p&gt;There is a strong relationship between &lt;strong&gt;Explainable AI and Model Monitoring&lt;/strong&gt;, as both are concerned with understanding and improving the performance and accuracy of AI systems. Explainable AI techniques can help organizations understand how their models are making decisions, while model monitoring can help them track the performance and accuracy of those models over time.&lt;/p&gt;
 &lt;p&gt;By combining explainable AI techniques with model monitoring, organizations can gain a deeper understanding of how their models are functioning and how they can be improved. For example, they can use explainable AI techniques to identify areas where their models are making decisions that are hard to interpret, and then use model monitoring to track the performance and accuracy of those models over time to see if those decisions are impacting their overall performance.&lt;/p&gt;
-&lt;h3&gt;Model Monitoring&lt;span class="hx:absolute hx:-mt-20" id="model-monitoring"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="model-monitoring"&gt;Model Monitoring&lt;span class="hx:absolute hx:-mt-20" id="model-monitoring"&gt;&lt;/span&gt;
 &lt;a href="#model-monitoring" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;img src="https://acethecloud.com/images/blog/modelmonitoring.png" alt="model monitoring" loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;Model monitoring is the process of monitoring the performance and accuracy of machine learning models over time. It is an important aspect of machine learning operations (MLOps) and helps organizations ensure that their models are performing as expected and delivering accurate results.&lt;/p&gt;
 &lt;p&gt;There are several cost benefits of model monitoring, including:&lt;/p&gt;
@@ -583,7 +583,7 @@ data-copied-label="Copied!"
 &lt;/ol&gt;
 &lt;p&gt;By monitoring the performance of your models, you can identify when they are not being used as much as they could be and take steps to increase their usage. This can help you get more value from your models and increase the ROI of your machine learning investments.&lt;/p&gt;
 &lt;p&gt;Overall, model monitoring can help organizations improve the performance and accuracy of their models, reduce the cost of model maintenance, and increase the usage and ROI of their machine learning investments.&lt;/p&gt;
-&lt;h3&gt;Short Case Study&lt;span class="hx:absolute hx:-mt-20" id="short-case-study"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="short-case-study"&gt;Short Case Study&lt;span class="hx:absolute hx:-mt-20" id="short-case-study"&gt;&lt;/span&gt;
 &lt;a href="#short-case-study" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;Company: ABC Healthcare&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Problem:&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;ABC Healthcare is a healthcare provider that uses machine learning models to predict patient outcomes and make recommendations for treatment. However, the models are often complex and difficult to understand, making it difficult for doctors and patients to trust the recommendations.&lt;/p&gt;
@@ -592,7 +592,7 @@ data-copied-label="Copied!"
 &lt;p&gt;&lt;strong&gt;Result:&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;By implementing XAI techniques, ABC Healthcare was able to improve the trust and confidence of its doctors and patients in the recommendations made by its machine learning models. This helped to improve patient outcomes and satisfaction, as well as to increase the overall effectiveness of the company&amp;rsquo;s healthcare services.&lt;/p&gt;
 &lt;p&gt;This is just one example of how Explainable AI can be used in a real-world setting. Many other companies across a wide range of industries are also using XAI to improve the transparency and accountability of their AI systems.&lt;/p&gt;
-&lt;h4&gt;Companies Focussing on Explainable AI&lt;span class="hx:absolute hx:-mt-20" id="companies-focussing-on-explainable-ai"&gt;&lt;/span&gt;
+&lt;h4 data-hextra-search-id="companies-focussing-on-explainable-ai"&gt;Companies Focussing on Explainable AI&lt;span class="hx:absolute hx:-mt-20" id="companies-focussing-on-explainable-ai"&gt;&lt;/span&gt;
 &lt;a href="#companies-focussing-on-explainable-ai" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Many companies are focusing on XAI in order to improve the transparency and accountability of their AI systems, as well as to better understand how these systems work and how they can be improved. Here are a few examples of companies that are focusing on XAI:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;Google:&lt;/strong&gt;&lt;/li&gt;

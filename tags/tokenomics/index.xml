@@ -16,7 +16,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;That sentence is less glamorous, but it buys the GPUs.&lt;/p&gt;
 &lt;p&gt;Welcome to tokenomics for engineers.&lt;/p&gt;
-&lt;h2&gt;Start with useful tokens&lt;span class="hx:absolute hx:-mt-20" id="start-with-useful-tokens"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="start-with-useful-tokens"&gt;Start with useful tokens&lt;span class="hx:absolute hx:-mt-20" id="start-with-useful-tokens"&gt;&lt;/span&gt;
 &lt;a href="#start-with-useful-tokens" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Not all tokens are equal. A streamed answer token that reaches a user inside the latency SLO is useful. A token generated after the client disconnected is confetti. A token from a failed retry may be necessary, but it is not free. Draft tokens in speculative decoding may help, but you should count them differently from accepted output tokens.&lt;/p&gt;
 &lt;p&gt;The first rule: define the unit.&lt;/p&gt;
 &lt;p&gt;For production systems, I like:&lt;/p&gt;
@@ -59,7 +59,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;If the metric ignores quality or latency, it is not tokenomics. It is a treadmill with a GPU attached.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Measure the latency envelope&lt;span class="hx:absolute hx:-mt-20" id="measure-the-latency-envelope"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="measure-the-latency-envelope"&gt;Measure the latency envelope&lt;span class="hx:absolute hx:-mt-20" id="measure-the-latency-envelope"&gt;&lt;/span&gt;
 &lt;a href="#measure-the-latency-envelope" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;MLCommons uses tokens per second for LLM throughput because requests vary widely in input and output length. It also calls out latency metrics like TTFT and TPOT because raw throughput without interactivity is not enough.&lt;/p&gt;
 &lt;p&gt;That distinction matters. A batch system may maximize total tokens per second. A chat system must protect time to first token and time between tokens. A coding agent may tolerate slower first token if the overall task completes reliably. A voice assistant has almost no patience at all.&lt;/p&gt;
 &lt;p&gt;Your cost metric should include the SLO:&lt;/p&gt;
@@ -77,7 +77,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Otherwise you will accidentally optimize for a system that is cheap because users leave.&lt;/p&gt;
-&lt;h2&gt;Utilization is not the same as value&lt;span class="hx:absolute hx:-mt-20" id="utilization-is-not-the-same-as-value"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="utilization-is-not-the-same-as-value"&gt;Utilization is not the same as value&lt;span class="hx:absolute hx:-mt-20" id="utilization-is-not-the-same-as-value"&gt;&lt;/span&gt;
 &lt;a href="#utilization-is-not-the-same-as-value" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;GPU utilization is useful, but it is not the business metric. A GPU can be busy generating low-priority retries while interactive users wait. It can be busy recomputing prefixes that should have been cached. It can be busy serving a model variant that misses quality targets and triggers downstream rework.&lt;/p&gt;
 &lt;p&gt;The better ladder is:&lt;/p&gt;
 &lt;ol&gt;
@@ -88,12 +88,12 @@ data-copied-label="Copied!"
 &lt;li&gt;Is the cost per accepted outcome improving?&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Step one is infrastructure. Step five is economics.&lt;/p&gt;
-&lt;h2&gt;Where NVIDIA&amp;rsquo;s story is strong&lt;span class="hx:absolute hx:-mt-20" id="where-nvidias-story-is-strong"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="where-nvidias-story-is-strong"&gt;Where NVIDIA&amp;rsquo;s story is strong&lt;span class="hx:absolute hx:-mt-20" id="where-nvidias-story-is-strong"&gt;&lt;/span&gt;
 &lt;a href="#where-nvidias-story-is-strong" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;NVIDIA talks about cost per token a lot, and for once I think the framing is right. The reason is that inference economics are not only a chip benchmark. They are a full-stack optimization problem.&lt;/p&gt;
 &lt;p&gt;On the hardware side, H200 increased memory capacity and bandwidth over H100, which matters for large models and cache-heavy serving. Blackwell adds new precision options such as NVFP4 and a much larger scale-up fabric in GB200/GB300 NVL72-style systems. On the software side, TensorRT-LLM, vLLM, SGLang, NIM, and Dynamo all affect the realized cost per token. MLPerf results have shown continued gains from both hardware and software improvements, and NVIDIA&amp;rsquo;s own submissions are strongest when you look at the platform rather than a single component.&lt;/p&gt;
 &lt;p&gt;The important caveat: never copy a vendor benchmark into your financial model without translating it into your workload. Sequence length, batch shape, output length, model architecture, quality target, and interactivity change everything.&lt;/p&gt;
 &lt;p&gt;This is not cynicism. This is engineering hygiene.&lt;/p&gt;
-&lt;h2&gt;The actual formula&lt;span class="hx:absolute hx:-mt-20" id="the-actual-formula"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-actual-formula"&gt;The actual formula&lt;span class="hx:absolute hx:-mt-20" id="the-actual-formula"&gt;&lt;/span&gt;
 &lt;a href="#the-actual-formula" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For a first-pass model:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cost per useful token =
@@ -147,7 +147,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;The cheapest token is not the one generated fastest. It is the one that solves the user problem inside the SLO.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;A small worked example&lt;span class="hx:absolute hx:-mt-20" id="a-small-worked-example"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-small-worked-example"&gt;A small worked example&lt;span class="hx:absolute hx:-mt-20" id="a-small-worked-example"&gt;&lt;/span&gt;
 &lt;a href="#a-small-worked-example" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Imagine two deployments:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -178,14 +178,14 @@ data-copied-label="Copied!"
 &lt;/table&gt;
 &lt;p&gt;Deployment A wins the benchmark screenshot. Deployment B wins the business. It delivers fewer raw tokens, but more useful tokens because fewer responses miss latency or quality gates.&lt;/p&gt;
 &lt;p&gt;That is why cost per useful token is a better steering metric. It punishes systems that look fast while creating waste somewhere else.&lt;/p&gt;
-&lt;h2&gt;Common traps&lt;span class="hx:absolute hx:-mt-20" id="common-traps"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="common-traps"&gt;Common traps&lt;span class="hx:absolute hx:-mt-20" id="common-traps"&gt;&lt;/span&gt;
 &lt;a href="#common-traps" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Benchmarking only offline throughput.&lt;/strong&gt; Useful for capacity planning, incomplete for interactive products.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Ignoring input tokens.&lt;/strong&gt; Retrieval and agent systems often spend most of their money reading context before generating anything.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Counting canceled tokens.&lt;/strong&gt; If the client disconnects and the backend keeps generating, your accounting should shame the system a little.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Treating all models as interchangeable.&lt;/strong&gt; A cheaper model that causes retries, escalations, or wrong answers may be expensive.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Forgetting cache hit rate.&lt;/strong&gt; Prefix caching can turn a painful repeated prompt into a cheap incremental request.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Assuming utilization equals efficiency.&lt;/strong&gt; A full queue can mean efficiency. It can also mean users are waiting in a hallway.&lt;/p&gt;
-&lt;h2&gt;A dashboard I would trust&lt;span class="hx:absolute hx:-mt-20" id="a-dashboard-i-would-trust"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-dashboard-i-would-trust"&gt;A dashboard I would trust&lt;span class="hx:absolute hx:-mt-20" id="a-dashboard-i-would-trust"&gt;&lt;/span&gt;
 &lt;a href="#a-dashboard-i-would-trust" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;At minimum:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;input tokens/sec and output tokens/sec&lt;/li&gt;
@@ -201,15 +201,15 @@ data-copied-label="Copied!"
 &lt;/ul&gt;
 &lt;p&gt;Then add a weekly review: which optimization actually moved cost per useful token? Quantization, batching, routing, cache retention, model choice, hardware, or prompt shape?&lt;/p&gt;
 &lt;p&gt;That review is where engineering stops being benchmark tourism and becomes infrastructure strategy.&lt;/p&gt;
-&lt;h2&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="closing"&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
 &lt;a href="#closing" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Tokens per second still matters. Please do not throw it away. Just stop worshipping it alone.&lt;/p&gt;
 &lt;p&gt;The grown-up metric is cost per useful token under latency and quality constraints. NVIDIA&amp;rsquo;s platform story is compelling because it attacks that metric from many sides: hardware, memory bandwidth, precision, kernels, deployment packaging, and distributed serving. But the metric only becomes real when you measure it on your workload.&lt;/p&gt;
 &lt;p&gt;The spreadsheet is allowed back in the meeting now. It just has to bring better columns.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;MLCommons on LLM throughput and latency metrics: &lt;a href="https://mlcommons.org/2024/03/mlperf-llama2-70b/"target="_blank" rel="noopener"&gt;Llama 2 70B benchmark note&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NVIDIA H200 and TensorRT-LLM MLPerf results: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/"target="_blank" rel="noopener"&gt;NVIDIA blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NVIDIA Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/"target="_blank" rel="noopener"&gt;technical blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NVIDIA inference economics framing: &lt;a href="https://blogs.nvidia.com/blog/ai-inference-economics/"target="_blank" rel="noopener"&gt;How the Economics of Inference Can Maximize AI Value&lt;/a&gt; and &lt;a href="https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories/"target="_blank" rel="noopener"&gt;Rethinking AI TCO&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NIM deployment and engine support: &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/"target="_blank" rel="noopener"&gt;NVIDIA NIM overview&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;MLCommons on LLM throughput and latency metrics: &lt;a href="https://mlcommons.org/2024/03/mlperf-llama2-70b/" target="_blank" rel="noopener"&gt;Llama 2 70B benchmark note&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NVIDIA H200 and TensorRT-LLM MLPerf results: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/" target="_blank" rel="noopener"&gt;NVIDIA blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NVIDIA Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/" target="_blank" rel="noopener"&gt;technical blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NVIDIA inference economics framing: &lt;a href="https://blogs.nvidia.com/blog/ai-inference-economics/" target="_blank" rel="noopener"&gt;How the Economics of Inference Can Maximize AI Value&lt;/a&gt; and &lt;a href="https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories/" target="_blank" rel="noopener"&gt;Rethinking AI TCO&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NIM deployment and engine support: &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/" target="_blank" rel="noopener"&gt;NVIDIA NIM overview&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Evaluation</title><link>https://acethecloud.com/tags/evaluation/</link><description>Recent content in Evaluation on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 09 May 2026 10:10:00 +0530</lastBuildDate><atom:link href="https://acethecloud.com/tags/evaluation/index.xml" rel="self" type="application/rss+xml"/><item><title>Production LLM Systems Tutorial 6: Evaluation and A/B Testing</title><link>https://acethecloud.com/blog/production-llm-systems-evaluation-ab-testing/</link><pubDate>Sat, 09 May 2026 10:10:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-evaluation-ab-testing/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/06-evaluation-release-loop.svg" alt="LLM evaluation and release loop from change to golden set, offline evaluation, CI gate, canary, online experiment, and feedback store" loading="lazy" /&gt;
 &lt;figcaption&gt;Evaluation turns LLM changes into a measured release process.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Step 1: Split evals by layer&lt;span class="hx:absolute hx:-mt-20" id="step-1-split-evals-by-layer"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-1-split-evals-by-layer"&gt;Step 1: Split evals by layer&lt;span class="hx:absolute hx:-mt-20" id="step-1-split-evals-by-layer"&gt;&lt;/span&gt;
 &lt;a href="#step-1-split-evals-by-layer" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Do not grade only the final answer. Break the system into layers:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -56,7 +56,7 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;If final-answer quality drops, layer-specific evals tell you where to look.&lt;/p&gt;
-&lt;h2&gt;Step 2: Build a golden set&lt;span class="hx:absolute hx:-mt-20" id="step-2-build-a-golden-set"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-2-build-a-golden-set"&gt;Step 2: Build a golden set&lt;span class="hx:absolute hx:-mt-20" id="step-2-build-a-golden-set"&gt;&lt;/span&gt;
 &lt;a href="#step-2-build-a-golden-set" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A golden set is a curated dataset of tasks with expected behavior.&lt;/p&gt;
 &lt;p&gt;For a RAG system, each row can include:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -86,7 +86,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Golden sets should include normal cases, edge cases, adversarial inputs, stale-document cases, and examples where the correct behavior is refusal or escalation.&lt;/p&gt;
-&lt;h2&gt;Step 3: Use LLM judges carefully&lt;span class="hx:absolute hx:-mt-20" id="step-3-use-llm-judges-carefully"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-3-use-llm-judges-carefully"&gt;Step 3: Use LLM judges carefully&lt;span class="hx:absolute hx:-mt-20" id="step-3-use-llm-judges-carefully"&gt;&lt;/span&gt;
 &lt;a href="#step-3-use-llm-judges-carefully" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;LLM-as-judge is useful, especially for semantic quality, but it is not neutral.&lt;/p&gt;
 &lt;p&gt;Common judge biases:&lt;/p&gt;
 &lt;ul&gt;
@@ -109,7 +109,7 @@ data-copied-label="Copied!"
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/06-judge-calibration.svg" alt="LLM judge calibration process with human labels, judge prompt, bias checks, agreement measurement, and pairwise preference" loading="lazy" /&gt;
 &lt;figcaption&gt;LLM judges are measurement instruments. Calibrate them against human labels and known bias modes.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Step 4: Use RAG-specific metrics&lt;span class="hx:absolute hx:-mt-20" id="step-4-use-rag-specific-metrics"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-4-use-rag-specific-metrics"&gt;Step 4: Use RAG-specific metrics&lt;span class="hx:absolute hx:-mt-20" id="step-4-use-rag-specific-metrics"&gt;&lt;/span&gt;
 &lt;a href="#step-4-use-rag-specific-metrics" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For RAG, use retrieval and grounding metrics:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -142,7 +142,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;RAGAS popularized several of these metric families. Use them as smoke detectors, not final truth. A low faithfulness score should trigger investigation. A high score should not bypass human review for high-risk domains.&lt;/p&gt;
-&lt;h2&gt;Step 5: Put evals in CI&lt;span class="hx:absolute hx:-mt-20" id="step-5-put-evals-in-ci"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-5-put-evals-in-ci"&gt;Step 5: Put evals in CI&lt;span class="hx:absolute hx:-mt-20" id="step-5-put-evals-in-ci"&gt;&lt;/span&gt;
 &lt;a href="#step-5-put-evals-in-ci" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every prompt, retrieval, routing, and model change should run evals before deployment.&lt;/p&gt;
 &lt;p&gt;Minimum release gate:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -175,7 +175,7 @@ data-copied-label="Copied!"
 &lt;li&gt;judge model version&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If you cannot reproduce an eval, you cannot trust the release decision.&lt;/p&gt;
-&lt;h2&gt;Step 6: Move from shadow to canary&lt;span class="hx:absolute hx:-mt-20" id="step-6-move-from-shadow-to-canary"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-6-move-from-shadow-to-canary"&gt;Step 6: Move from shadow to canary&lt;span class="hx:absolute hx:-mt-20" id="step-6-move-from-shadow-to-canary"&gt;&lt;/span&gt;
 &lt;a href="#step-6-move-from-shadow-to-canary" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Online rollout should be staged:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Shadow traffic: run new route silently, do not show output.&lt;/li&gt;
@@ -185,7 +185,7 @@ data-copied-label="Copied!"
 &lt;li&gt;Full rollout: keep rollback path.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;LLM output variance is high. Small samples lie. Use larger sample sizes than you would expect for deterministic software changes, and segment by task type. A prompt may improve summarization while hurting tool calling.&lt;/p&gt;
-&lt;h2&gt;Step 7: Measure cost and quality together&lt;span class="hx:absolute hx:-mt-20" id="step-7-measure-cost-and-quality-together"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-7-measure-cost-and-quality-together"&gt;Step 7: Measure cost and quality together&lt;span class="hx:absolute hx:-mt-20" id="step-7-measure-cost-and-quality-together"&gt;&lt;/span&gt;
 &lt;a href="#step-7-measure-cost-and-quality-together" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A cheaper route that reduces task completion is not cheaper. Track:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;cost per request&lt;/li&gt;
@@ -228,7 +228,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;The router may be the best system even if it is not the cheapest request.&lt;/p&gt;
-&lt;h2&gt;Step 8: Keep human review in the loop&lt;span class="hx:absolute hx:-mt-20" id="step-8-keep-human-review-in-the-loop"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-8-keep-human-review-in-the-loop"&gt;Step 8: Keep human review in the loop&lt;span class="hx:absolute hx:-mt-20" id="step-8-keep-human-review-in-the-loop"&gt;&lt;/span&gt;
 &lt;a href="#step-8-keep-human-review-in-the-loop" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Human review is how evals improve. Review samples where:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;judges disagree&lt;/li&gt;
@@ -238,12 +238,12 @@ data-copied-label="Copied!"
 &lt;li&gt;a new route changes behavior&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Feed reviewed examples back into the golden set. Your eval set should grow from production reality, not only from synthetic examples.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;Ragas metrics documentation: &lt;a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"target="_blank" rel="noopener"&gt;https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Arize Phoenix, LLM evaluations: &lt;a href="https://arize.com/docs/phoenix/evaluation/llm-evals"target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix/evaluation/llm-evals&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Langfuse evaluation documentation: &lt;a href="https://langfuse.com/docs/"target="_blank" rel="noopener"&gt;https://langfuse.com/docs/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;OpenAI Batch API guide, useful for offline eval jobs: &lt;a href="https://platform.openai.com/docs/guides/batch"target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/guides/batch&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Ragas metrics documentation: &lt;a href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/" target="_blank" rel="noopener"&gt;https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Arize Phoenix, LLM evaluations: &lt;a href="https://arize.com/docs/phoenix/evaluation/llm-evals" target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix/evaluation/llm-evals&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Langfuse evaluation documentation: &lt;a href="https://langfuse.com/docs/" target="_blank" rel="noopener"&gt;https://langfuse.com/docs/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenAI Batch API guide, useful for offline eval jobs: &lt;a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/guides/batch&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Your RAG Demo Passed. Your RAG System Needs a Judge: RAGAS, Humans, and Evidence</title><link>https://acethecloud.com/blog/rag-evaluation-ragas-human-evals/</link><pubDate>Thu, 23 Apr 2026 09:30:00 +0530</pubDate><guid>https://acethecloud.com/blog/rag-evaluation-ragas-human-evals/</guid><description>
 &lt;p&gt;RAG demos are forgiving. Production RAG is not.&lt;/p&gt;
 &lt;p&gt;A demo needs one good answer on stage. A production RAG system needs thousands of correct answers across stale documents, ambiguous questions, bad retrieval, missing permissions, partial context, and users who ask &amp;ldquo;same thing as yesterday&amp;rdquo; while changing the noun that matters.&lt;/p&gt;
@@ -259,7 +259,7 @@ data-copied-label="Copied!"
 &lt;li&gt;final usefulness&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If you only grade the final answer, you do not know what broke. If you only grade retrieval, you do not know whether the model used the evidence. You need both automated evals and human judgment.&lt;/p&gt;
-&lt;h2&gt;RAGAS is useful, not a replacement for judgment&lt;span class="hx:absolute hx:-mt-20" id="ragas-is-useful-not-a-replacement-for-judgment"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="ragas-is-useful-not-a-replacement-for-judgment"&gt;RAGAS is useful, not a replacement for judgment&lt;span class="hx:absolute hx:-mt-20" id="ragas-is-useful-not-a-replacement-for-judgment"&gt;&lt;/span&gt;
 &lt;a href="#ragas-is-useful-not-a-replacement-for-judgment" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;RAGAS popularized a practical set of RAG metrics such as faithfulness, answer relevancy, context precision, and context recall. The value is not that any single metric is perfect. The value is that it forces the team to separate &amp;ldquo;did we retrieve the right evidence?&amp;rdquo; from &amp;ldquo;did the model answer using that evidence?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Typical metric questions:&lt;/p&gt;
 &lt;table&gt;
@@ -330,7 +330,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;RAG evals are most useful when they localize failure, not just produce one score.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Build a golden dataset the boring way&lt;span class="hx:absolute hx:-mt-20" id="build-a-golden-dataset-the-boring-way"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="build-a-golden-dataset-the-boring-way"&gt;Build a golden dataset the boring way&lt;span class="hx:absolute hx:-mt-20" id="build-a-golden-dataset-the-boring-way"&gt;&lt;/span&gt;
 &lt;a href="#build-a-golden-dataset-the-boring-way" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Your eval set should include:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;common user questions&lt;/li&gt;
@@ -365,7 +365,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;The &amp;ldquo;answer not found&amp;rdquo; cases are critical. A RAG system that always answers is not helpful; it is confident in the way a broken smoke alarm is confident.&lt;/p&gt;
-&lt;h2&gt;Automated metrics: fast but calibrated&lt;span class="hx:absolute hx:-mt-20" id="automated-metrics-fast-but-calibrated"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="automated-metrics-fast-but-calibrated"&gt;Automated metrics: fast but calibrated&lt;span class="hx:absolute hx:-mt-20" id="automated-metrics-fast-but-calibrated"&gt;&lt;/span&gt;
 &lt;a href="#automated-metrics-fast-but-calibrated" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use RAGAS or a similar framework to run frequent automated evals:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;every prompt change&lt;/li&gt;
@@ -385,7 +385,7 @@ data-copied-label="Copied!"
 &lt;li&gt;which metrics correlate with user outcomes&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Do not hide this calibration. Put it in the dashboard.&lt;/p&gt;
-&lt;h2&gt;Human evals: expensive, indispensable&lt;span class="hx:absolute hx:-mt-20" id="human-evals-expensive-indispensable"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="human-evals-expensive-indispensable"&gt;Human evals: expensive, indispensable&lt;span class="hx:absolute hx:-mt-20" id="human-evals-expensive-indispensable"&gt;&lt;/span&gt;
 &lt;a href="#human-evals-expensive-indispensable" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Humans are best at:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;policy nuance&lt;/li&gt;
@@ -464,7 +464,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;A RAG eval program is a learning loop: logs become labels, labels become tests, tests become release gates.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Production dashboard&lt;span class="hx:absolute hx:-mt-20" id="production-dashboard"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="production-dashboard"&gt;Production dashboard&lt;span class="hx:absolute hx:-mt-20" id="production-dashboard"&gt;&lt;/span&gt;
 &lt;a href="#production-dashboard" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Track:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;retrieval recall on gold docs&lt;/li&gt;
@@ -499,7 +499,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;That breakdown tells you what to fix.&lt;/p&gt;
-&lt;h2&gt;Release gate&lt;span class="hx:absolute hx:-mt-20" id="release-gate"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="release-gate"&gt;Release gate&lt;span class="hx:absolute hx:-mt-20" id="release-gate"&gt;&lt;/span&gt;
 &lt;a href="#release-gate" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For production RAG, I like a gate like this:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;no high-severity regressions on golden set&lt;/li&gt;
@@ -511,10 +511,10 @@ data-copied-label="Copied!"
 &lt;li&gt;latency and cost inside budget&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If the system fails, do not just tweak the prompt. Inspect the layer that failed.&lt;/p&gt;
-&lt;h2&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-worth-reading"&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
 &lt;a href="#sources-worth-reading" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://arxiv.org/abs/2309.15217"target="_blank" rel="noopener"&gt;RAGAS paper&lt;/a&gt; and &lt;a href="https://docs.ragas.io/"target="_blank" rel="noopener"&gt;RAGAS documentation&lt;/a&gt; for RAG-specific metrics.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://github.com/openai/evals"target="_blank" rel="noopener"&gt;OpenAI Evals&lt;/a&gt; for evaluation harness patterns.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.smith.langchain.com/evaluation"target="_blank" rel="noopener"&gt;LangSmith evaluation docs&lt;/a&gt; for dataset and evaluator workflows.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.llamaindex.ai/en/stable/module_guides/evaluating/"target="_blank" rel="noopener"&gt;LlamaIndex evaluation docs&lt;/a&gt; for retrieval and response evaluation patterns.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener"&gt;RAGAS paper&lt;/a&gt; and &lt;a href="https://docs.ragas.io/" target="_blank" rel="noopener"&gt;RAGAS documentation&lt;/a&gt; for RAG-specific metrics.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/openai/evals" target="_blank" rel="noopener"&gt;OpenAI Evals&lt;/a&gt; for evaluation harness patterns.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.smith.langchain.com/evaluation" target="_blank" rel="noopener"&gt;LangSmith evaluation docs&lt;/a&gt; for dataset and evaluator workflows.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.llamaindex.ai/en/stable/module_guides/evaluating/" target="_blank" rel="noopener"&gt;LlamaIndex evaluation docs&lt;/a&gt; for retrieval and response evaluation patterns.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

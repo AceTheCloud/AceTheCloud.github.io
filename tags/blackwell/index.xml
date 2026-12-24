@@ -5,7 +5,7 @@
 &lt;p&gt;That work is not &amp;ldquo;just overhead.&amp;rdquo; In production inference, it is the difference between an AI demo and an AI service.&lt;/p&gt;
 &lt;p&gt;So yes, the CPU is back.&lt;/p&gt;
 &lt;p&gt;The twist is that this does not make the GPU story weaker. It makes the full-system story much more important.&lt;/p&gt;
-&lt;h2&gt;The ratio sketch is directionally right&lt;span class="hx:absolute hx:-mt-20" id="the-ratio-sketch-is-directionally-right"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-ratio-sketch-is-directionally-right"&gt;The ratio sketch is directionally right&lt;span class="hx:absolute hx:-mt-20" id="the-ratio-sketch-is-directionally-right"&gt;&lt;/span&gt;
 &lt;a href="#the-ratio-sketch-is-directionally-right" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The image that kicked off this post makes a useful argument: the GPU-to-CPU ratio gets less extreme as AI moves through three eras.&lt;/p&gt;
 &lt;figure class="ace-fig"&gt;
 &lt;img src="https://acethecloud.com/images/posts/cpu-gpu-agentic-ai/01-ratio-shift.svg" alt="Training, inference, and agentic AI shift the useful CPU role from GPU-heavy training to CPU-aware agentic systems" loading="lazy" /&gt;
@@ -28,7 +28,7 @@
 &lt;/ul&gt;
 &lt;p&gt;That loop is CPU-rich. It is full of orchestration, state machines, security checks, JSON parsing, tool authorization, sandboxing, queue management, and observability. The GPU still does the model math, but the CPU increasingly decides what work reaches the GPU, when it reaches it, and whether it is allowed to happen.&lt;/p&gt;
 &lt;p&gt;That is the real story. Not &amp;ldquo;CPU beats GPU.&amp;rdquo; More like &amp;ldquo;the control plane is now part of the product.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;What Intel got right&lt;span class="hx:absolute hx:-mt-20" id="what-intel-got-right"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-intel-got-right"&gt;What Intel got right&lt;span class="hx:absolute hx:-mt-20" id="what-intel-got-right"&gt;&lt;/span&gt;
 &lt;a href="#what-intel-got-right" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Intel&amp;rsquo;s April 23, 2026 Q1 prepared remarks are useful because they say the quiet part plainly: server CPU demand is being pulled forward by the evolution of AI &amp;ldquo;from foundational training to inference and from inference to agentic.&amp;rdquo; Intel also called out host CPU roles around memory, security, and networking orchestration.&lt;/p&gt;
 &lt;p&gt;That is directionally correct.&lt;/p&gt;
 &lt;p&gt;As AI systems become services instead of experiments, CPUs do more of the work that customers actually feel:&lt;/p&gt;
@@ -68,7 +68,7 @@
 &lt;/table&gt;
 &lt;p&gt;This does not make GPUs less important. It makes the system around the GPU more important.&lt;/p&gt;
 &lt;p&gt;And that is where the argument starts to get interesting.&lt;/p&gt;
-&lt;h2&gt;The platform was already moving this way&lt;span class="hx:absolute hx:-mt-20" id="the-platform-was-already-moving-this-way"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-platform-was-already-moving-this-way"&gt;The platform was already moving this way&lt;span class="hx:absolute hx:-mt-20" id="the-platform-was-already-moving-this-way"&gt;&lt;/span&gt;
 &lt;a href="#the-platform-was-already-moving-this-way" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;It is tempting to describe this transition as &amp;ldquo;GPUs got less important.&amp;rdquo; That misses the actual architecture move.&lt;/p&gt;
 &lt;p&gt;The leading AI infrastructure platforms have been moving from accelerator cards to complete AI factories: GPU, CPU, memory, NVLink, networking, DPUs, rack-scale management, and software. Grace Blackwell and GB300 are not just faster chips. They are a statement about where the unit of design is moving.&lt;/p&gt;
 &lt;p&gt;The unit is becoming the rack.&lt;/p&gt;
@@ -81,7 +81,7 @@
 &lt;p&gt;This is the part I think gets underappreciated. If the CPU becomes more important in agentic inference, the best platforms are not caught flat-footed. Grace is already in the system. NVLink-C2C made CPU-GPU coupling a design feature, not an afterthought. NVLink and NVSwitch made scale-up domains bigger. ConnectX, Quantum-X, Spectrum-X, BlueField, Dynamo, NIM, TensorRT-LLM, and Mission Control all point in the same direction:&lt;/p&gt;
 &lt;p&gt;The competitive object is not a GPU. It is the whole path from request to useful token.&lt;/p&gt;
 &lt;p&gt;That is the right answer to the CPU comeback: &amp;ldquo;Good. Put the CPU inside the AI factory too.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;Why GB300 matters for agentic inference&lt;span class="hx:absolute hx:-mt-20" id="why-gb300-matters-for-agentic-inference"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="why-gb300-matters-for-agentic-inference"&gt;Why GB300 matters for agentic inference&lt;span class="hx:absolute hx:-mt-20" id="why-gb300-matters-for-agentic-inference"&gt;&lt;/span&gt;
 &lt;a href="#why-gb300-matters-for-agentic-inference" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Reasoning models and agents stretch inference in two uncomfortable ways.&lt;/p&gt;
 &lt;p&gt;First, the request is longer lived. A classic chat request can already be slow, but an agent may run a multi-step workflow with intermediate model calls, retrieval, tool calls, validations, and fallbacks. The user sees one task. The platform sees a graph.&lt;/p&gt;
 &lt;p&gt;Second, the platform has to keep GPUs useful while the graph waits on non-GPU work. A model call may be followed by a database lookup, a browser step, a vector search, a policy check, or a tool response. If the runtime is naive, the GPU ends up waiting on the world. If the runtime is good, CPU-side orchestration and GPU-side generation overlap cleanly.&lt;/p&gt;
@@ -96,7 +96,7 @@
 &lt;/ul&gt;
 &lt;p&gt;This is also why I am skeptical of infrastructure discussions that reduce everything to peak FLOPS. Peak FLOPS are useful the way horsepower is useful. You still need tires, steering, cooling, brakes, roads, and a driver who knows where the vehicle is going.&lt;/p&gt;
 &lt;p&gt;For agentic AI, the &amp;ldquo;driver&amp;rdquo; is often the CPU-side runtime.&lt;/p&gt;
-&lt;h2&gt;The CPU does not replace the GPU. It protects GPU utilization.&lt;span class="hx:absolute hx:-mt-20" id="the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization"&gt;The CPU does not replace the GPU. It protects GPU utilization.&lt;span class="hx:absolute hx:-mt-20" id="the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization"&gt;&lt;/span&gt;
 &lt;a href="#the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The best way to think about the CPU in modern inference is not as a rival. Think of it as the stage manager.&lt;/p&gt;
 &lt;p&gt;The GPU is on stage doing the expensive performance. The CPU makes sure the right actor walks on at the right time, the props are present, the lights turn on, nobody trips over the cables, and the audience does not notice the chaos backstage.&lt;/p&gt;
 &lt;p&gt;In less theatrical terms, the CPU protects GPU utilization by handling:&lt;/p&gt;
@@ -117,7 +117,7 @@
 &lt;p&gt;None of that work creates tokens directly. All of it decides whether token generation is fast, safe, cheap, and predictable.&lt;/p&gt;
 &lt;p&gt;The brutal truth is that bad CPU-side orchestration can make a beautiful GPU cluster look mediocre. You can buy excellent accelerators and still lose on tail latency because requests are routed like web traffic, KV cache locality is ignored, tool calls block the wrong queues, or cancellation does not reach the backend.&lt;/p&gt;
 &lt;p&gt;That is not a GPU problem. That is an architecture problem.&lt;/p&gt;
-&lt;h2&gt;Vera Rubin is the clearer signal&lt;span class="hx:absolute hx:-mt-20" id="vera-rubin-is-the-clearer-signal"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="vera-rubin-is-the-clearer-signal"&gt;Vera Rubin is the clearer signal&lt;span class="hx:absolute hx:-mt-20" id="vera-rubin-is-the-clearer-signal"&gt;&lt;/span&gt;
 &lt;a href="#vera-rubin-is-the-clearer-signal" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;GB300 is the near-term example. Vera Rubin is the stronger long-term clue.&lt;/p&gt;
 &lt;p&gt;The naming is easy to mix up, so let us be precise: Vera is the CPU. Rubin is the GPU. The Vera Rubin platform is the co-designed system around them.&lt;/p&gt;
 &lt;p&gt;The Vera CPU page positions it as purpose-built for reinforcement learning and agentic AI, with the CPU directing data movement, managing memory, and orchestrating system control. The Vera Rubin platform page describes Vera Rubin NVL72 as unifying 72 Rubin GPUs, 36 Vera CPUs, ConnectX-9 SuperNICs, and BlueField-4 DPUs, with sixth-generation NVLink and NVLink Switch.&lt;/p&gt;
@@ -139,7 +139,7 @@
 &lt;/ul&gt;
 &lt;p&gt;In a world like that, a CPU designed merely as a generic host is not enough. You want the CPU, GPU, memory, and fabric designed together. The framing around Vera Rubin is exactly that: treat the data center, not the chip, as the unit of compute.&lt;/p&gt;
 &lt;p&gt;It is a neat strategic move. The more people say &amp;ldquo;AI needs CPUs again,&amp;rdquo; the more Grace today and Vera next look like they were aimed at this moment all along.&lt;/p&gt;
-&lt;h2&gt;What changes in real architecture reviews&lt;span class="hx:absolute hx:-mt-20" id="what-changes-in-real-architecture-reviews"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-changes-in-real-architecture-reviews"&gt;What changes in real architecture reviews&lt;span class="hx:absolute hx:-mt-20" id="what-changes-in-real-architecture-reviews"&gt;&lt;/span&gt;
 &lt;a href="#what-changes-in-real-architecture-reviews" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;If you are designing AI platforms, this CPU-GPU shift should change the questions you ask.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Old question:&lt;/strong&gt; Which GPU gives the most peak compute?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Better question:&lt;/strong&gt; Which system gives the best useful tokens under the latency and cost target?&lt;/p&gt;
@@ -152,7 +152,7 @@
 &lt;p&gt;&lt;strong&gt;Old question:&lt;/strong&gt; What is the cheapest accelerator hour?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Better question:&lt;/strong&gt; What is the cheapest correct answer delivered within the product&amp;rsquo;s latency envelope?&lt;/p&gt;
 &lt;p&gt;That last one is the whole game.&lt;/p&gt;
-&lt;h2&gt;The agentic stack is mostly coordination&lt;span class="hx:absolute hx:-mt-20" id="the-agentic-stack-is-mostly-coordination"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-agentic-stack-is-mostly-coordination"&gt;The agentic stack is mostly coordination&lt;span class="hx:absolute hx:-mt-20" id="the-agentic-stack-is-mostly-coordination"&gt;&lt;/span&gt;
 &lt;a href="#the-agentic-stack-is-mostly-coordination" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Here is a simple mental model for an agentic inference request:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;user task
@@ -189,7 +189,7 @@ data-copied-label="Copied!"
 &lt;li&gt;networking that keeps scale-out from becoming the hidden tax&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The fun part is that this makes infrastructure engineering interesting again. The less fun part is that it gives us new ways to be wrong.&lt;/p&gt;
-&lt;h2&gt;Where the original ratio can mislead&lt;span class="hx:absolute hx:-mt-20" id="where-the-original-ratio-can-mislead"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="where-the-original-ratio-can-mislead"&gt;Where the original ratio can mislead&lt;span class="hx:absolute hx:-mt-20" id="where-the-original-ratio-can-mislead"&gt;&lt;/span&gt;
 &lt;a href="#where-the-original-ratio-can-mislead" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The 7-8:1, 3-4:1, 1:1 framing is useful, but only as a sketch.&lt;/p&gt;
 &lt;p&gt;Real ratios vary by:&lt;/p&gt;
 &lt;ul&gt;
@@ -208,7 +208,7 @@ data-copied-label="Copied!"
 &lt;p&gt;A small agent with heavy browser automation may be CPU-heavy. A giant long-context reasoning model may still be GPU-memory-heavy. A retrieval-heavy enterprise assistant might bottleneck on storage and network long before either CPU or GPU is fully happy.&lt;/p&gt;
 &lt;p&gt;So do not buy infrastructure from a ratio meme.&lt;/p&gt;
 &lt;p&gt;Use the ratio as a warning: if your architecture assumes the CPU is a boring host, you are probably under-designing the control plane.&lt;/p&gt;
-&lt;h2&gt;My practical take&lt;span class="hx:absolute hx:-mt-20" id="my-practical-take"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="my-practical-take"&gt;My practical take&lt;span class="hx:absolute hx:-mt-20" id="my-practical-take"&gt;&lt;/span&gt;
 &lt;a href="#my-practical-take" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The CPU is becoming more important because AI is becoming more useful.&lt;/p&gt;
 &lt;p&gt;That sounds glib, but it is true. Training is mainly about producing weights. Inference is about producing service. Agentic inference is about producing outcomes. Outcomes require coordination.&lt;/p&gt;
 &lt;p&gt;This is why I like the modern CPU+GPU system direction. Grace Blackwell, GB300, and Vera Rubin do not pretend that the GPU lives alone. They pull CPU, GPU, memory, networking, and software into the same design conversation.&lt;/p&gt;
@@ -217,14 +217,14 @@ data-copied-label="Copied!"
 &lt;p&gt;The GPU creates the tokens.&lt;/p&gt;
 &lt;p&gt;The CPU makes sure those tokens become a product.&lt;/p&gt;
 &lt;p&gt;And the winners will be the platforms that make both look boring in production.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;Intel Q1 2026 prepared remarks: &lt;a href="https://download.intel.com/newsroom/2026/earnings/1Q2026-Earnings-Call.pdf"target="_blank" rel="noopener"&gt;Comments from CEO Lip-Bu Tan and CFO Dave Zinsner&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;GB300 NVL72 specifications: &lt;a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/"target="_blank" rel="noopener"&gt;GB300 NVL72 product page&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Microsoft Azure GB300 deployment details: &lt;a href="https://azure.microsoft.com/en-us/blog/microsoft-azure-delivers-the-first-large-scale-cluster-with-nvidia-gb300-nvl72-for-openai-workloads/"target="_blank" rel="noopener"&gt;Azure GB300 NVL72 cluster announcement&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Vera CPU positioning: &lt;a href="https://www.nvidia.com/en-us/data-center/vera-cpu/"target="_blank" rel="noopener"&gt;Vera CPU product page&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Vera Rubin platform details: &lt;a href="https://www.nvidia.com/en-us/data-center/technologies/rubin/"target="_blank" rel="noopener"&gt;Infrastructure for Scalable AI Reasoning&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Vera Rubin announcement: &lt;a href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform"target="_blank" rel="noopener"&gt;Vera Rubin Opens Agentic AI Frontier&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Intel Q1 2026 prepared remarks: &lt;a href="https://download.intel.com/newsroom/2026/earnings/1Q2026-Earnings-Call.pdf" target="_blank" rel="noopener"&gt;Comments from CEO Lip-Bu Tan and CFO Dave Zinsner&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;GB300 NVL72 specifications: &lt;a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/" target="_blank" rel="noopener"&gt;GB300 NVL72 product page&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Microsoft Azure GB300 deployment details: &lt;a href="https://azure.microsoft.com/en-us/blog/microsoft-azure-delivers-the-first-large-scale-cluster-with-nvidia-gb300-nvl72-for-openai-workloads/" target="_blank" rel="noopener"&gt;Azure GB300 NVL72 cluster announcement&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Vera CPU positioning: &lt;a href="https://www.nvidia.com/en-us/data-center/vera-cpu/" target="_blank" rel="noopener"&gt;Vera CPU product page&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Vera Rubin platform details: &lt;a href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener"&gt;Infrastructure for Scalable AI Reasoning&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Vera Rubin announcement: &lt;a href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform" target="_blank" rel="noopener"&gt;Vera Rubin Opens Agentic AI Frontier&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>From H100 to Blackwell: What Actually Changes for Inference Architects</title><link>https://acethecloud.com/blog/h100-to-blackwell-inference-architects/</link><pubDate>Fri, 20 Mar 2026 00:00:00 +0530</pubDate><guid>https://acethecloud.com/blog/h100-to-blackwell-inference-architects/</guid><description>
 &lt;p&gt;Every GPU generation arrives with a fog machine of numbers. More FLOPS. More bandwidth. More memory. More charts that look like a rocket launch.&lt;/p&gt;
 &lt;p&gt;For inference architects, the useful question is simpler:&lt;/p&gt;
@@ -243,7 +243,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;H100 made transformer inference a mainstream production platform. H200 pushed the memory story forward with more and faster HBM. Blackwell changes the architecture conversation again: lower precision, bigger scale-up domains, stronger attention and MoE paths, and a software stack increasingly built around cost per token rather than isolated kernel speed.&lt;/p&gt;
 &lt;p&gt;Let us strip away the fog machine.&lt;/p&gt;
-&lt;h2&gt;H100: the baseline everybody learned&lt;span class="hx:absolute hx:-mt-20" id="h100-the-baseline-everybody-learned"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="h100-the-baseline-everybody-learned"&gt;H100: the baseline everybody learned&lt;span class="hx:absolute hx:-mt-20" id="h100-the-baseline-everybody-learned"&gt;&lt;/span&gt;
 &lt;a href="#h100-the-baseline-everybody-learned" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;H100 became the reference point for modern LLM serving because it combined strong tensor performance, mature CUDA software, FP8 support, and a broad deployment ecosystem. If you learned vLLM, TensorRT-LLM, batching, KV cache pressure, and multi-GPU serving in production, there is a decent chance H100 was in the room.&lt;/p&gt;
 &lt;p&gt;Architecturally, H100-era inference taught three lessons:&lt;/p&gt;
 &lt;ol&gt;
@@ -252,7 +252,7 @@ data-copied-label="Copied!"
 &lt;li&gt;Software improvements can extend hardware life.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;NVIDIA&amp;rsquo;s MLPerf posts have repeatedly emphasized software uplift on Hopper. That matters because inference hardware is not static. A GPU bought today can produce more useful tokens next quarter if the engine improves.&lt;/p&gt;
-&lt;h2&gt;H200: memory becomes the headline&lt;span class="hx:absolute hx:-mt-20" id="h200-memory-becomes-the-headline"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="h200-memory-becomes-the-headline"&gt;H200: memory becomes the headline&lt;span class="hx:absolute hx:-mt-20" id="h200-memory-becomes-the-headline"&gt;&lt;/span&gt;
 &lt;a href="#h200-memory-becomes-the-headline" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;H200 is best understood as a memory-forward Hopper evolution. NVIDIA describes H200 as having 141 GB of HBM3e at 4.8 TB/s, compared with H100&amp;rsquo;s smaller and slower memory configuration. For LLM serving, that changes practical capacity:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;larger models fit more comfortably&lt;/li&gt;
@@ -286,7 +286,7 @@ data-copied-label="Copied!"
 &lt;figcaption&gt;H100 taught the playbook. H200 widened memory. Blackwell changes the system boundary.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Memory is not glamorous, but it is often the difference between &amp;ldquo;this model fits&amp;rdquo; and &amp;ldquo;please enjoy eight-way tensor parallelism for reasons.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;Blackwell: precision and scale-up change the design&lt;span class="hx:absolute hx:-mt-20" id="blackwell-precision-and-scale-up-change-the-design"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="blackwell-precision-and-scale-up-change-the-design"&gt;Blackwell: precision and scale-up change the design&lt;span class="hx:absolute hx:-mt-20" id="blackwell-precision-and-scale-up-change-the-design"&gt;&lt;/span&gt;
 &lt;a href="#blackwell-precision-and-scale-up-change-the-design" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Blackwell is not just &amp;ldquo;more GPU.&amp;rdquo; The architectural themes that matter for inference are:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;fifth-generation Tensor Cores&lt;/li&gt;
@@ -298,7 +298,7 @@ data-copied-label="Copied!"
 &lt;/ul&gt;
 &lt;p&gt;NVIDIA describes GB200 NVL72 as a 72-GPU NVLink domain. NVIDIA technical material around MoE inference highlights 1.8 TB/s bidirectional bandwidth per GPU in GB200 NVL72 and emphasizes sparse MoE communication. This matters because MoE models exchange expert traffic frequently. Weak interconnects turn MoE into a networking exercise with a model attached.&lt;/p&gt;
 &lt;p&gt;Blackwell also shifts the precision conversation. NVFP4 is interesting because inference economics love smaller data types, but quality does not love being thrown out a window. The win is not &amp;ldquo;4-bit everything always.&amp;rdquo; The win is hardware and software that make low precision usable for the right models and layers with acceptable quality.&lt;/p&gt;
-&lt;h2&gt;Software becomes a first-class architecture layer&lt;span class="hx:absolute hx:-mt-20" id="software-becomes-a-first-class-architecture-layer"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="software-becomes-a-first-class-architecture-layer"&gt;Software becomes a first-class architecture layer&lt;span class="hx:absolute hx:-mt-20" id="software-becomes-a-first-class-architecture-layer"&gt;&lt;/span&gt;
 &lt;a href="#software-becomes-a-first-class-architecture-layer" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The H100-to-Blackwell story is impossible to tell honestly without software.&lt;/p&gt;
 &lt;p&gt;TensorRT-LLM improves kernels, batching, quantization, and model execution. NIM packages optimized inference microservices. Dynamo handles distributed serving concerns such as KV-aware routing, disaggregated serving, scheduling, and KV movement. vLLM and SGLang also continue pushing open serving forward.&lt;/p&gt;
 &lt;p&gt;For architects, this means GPU selection is no longer separable from engine selection.&lt;/p&gt;
@@ -322,7 +322,7 @@ data-copied-label="Copied!"
 &lt;figcaption&gt;The GPU matters more when the layers above it know how to use what changed.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;If you run Blackwell like a bigger H100, you will get some benefit. If you redesign around larger scale-up domains, lower precision, MoE communication, and distributed cache movement, you get the architectural benefit.&lt;/p&gt;
-&lt;h2&gt;Migration planning questions&lt;span class="hx:absolute hx:-mt-20" id="migration-planning-questions"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="migration-planning-questions"&gt;Migration planning questions&lt;span class="hx:absolute hx:-mt-20" id="migration-planning-questions"&gt;&lt;/span&gt;
 &lt;a href="#migration-planning-questions" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Before moving a workload forward a generation, I would ask:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Does the model become memory-bound, compute-bound, or communication-bound at target concurrency?&lt;/li&gt;
@@ -333,7 +333,7 @@ data-copied-label="Copied!"
 &lt;li&gt;Is the gateway ready to route by model, precision, cache locality, and SLO class?&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The best migration plans are not &amp;ldquo;replace H100 with Blackwell.&amp;rdquo; They are &amp;ldquo;move this workload to a different hardware-software operating point and prove the token economics improved.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;What actually changes in design reviews&lt;span class="hx:absolute hx:-mt-20" id="what-actually-changes-in-design-reviews"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-actually-changes-in-design-reviews"&gt;What actually changes in design reviews&lt;span class="hx:absolute hx:-mt-20" id="what-actually-changes-in-design-reviews"&gt;&lt;/span&gt;
 &lt;a href="#what-actually-changes-in-design-reviews" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ask different questions:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Before:&lt;/strong&gt; Can the model fit on one GPU?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Now:&lt;/strong&gt; What model, precision, KV cache size, and concurrency target fit inside the latency SLO?&lt;/p&gt;
@@ -345,7 +345,7 @@ data-copied-label="Copied!"
 &lt;p&gt;&lt;strong&gt;Now:&lt;/strong&gt; Is the backend meeting token SLOs, preserving cache locality, and avoiding queue buildup?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Before:&lt;/strong&gt; Which GPU is fastest?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Now:&lt;/strong&gt; Which hardware-software stack gives the best realized economics for this workload?&lt;/p&gt;
-&lt;h2&gt;Caveats, because reality is rude&lt;span class="hx:absolute hx:-mt-20" id="caveats-because-reality-is-rude"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="caveats-because-reality-is-rude"&gt;Caveats, because reality is rude&lt;span class="hx:absolute hx:-mt-20" id="caveats-because-reality-is-rude"&gt;&lt;/span&gt;
 &lt;a href="#caveats-because-reality-is-rude" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Blackwell will not fix:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;bad prompts&lt;/li&gt;
@@ -357,18 +357,18 @@ data-copied-label="Copied!"
 &lt;li&gt;unmeasured workload distributions&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Also, vendor benchmarks are not your workload. MLPerf is useful because it is standardized and public, but production traffic has different sequence lengths, tenant behavior, cache reuse, retries, and quality constraints. Use public benchmarks to choose what to test. Use your own workload to choose what to buy.&lt;/p&gt;
-&lt;h2&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="closing"&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
 &lt;a href="#closing" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The move from H100 to H200 to Blackwell is not just a chart moving up and to the right. It is a shift from GPU-centric inference toward stack-centric inference.&lt;/p&gt;
 &lt;p&gt;H100 made the modern playbook real. H200 gave memory-heavy workloads more room. Blackwell pushes architects toward lower precision, larger NVLink domains, MoE-aware design, and software that treats tokens as the economic unit.&lt;/p&gt;
 &lt;p&gt;That is the real change: the winning architecture is no longer the one with the biggest accelerator number. It is the one that turns the full stack into useful tokens, predictably and cheaply.&lt;/p&gt;
 &lt;p&gt;The spreadsheet may still have FLOPS in it. Just do not let FLOPS drive.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;H200 memory and MLPerf context: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/"target="_blank" rel="noopener"&gt;NVIDIA H200 MLPerf blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/"target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;GB200 NVL72 and NVLink scale-up: &lt;a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/"target="_blank" rel="noopener"&gt;GB200 NVL72 product page&lt;/a&gt;, &lt;a href="https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/"target="_blank" rel="noopener"&gt;GB200 NVL72 technical blog&lt;/a&gt;, and &lt;a href="https://developer.nvidia.com/blog/how-nvidia-gb200-nvl72-and-nvidia-dynamo-boost-inference-performance-for-moe-models/"target="_blank" rel="noopener"&gt;GB200/Dynamo MoE blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Blackwell and MoE inference optimizations: &lt;a href="https://developer.nvidia.com/blog/delivering-massive-performance-leaps-for-mixture-of-experts-inference-on-nvidia-blackwell/"target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;TensorRT-LLM and NIM: &lt;a href="https://docs.nvidia.com/tensorrt-llm/index.html"target="_blank" rel="noopener"&gt;TensorRT-LLM docs&lt;/a&gt; and &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/"target="_blank" rel="noopener"&gt;NIM overview&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;H200 memory and MLPerf context: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/" target="_blank" rel="noopener"&gt;NVIDIA H200 MLPerf blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/" target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;GB200 NVL72 and NVLink scale-up: &lt;a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/" target="_blank" rel="noopener"&gt;GB200 NVL72 product page&lt;/a&gt;, &lt;a href="https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/" target="_blank" rel="noopener"&gt;GB200 NVL72 technical blog&lt;/a&gt;, and &lt;a href="https://developer.nvidia.com/blog/how-nvidia-gb200-nvl72-and-nvidia-dynamo-boost-inference-performance-for-moe-models/" target="_blank" rel="noopener"&gt;GB200/Dynamo MoE blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Blackwell and MoE inference optimizations: &lt;a href="https://developer.nvidia.com/blog/delivering-massive-performance-leaps-for-mixture-of-experts-inference-on-nvidia-blackwell/" target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;TensorRT-LLM and NIM: &lt;a href="https://docs.nvidia.com/tensorrt-llm/index.html" target="_blank" rel="noopener"&gt;TensorRT-LLM docs&lt;/a&gt; and &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/" target="_blank" rel="noopener"&gt;NIM overview&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Tokenomics for Engineers: Measuring Throughput per Dollar Instead of Tokens per Second</title><link>https://acethecloud.com/blog/tokenomics-for-engineers-throughput-per-dollar/</link><pubDate>Fri, 07 Nov 2025 00:00:00 +0530</pubDate><guid>https://acethecloud.com/blog/tokenomics-for-engineers-throughput-per-dollar/</guid><description>
 &lt;p&gt;Tokens per second is a fun number. It looks good in screenshots. It makes benchmark charts feel like race cars. But if you are operating production inference, tokens per second is only the opening line.&lt;/p&gt;
 &lt;p&gt;The real question is:&lt;/p&gt;
@@ -387,7 +387,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;That sentence is less glamorous, but it buys the GPUs.&lt;/p&gt;
 &lt;p&gt;Welcome to tokenomics for engineers.&lt;/p&gt;
-&lt;h2&gt;Start with useful tokens&lt;span class="hx:absolute hx:-mt-20" id="start-with-useful-tokens"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="start-with-useful-tokens"&gt;Start with useful tokens&lt;span class="hx:absolute hx:-mt-20" id="start-with-useful-tokens"&gt;&lt;/span&gt;
 &lt;a href="#start-with-useful-tokens" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Not all tokens are equal. A streamed answer token that reaches a user inside the latency SLO is useful. A token generated after the client disconnected is confetti. A token from a failed retry may be necessary, but it is not free. Draft tokens in speculative decoding may help, but you should count them differently from accepted output tokens.&lt;/p&gt;
 &lt;p&gt;The first rule: define the unit.&lt;/p&gt;
 &lt;p&gt;For production systems, I like:&lt;/p&gt;
@@ -430,7 +430,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;If the metric ignores quality or latency, it is not tokenomics. It is a treadmill with a GPU attached.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Measure the latency envelope&lt;span class="hx:absolute hx:-mt-20" id="measure-the-latency-envelope"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="measure-the-latency-envelope"&gt;Measure the latency envelope&lt;span class="hx:absolute hx:-mt-20" id="measure-the-latency-envelope"&gt;&lt;/span&gt;
 &lt;a href="#measure-the-latency-envelope" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;MLCommons uses tokens per second for LLM throughput because requests vary widely in input and output length. It also calls out latency metrics like TTFT and TPOT because raw throughput without interactivity is not enough.&lt;/p&gt;
 &lt;p&gt;That distinction matters. A batch system may maximize total tokens per second. A chat system must protect time to first token and time between tokens. A coding agent may tolerate slower first token if the overall task completes reliably. A voice assistant has almost no patience at all.&lt;/p&gt;
 &lt;p&gt;Your cost metric should include the SLO:&lt;/p&gt;
@@ -448,7 +448,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Otherwise you will accidentally optimize for a system that is cheap because users leave.&lt;/p&gt;
-&lt;h2&gt;Utilization is not the same as value&lt;span class="hx:absolute hx:-mt-20" id="utilization-is-not-the-same-as-value"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="utilization-is-not-the-same-as-value"&gt;Utilization is not the same as value&lt;span class="hx:absolute hx:-mt-20" id="utilization-is-not-the-same-as-value"&gt;&lt;/span&gt;
 &lt;a href="#utilization-is-not-the-same-as-value" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;GPU utilization is useful, but it is not the business metric. A GPU can be busy generating low-priority retries while interactive users wait. It can be busy recomputing prefixes that should have been cached. It can be busy serving a model variant that misses quality targets and triggers downstream rework.&lt;/p&gt;
 &lt;p&gt;The better ladder is:&lt;/p&gt;
 &lt;ol&gt;
@@ -459,12 +459,12 @@ data-copied-label="Copied!"
 &lt;li&gt;Is the cost per accepted outcome improving?&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Step one is infrastructure. Step five is economics.&lt;/p&gt;
-&lt;h2&gt;Where NVIDIA&amp;rsquo;s story is strong&lt;span class="hx:absolute hx:-mt-20" id="where-nvidias-story-is-strong"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="where-nvidias-story-is-strong"&gt;Where NVIDIA&amp;rsquo;s story is strong&lt;span class="hx:absolute hx:-mt-20" id="where-nvidias-story-is-strong"&gt;&lt;/span&gt;
 &lt;a href="#where-nvidias-story-is-strong" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;NVIDIA talks about cost per token a lot, and for once I think the framing is right. The reason is that inference economics are not only a chip benchmark. They are a full-stack optimization problem.&lt;/p&gt;
 &lt;p&gt;On the hardware side, H200 increased memory capacity and bandwidth over H100, which matters for large models and cache-heavy serving. Blackwell adds new precision options such as NVFP4 and a much larger scale-up fabric in GB200/GB300 NVL72-style systems. On the software side, TensorRT-LLM, vLLM, SGLang, NIM, and Dynamo all affect the realized cost per token. MLPerf results have shown continued gains from both hardware and software improvements, and NVIDIA&amp;rsquo;s own submissions are strongest when you look at the platform rather than a single component.&lt;/p&gt;
 &lt;p&gt;The important caveat: never copy a vendor benchmark into your financial model without translating it into your workload. Sequence length, batch shape, output length, model architecture, quality target, and interactivity change everything.&lt;/p&gt;
 &lt;p&gt;This is not cynicism. This is engineering hygiene.&lt;/p&gt;
-&lt;h2&gt;The actual formula&lt;span class="hx:absolute hx:-mt-20" id="the-actual-formula"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-actual-formula"&gt;The actual formula&lt;span class="hx:absolute hx:-mt-20" id="the-actual-formula"&gt;&lt;/span&gt;
 &lt;a href="#the-actual-formula" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For a first-pass model:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cost per useful token =
@@ -518,7 +518,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;The cheapest token is not the one generated fastest. It is the one that solves the user problem inside the SLO.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;A small worked example&lt;span class="hx:absolute hx:-mt-20" id="a-small-worked-example"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-small-worked-example"&gt;A small worked example&lt;span class="hx:absolute hx:-mt-20" id="a-small-worked-example"&gt;&lt;/span&gt;
 &lt;a href="#a-small-worked-example" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Imagine two deployments:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -549,14 +549,14 @@ data-copied-label="Copied!"
 &lt;/table&gt;
 &lt;p&gt;Deployment A wins the benchmark screenshot. Deployment B wins the business. It delivers fewer raw tokens, but more useful tokens because fewer responses miss latency or quality gates.&lt;/p&gt;
 &lt;p&gt;That is why cost per useful token is a better steering metric. It punishes systems that look fast while creating waste somewhere else.&lt;/p&gt;
-&lt;h2&gt;Common traps&lt;span class="hx:absolute hx:-mt-20" id="common-traps"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="common-traps"&gt;Common traps&lt;span class="hx:absolute hx:-mt-20" id="common-traps"&gt;&lt;/span&gt;
 &lt;a href="#common-traps" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Benchmarking only offline throughput.&lt;/strong&gt; Useful for capacity planning, incomplete for interactive products.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Ignoring input tokens.&lt;/strong&gt; Retrieval and agent systems often spend most of their money reading context before generating anything.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Counting canceled tokens.&lt;/strong&gt; If the client disconnects and the backend keeps generating, your accounting should shame the system a little.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Treating all models as interchangeable.&lt;/strong&gt; A cheaper model that causes retries, escalations, or wrong answers may be expensive.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Forgetting cache hit rate.&lt;/strong&gt; Prefix caching can turn a painful repeated prompt into a cheap incremental request.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Assuming utilization equals efficiency.&lt;/strong&gt; A full queue can mean efficiency. It can also mean users are waiting in a hallway.&lt;/p&gt;
-&lt;h2&gt;A dashboard I would trust&lt;span class="hx:absolute hx:-mt-20" id="a-dashboard-i-would-trust"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-dashboard-i-would-trust"&gt;A dashboard I would trust&lt;span class="hx:absolute hx:-mt-20" id="a-dashboard-i-would-trust"&gt;&lt;/span&gt;
 &lt;a href="#a-dashboard-i-would-trust" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;At minimum:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;input tokens/sec and output tokens/sec&lt;/li&gt;
@@ -572,15 +572,15 @@ data-copied-label="Copied!"
 &lt;/ul&gt;
 &lt;p&gt;Then add a weekly review: which optimization actually moved cost per useful token? Quantization, batching, routing, cache retention, model choice, hardware, or prompt shape?&lt;/p&gt;
 &lt;p&gt;That review is where engineering stops being benchmark tourism and becomes infrastructure strategy.&lt;/p&gt;
-&lt;h2&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="closing"&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
 &lt;a href="#closing" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Tokens per second still matters. Please do not throw it away. Just stop worshipping it alone.&lt;/p&gt;
 &lt;p&gt;The grown-up metric is cost per useful token under latency and quality constraints. NVIDIA&amp;rsquo;s platform story is compelling because it attacks that metric from many sides: hardware, memory bandwidth, precision, kernels, deployment packaging, and distributed serving. But the metric only becomes real when you measure it on your workload.&lt;/p&gt;
 &lt;p&gt;The spreadsheet is allowed back in the meeting now. It just has to bring better columns.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;MLCommons on LLM throughput and latency metrics: &lt;a href="https://mlcommons.org/2024/03/mlperf-llama2-70b/"target="_blank" rel="noopener"&gt;Llama 2 70B benchmark note&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NVIDIA H200 and TensorRT-LLM MLPerf results: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/"target="_blank" rel="noopener"&gt;NVIDIA blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NVIDIA Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/"target="_blank" rel="noopener"&gt;technical blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NVIDIA inference economics framing: &lt;a href="https://blogs.nvidia.com/blog/ai-inference-economics/"target="_blank" rel="noopener"&gt;How the Economics of Inference Can Maximize AI Value&lt;/a&gt; and &lt;a href="https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories/"target="_blank" rel="noopener"&gt;Rethinking AI TCO&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NIM deployment and engine support: &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/"target="_blank" rel="noopener"&gt;NVIDIA NIM overview&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;MLCommons on LLM throughput and latency metrics: &lt;a href="https://mlcommons.org/2024/03/mlperf-llama2-70b/" target="_blank" rel="noopener"&gt;Llama 2 70B benchmark note&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NVIDIA H200 and TensorRT-LLM MLPerf results: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/" target="_blank" rel="noopener"&gt;NVIDIA blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NVIDIA Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/" target="_blank" rel="noopener"&gt;technical blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NVIDIA inference economics framing: &lt;a href="https://blogs.nvidia.com/blog/ai-inference-economics/" target="_blank" rel="noopener"&gt;How the Economics of Inference Can Maximize AI Value&lt;/a&gt; and &lt;a href="https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories/" target="_blank" rel="noopener"&gt;Rethinking AI TCO&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NIM deployment and engine support: &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/" target="_blank" rel="noopener"&gt;NVIDIA NIM overview&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

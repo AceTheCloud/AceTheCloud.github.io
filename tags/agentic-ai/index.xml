@@ -5,7 +5,7 @@
 &lt;p&gt;That work is not &amp;ldquo;just overhead.&amp;rdquo; In production inference, it is the difference between an AI demo and an AI service.&lt;/p&gt;
 &lt;p&gt;So yes, the CPU is back.&lt;/p&gt;
 &lt;p&gt;The twist is that this does not make the GPU story weaker. It makes the full-system story much more important.&lt;/p&gt;
-&lt;h2&gt;The ratio sketch is directionally right&lt;span class="hx:absolute hx:-mt-20" id="the-ratio-sketch-is-directionally-right"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-ratio-sketch-is-directionally-right"&gt;The ratio sketch is directionally right&lt;span class="hx:absolute hx:-mt-20" id="the-ratio-sketch-is-directionally-right"&gt;&lt;/span&gt;
 &lt;a href="#the-ratio-sketch-is-directionally-right" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The image that kicked off this post makes a useful argument: the GPU-to-CPU ratio gets less extreme as AI moves through three eras.&lt;/p&gt;
 &lt;figure class="ace-fig"&gt;
 &lt;img src="https://acethecloud.com/images/posts/cpu-gpu-agentic-ai/01-ratio-shift.svg" alt="Training, inference, and agentic AI shift the useful CPU role from GPU-heavy training to CPU-aware agentic systems" loading="lazy" /&gt;
@@ -28,7 +28,7 @@
 &lt;/ul&gt;
 &lt;p&gt;That loop is CPU-rich. It is full of orchestration, state machines, security checks, JSON parsing, tool authorization, sandboxing, queue management, and observability. The GPU still does the model math, but the CPU increasingly decides what work reaches the GPU, when it reaches it, and whether it is allowed to happen.&lt;/p&gt;
 &lt;p&gt;That is the real story. Not &amp;ldquo;CPU beats GPU.&amp;rdquo; More like &amp;ldquo;the control plane is now part of the product.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;What Intel got right&lt;span class="hx:absolute hx:-mt-20" id="what-intel-got-right"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-intel-got-right"&gt;What Intel got right&lt;span class="hx:absolute hx:-mt-20" id="what-intel-got-right"&gt;&lt;/span&gt;
 &lt;a href="#what-intel-got-right" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Intel&amp;rsquo;s April 23, 2026 Q1 prepared remarks are useful because they say the quiet part plainly: server CPU demand is being pulled forward by the evolution of AI &amp;ldquo;from foundational training to inference and from inference to agentic.&amp;rdquo; Intel also called out host CPU roles around memory, security, and networking orchestration.&lt;/p&gt;
 &lt;p&gt;That is directionally correct.&lt;/p&gt;
 &lt;p&gt;As AI systems become services instead of experiments, CPUs do more of the work that customers actually feel:&lt;/p&gt;
@@ -68,7 +68,7 @@
 &lt;/table&gt;
 &lt;p&gt;This does not make GPUs less important. It makes the system around the GPU more important.&lt;/p&gt;
 &lt;p&gt;And that is where the argument starts to get interesting.&lt;/p&gt;
-&lt;h2&gt;The platform was already moving this way&lt;span class="hx:absolute hx:-mt-20" id="the-platform-was-already-moving-this-way"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-platform-was-already-moving-this-way"&gt;The platform was already moving this way&lt;span class="hx:absolute hx:-mt-20" id="the-platform-was-already-moving-this-way"&gt;&lt;/span&gt;
 &lt;a href="#the-platform-was-already-moving-this-way" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;It is tempting to describe this transition as &amp;ldquo;GPUs got less important.&amp;rdquo; That misses the actual architecture move.&lt;/p&gt;
 &lt;p&gt;The leading AI infrastructure platforms have been moving from accelerator cards to complete AI factories: GPU, CPU, memory, NVLink, networking, DPUs, rack-scale management, and software. Grace Blackwell and GB300 are not just faster chips. They are a statement about where the unit of design is moving.&lt;/p&gt;
 &lt;p&gt;The unit is becoming the rack.&lt;/p&gt;
@@ -81,7 +81,7 @@
 &lt;p&gt;This is the part I think gets underappreciated. If the CPU becomes more important in agentic inference, the best platforms are not caught flat-footed. Grace is already in the system. NVLink-C2C made CPU-GPU coupling a design feature, not an afterthought. NVLink and NVSwitch made scale-up domains bigger. ConnectX, Quantum-X, Spectrum-X, BlueField, Dynamo, NIM, TensorRT-LLM, and Mission Control all point in the same direction:&lt;/p&gt;
 &lt;p&gt;The competitive object is not a GPU. It is the whole path from request to useful token.&lt;/p&gt;
 &lt;p&gt;That is the right answer to the CPU comeback: &amp;ldquo;Good. Put the CPU inside the AI factory too.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;Why GB300 matters for agentic inference&lt;span class="hx:absolute hx:-mt-20" id="why-gb300-matters-for-agentic-inference"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="why-gb300-matters-for-agentic-inference"&gt;Why GB300 matters for agentic inference&lt;span class="hx:absolute hx:-mt-20" id="why-gb300-matters-for-agentic-inference"&gt;&lt;/span&gt;
 &lt;a href="#why-gb300-matters-for-agentic-inference" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Reasoning models and agents stretch inference in two uncomfortable ways.&lt;/p&gt;
 &lt;p&gt;First, the request is longer lived. A classic chat request can already be slow, but an agent may run a multi-step workflow with intermediate model calls, retrieval, tool calls, validations, and fallbacks. The user sees one task. The platform sees a graph.&lt;/p&gt;
 &lt;p&gt;Second, the platform has to keep GPUs useful while the graph waits on non-GPU work. A model call may be followed by a database lookup, a browser step, a vector search, a policy check, or a tool response. If the runtime is naive, the GPU ends up waiting on the world. If the runtime is good, CPU-side orchestration and GPU-side generation overlap cleanly.&lt;/p&gt;
@@ -96,7 +96,7 @@
 &lt;/ul&gt;
 &lt;p&gt;This is also why I am skeptical of infrastructure discussions that reduce everything to peak FLOPS. Peak FLOPS are useful the way horsepower is useful. You still need tires, steering, cooling, brakes, roads, and a driver who knows where the vehicle is going.&lt;/p&gt;
 &lt;p&gt;For agentic AI, the &amp;ldquo;driver&amp;rdquo; is often the CPU-side runtime.&lt;/p&gt;
-&lt;h2&gt;The CPU does not replace the GPU. It protects GPU utilization.&lt;span class="hx:absolute hx:-mt-20" id="the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization"&gt;The CPU does not replace the GPU. It protects GPU utilization.&lt;span class="hx:absolute hx:-mt-20" id="the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization"&gt;&lt;/span&gt;
 &lt;a href="#the-cpu-does-not-replace-the-gpu-it-protects-gpu-utilization" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The best way to think about the CPU in modern inference is not as a rival. Think of it as the stage manager.&lt;/p&gt;
 &lt;p&gt;The GPU is on stage doing the expensive performance. The CPU makes sure the right actor walks on at the right time, the props are present, the lights turn on, nobody trips over the cables, and the audience does not notice the chaos backstage.&lt;/p&gt;
 &lt;p&gt;In less theatrical terms, the CPU protects GPU utilization by handling:&lt;/p&gt;
@@ -117,7 +117,7 @@
 &lt;p&gt;None of that work creates tokens directly. All of it decides whether token generation is fast, safe, cheap, and predictable.&lt;/p&gt;
 &lt;p&gt;The brutal truth is that bad CPU-side orchestration can make a beautiful GPU cluster look mediocre. You can buy excellent accelerators and still lose on tail latency because requests are routed like web traffic, KV cache locality is ignored, tool calls block the wrong queues, or cancellation does not reach the backend.&lt;/p&gt;
 &lt;p&gt;That is not a GPU problem. That is an architecture problem.&lt;/p&gt;
-&lt;h2&gt;Vera Rubin is the clearer signal&lt;span class="hx:absolute hx:-mt-20" id="vera-rubin-is-the-clearer-signal"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="vera-rubin-is-the-clearer-signal"&gt;Vera Rubin is the clearer signal&lt;span class="hx:absolute hx:-mt-20" id="vera-rubin-is-the-clearer-signal"&gt;&lt;/span&gt;
 &lt;a href="#vera-rubin-is-the-clearer-signal" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;GB300 is the near-term example. Vera Rubin is the stronger long-term clue.&lt;/p&gt;
 &lt;p&gt;The naming is easy to mix up, so let us be precise: Vera is the CPU. Rubin is the GPU. The Vera Rubin platform is the co-designed system around them.&lt;/p&gt;
 &lt;p&gt;The Vera CPU page positions it as purpose-built for reinforcement learning and agentic AI, with the CPU directing data movement, managing memory, and orchestrating system control. The Vera Rubin platform page describes Vera Rubin NVL72 as unifying 72 Rubin GPUs, 36 Vera CPUs, ConnectX-9 SuperNICs, and BlueField-4 DPUs, with sixth-generation NVLink and NVLink Switch.&lt;/p&gt;
@@ -139,7 +139,7 @@
 &lt;/ul&gt;
 &lt;p&gt;In a world like that, a CPU designed merely as a generic host is not enough. You want the CPU, GPU, memory, and fabric designed together. The framing around Vera Rubin is exactly that: treat the data center, not the chip, as the unit of compute.&lt;/p&gt;
 &lt;p&gt;It is a neat strategic move. The more people say &amp;ldquo;AI needs CPUs again,&amp;rdquo; the more Grace today and Vera next look like they were aimed at this moment all along.&lt;/p&gt;
-&lt;h2&gt;What changes in real architecture reviews&lt;span class="hx:absolute hx:-mt-20" id="what-changes-in-real-architecture-reviews"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-changes-in-real-architecture-reviews"&gt;What changes in real architecture reviews&lt;span class="hx:absolute hx:-mt-20" id="what-changes-in-real-architecture-reviews"&gt;&lt;/span&gt;
 &lt;a href="#what-changes-in-real-architecture-reviews" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;If you are designing AI platforms, this CPU-GPU shift should change the questions you ask.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Old question:&lt;/strong&gt; Which GPU gives the most peak compute?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Better question:&lt;/strong&gt; Which system gives the best useful tokens under the latency and cost target?&lt;/p&gt;
@@ -152,7 +152,7 @@
 &lt;p&gt;&lt;strong&gt;Old question:&lt;/strong&gt; What is the cheapest accelerator hour?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Better question:&lt;/strong&gt; What is the cheapest correct answer delivered within the product&amp;rsquo;s latency envelope?&lt;/p&gt;
 &lt;p&gt;That last one is the whole game.&lt;/p&gt;
-&lt;h2&gt;The agentic stack is mostly coordination&lt;span class="hx:absolute hx:-mt-20" id="the-agentic-stack-is-mostly-coordination"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-agentic-stack-is-mostly-coordination"&gt;The agentic stack is mostly coordination&lt;span class="hx:absolute hx:-mt-20" id="the-agentic-stack-is-mostly-coordination"&gt;&lt;/span&gt;
 &lt;a href="#the-agentic-stack-is-mostly-coordination" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Here is a simple mental model for an agentic inference request:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;user task
@@ -189,7 +189,7 @@ data-copied-label="Copied!"
 &lt;li&gt;networking that keeps scale-out from becoming the hidden tax&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The fun part is that this makes infrastructure engineering interesting again. The less fun part is that it gives us new ways to be wrong.&lt;/p&gt;
-&lt;h2&gt;Where the original ratio can mislead&lt;span class="hx:absolute hx:-mt-20" id="where-the-original-ratio-can-mislead"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="where-the-original-ratio-can-mislead"&gt;Where the original ratio can mislead&lt;span class="hx:absolute hx:-mt-20" id="where-the-original-ratio-can-mislead"&gt;&lt;/span&gt;
 &lt;a href="#where-the-original-ratio-can-mislead" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The 7-8:1, 3-4:1, 1:1 framing is useful, but only as a sketch.&lt;/p&gt;
 &lt;p&gt;Real ratios vary by:&lt;/p&gt;
 &lt;ul&gt;
@@ -208,7 +208,7 @@ data-copied-label="Copied!"
 &lt;p&gt;A small agent with heavy browser automation may be CPU-heavy. A giant long-context reasoning model may still be GPU-memory-heavy. A retrieval-heavy enterprise assistant might bottleneck on storage and network long before either CPU or GPU is fully happy.&lt;/p&gt;
 &lt;p&gt;So do not buy infrastructure from a ratio meme.&lt;/p&gt;
 &lt;p&gt;Use the ratio as a warning: if your architecture assumes the CPU is a boring host, you are probably under-designing the control plane.&lt;/p&gt;
-&lt;h2&gt;My practical take&lt;span class="hx:absolute hx:-mt-20" id="my-practical-take"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="my-practical-take"&gt;My practical take&lt;span class="hx:absolute hx:-mt-20" id="my-practical-take"&gt;&lt;/span&gt;
 &lt;a href="#my-practical-take" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The CPU is becoming more important because AI is becoming more useful.&lt;/p&gt;
 &lt;p&gt;That sounds glib, but it is true. Training is mainly about producing weights. Inference is about producing service. Agentic inference is about producing outcomes. Outcomes require coordination.&lt;/p&gt;
 &lt;p&gt;This is why I like the modern CPU+GPU system direction. Grace Blackwell, GB300, and Vera Rubin do not pretend that the GPU lives alone. They pull CPU, GPU, memory, networking, and software into the same design conversation.&lt;/p&gt;
@@ -217,12 +217,12 @@ data-copied-label="Copied!"
 &lt;p&gt;The GPU creates the tokens.&lt;/p&gt;
 &lt;p&gt;The CPU makes sure those tokens become a product.&lt;/p&gt;
 &lt;p&gt;And the winners will be the platforms that make both look boring in production.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;Intel Q1 2026 prepared remarks: &lt;a href="https://download.intel.com/newsroom/2026/earnings/1Q2026-Earnings-Call.pdf"target="_blank" rel="noopener"&gt;Comments from CEO Lip-Bu Tan and CFO Dave Zinsner&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;GB300 NVL72 specifications: &lt;a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/"target="_blank" rel="noopener"&gt;GB300 NVL72 product page&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Microsoft Azure GB300 deployment details: &lt;a href="https://azure.microsoft.com/en-us/blog/microsoft-azure-delivers-the-first-large-scale-cluster-with-nvidia-gb300-nvl72-for-openai-workloads/"target="_blank" rel="noopener"&gt;Azure GB300 NVL72 cluster announcement&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Vera CPU positioning: &lt;a href="https://www.nvidia.com/en-us/data-center/vera-cpu/"target="_blank" rel="noopener"&gt;Vera CPU product page&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Vera Rubin platform details: &lt;a href="https://www.nvidia.com/en-us/data-center/technologies/rubin/"target="_blank" rel="noopener"&gt;Infrastructure for Scalable AI Reasoning&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Vera Rubin announcement: &lt;a href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform"target="_blank" rel="noopener"&gt;Vera Rubin Opens Agentic AI Frontier&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Intel Q1 2026 prepared remarks: &lt;a href="https://download.intel.com/newsroom/2026/earnings/1Q2026-Earnings-Call.pdf" target="_blank" rel="noopener"&gt;Comments from CEO Lip-Bu Tan and CFO Dave Zinsner&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;GB300 NVL72 specifications: &lt;a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/" target="_blank" rel="noopener"&gt;GB300 NVL72 product page&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Microsoft Azure GB300 deployment details: &lt;a href="https://azure.microsoft.com/en-us/blog/microsoft-azure-delivers-the-first-large-scale-cluster-with-nvidia-gb300-nvl72-for-openai-workloads/" target="_blank" rel="noopener"&gt;Azure GB300 NVL72 cluster announcement&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Vera CPU positioning: &lt;a href="https://www.nvidia.com/en-us/data-center/vera-cpu/" target="_blank" rel="noopener"&gt;Vera CPU product page&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Vera Rubin platform details: &lt;a href="https://www.nvidia.com/en-us/data-center/technologies/rubin/" target="_blank" rel="noopener"&gt;Infrastructure for Scalable AI Reasoning&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Vera Rubin announcement: &lt;a href="https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform" target="_blank" rel="noopener"&gt;Vera Rubin Opens Agentic AI Frontier&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

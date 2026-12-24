@@ -16,7 +16,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;H100 made transformer inference a mainstream production platform. H200 pushed the memory story forward with more and faster HBM. Blackwell changes the architecture conversation again: lower precision, bigger scale-up domains, stronger attention and MoE paths, and a software stack increasingly built around cost per token rather than isolated kernel speed.&lt;/p&gt;
 &lt;p&gt;Let us strip away the fog machine.&lt;/p&gt;
-&lt;h2&gt;H100: the baseline everybody learned&lt;span class="hx:absolute hx:-mt-20" id="h100-the-baseline-everybody-learned"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="h100-the-baseline-everybody-learned"&gt;H100: the baseline everybody learned&lt;span class="hx:absolute hx:-mt-20" id="h100-the-baseline-everybody-learned"&gt;&lt;/span&gt;
 &lt;a href="#h100-the-baseline-everybody-learned" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;H100 became the reference point for modern LLM serving because it combined strong tensor performance, mature CUDA software, FP8 support, and a broad deployment ecosystem. If you learned vLLM, TensorRT-LLM, batching, KV cache pressure, and multi-GPU serving in production, there is a decent chance H100 was in the room.&lt;/p&gt;
 &lt;p&gt;Architecturally, H100-era inference taught three lessons:&lt;/p&gt;
 &lt;ol&gt;
@@ -25,7 +25,7 @@ data-copied-label="Copied!"
 &lt;li&gt;Software improvements can extend hardware life.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;NVIDIA&amp;rsquo;s MLPerf posts have repeatedly emphasized software uplift on Hopper. That matters because inference hardware is not static. A GPU bought today can produce more useful tokens next quarter if the engine improves.&lt;/p&gt;
-&lt;h2&gt;H200: memory becomes the headline&lt;span class="hx:absolute hx:-mt-20" id="h200-memory-becomes-the-headline"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="h200-memory-becomes-the-headline"&gt;H200: memory becomes the headline&lt;span class="hx:absolute hx:-mt-20" id="h200-memory-becomes-the-headline"&gt;&lt;/span&gt;
 &lt;a href="#h200-memory-becomes-the-headline" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;H200 is best understood as a memory-forward Hopper evolution. NVIDIA describes H200 as having 141 GB of HBM3e at 4.8 TB/s, compared with H100&amp;rsquo;s smaller and slower memory configuration. For LLM serving, that changes practical capacity:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;larger models fit more comfortably&lt;/li&gt;
@@ -59,7 +59,7 @@ data-copied-label="Copied!"
 &lt;figcaption&gt;H100 taught the playbook. H200 widened memory. Blackwell changes the system boundary.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;Memory is not glamorous, but it is often the difference between &amp;ldquo;this model fits&amp;rdquo; and &amp;ldquo;please enjoy eight-way tensor parallelism for reasons.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;Blackwell: precision and scale-up change the design&lt;span class="hx:absolute hx:-mt-20" id="blackwell-precision-and-scale-up-change-the-design"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="blackwell-precision-and-scale-up-change-the-design"&gt;Blackwell: precision and scale-up change the design&lt;span class="hx:absolute hx:-mt-20" id="blackwell-precision-and-scale-up-change-the-design"&gt;&lt;/span&gt;
 &lt;a href="#blackwell-precision-and-scale-up-change-the-design" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Blackwell is not just &amp;ldquo;more GPU.&amp;rdquo; The architectural themes that matter for inference are:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;fifth-generation Tensor Cores&lt;/li&gt;
@@ -71,7 +71,7 @@ data-copied-label="Copied!"
 &lt;/ul&gt;
 &lt;p&gt;NVIDIA describes GB200 NVL72 as a 72-GPU NVLink domain. NVIDIA technical material around MoE inference highlights 1.8 TB/s bidirectional bandwidth per GPU in GB200 NVL72 and emphasizes sparse MoE communication. This matters because MoE models exchange expert traffic frequently. Weak interconnects turn MoE into a networking exercise with a model attached.&lt;/p&gt;
 &lt;p&gt;Blackwell also shifts the precision conversation. NVFP4 is interesting because inference economics love smaller data types, but quality does not love being thrown out a window. The win is not &amp;ldquo;4-bit everything always.&amp;rdquo; The win is hardware and software that make low precision usable for the right models and layers with acceptable quality.&lt;/p&gt;
-&lt;h2&gt;Software becomes a first-class architecture layer&lt;span class="hx:absolute hx:-mt-20" id="software-becomes-a-first-class-architecture-layer"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="software-becomes-a-first-class-architecture-layer"&gt;Software becomes a first-class architecture layer&lt;span class="hx:absolute hx:-mt-20" id="software-becomes-a-first-class-architecture-layer"&gt;&lt;/span&gt;
 &lt;a href="#software-becomes-a-first-class-architecture-layer" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The H100-to-Blackwell story is impossible to tell honestly without software.&lt;/p&gt;
 &lt;p&gt;TensorRT-LLM improves kernels, batching, quantization, and model execution. NIM packages optimized inference microservices. Dynamo handles distributed serving concerns such as KV-aware routing, disaggregated serving, scheduling, and KV movement. vLLM and SGLang also continue pushing open serving forward.&lt;/p&gt;
 &lt;p&gt;For architects, this means GPU selection is no longer separable from engine selection.&lt;/p&gt;
@@ -95,7 +95,7 @@ data-copied-label="Copied!"
 &lt;figcaption&gt;The GPU matters more when the layers above it know how to use what changed.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;If you run Blackwell like a bigger H100, you will get some benefit. If you redesign around larger scale-up domains, lower precision, MoE communication, and distributed cache movement, you get the architectural benefit.&lt;/p&gt;
-&lt;h2&gt;Migration planning questions&lt;span class="hx:absolute hx:-mt-20" id="migration-planning-questions"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="migration-planning-questions"&gt;Migration planning questions&lt;span class="hx:absolute hx:-mt-20" id="migration-planning-questions"&gt;&lt;/span&gt;
 &lt;a href="#migration-planning-questions" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Before moving a workload forward a generation, I would ask:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Does the model become memory-bound, compute-bound, or communication-bound at target concurrency?&lt;/li&gt;
@@ -106,7 +106,7 @@ data-copied-label="Copied!"
 &lt;li&gt;Is the gateway ready to route by model, precision, cache locality, and SLO class?&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The best migration plans are not &amp;ldquo;replace H100 with Blackwell.&amp;rdquo; They are &amp;ldquo;move this workload to a different hardware-software operating point and prove the token economics improved.&amp;rdquo;&lt;/p&gt;
-&lt;h2&gt;What actually changes in design reviews&lt;span class="hx:absolute hx:-mt-20" id="what-actually-changes-in-design-reviews"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-actually-changes-in-design-reviews"&gt;What actually changes in design reviews&lt;span class="hx:absolute hx:-mt-20" id="what-actually-changes-in-design-reviews"&gt;&lt;/span&gt;
 &lt;a href="#what-actually-changes-in-design-reviews" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ask different questions:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Before:&lt;/strong&gt; Can the model fit on one GPU?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Now:&lt;/strong&gt; What model, precision, KV cache size, and concurrency target fit inside the latency SLO?&lt;/p&gt;
@@ -118,7 +118,7 @@ data-copied-label="Copied!"
 &lt;p&gt;&lt;strong&gt;Now:&lt;/strong&gt; Is the backend meeting token SLOs, preserving cache locality, and avoiding queue buildup?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Before:&lt;/strong&gt; Which GPU is fastest?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Now:&lt;/strong&gt; Which hardware-software stack gives the best realized economics for this workload?&lt;/p&gt;
-&lt;h2&gt;Caveats, because reality is rude&lt;span class="hx:absolute hx:-mt-20" id="caveats-because-reality-is-rude"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="caveats-because-reality-is-rude"&gt;Caveats, because reality is rude&lt;span class="hx:absolute hx:-mt-20" id="caveats-because-reality-is-rude"&gt;&lt;/span&gt;
 &lt;a href="#caveats-because-reality-is-rude" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Blackwell will not fix:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;bad prompts&lt;/li&gt;
@@ -130,16 +130,16 @@ data-copied-label="Copied!"
 &lt;li&gt;unmeasured workload distributions&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Also, vendor benchmarks are not your workload. MLPerf is useful because it is standardized and public, but production traffic has different sequence lengths, tenant behavior, cache reuse, retries, and quality constraints. Use public benchmarks to choose what to test. Use your own workload to choose what to buy.&lt;/p&gt;
-&lt;h2&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="closing"&gt;Closing&lt;span class="hx:absolute hx:-mt-20" id="closing"&gt;&lt;/span&gt;
 &lt;a href="#closing" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The move from H100 to H200 to Blackwell is not just a chart moving up and to the right. It is a shift from GPU-centric inference toward stack-centric inference.&lt;/p&gt;
 &lt;p&gt;H100 made the modern playbook real. H200 gave memory-heavy workloads more room. Blackwell pushes architects toward lower precision, larger NVLink domains, MoE-aware design, and software that treats tokens as the economic unit.&lt;/p&gt;
 &lt;p&gt;That is the real change: the winning architecture is no longer the one with the biggest accelerator number. It is the one that turns the full stack into useful tokens, predictably and cheaply.&lt;/p&gt;
 &lt;p&gt;The spreadsheet may still have FLOPS in it. Just do not let FLOPS drive.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;H200 memory and MLPerf context: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/"target="_blank" rel="noopener"&gt;NVIDIA H200 MLPerf blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/"target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;GB200 NVL72 and NVLink scale-up: &lt;a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/"target="_blank" rel="noopener"&gt;GB200 NVL72 product page&lt;/a&gt;, &lt;a href="https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/"target="_blank" rel="noopener"&gt;GB200 NVL72 technical blog&lt;/a&gt;, and &lt;a href="https://developer.nvidia.com/blog/how-nvidia-gb200-nvl72-and-nvidia-dynamo-boost-inference-performance-for-moe-models/"target="_blank" rel="noopener"&gt;GB200/Dynamo MoE blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Blackwell and MoE inference optimizations: &lt;a href="https://developer.nvidia.com/blog/delivering-massive-performance-leaps-for-mixture-of-experts-inference-on-nvidia-blackwell/"target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;TensorRT-LLM and NIM: &lt;a href="https://docs.nvidia.com/tensorrt-llm/index.html"target="_blank" rel="noopener"&gt;TensorRT-LLM docs&lt;/a&gt; and &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/"target="_blank" rel="noopener"&gt;NIM overview&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;H200 memory and MLPerf context: &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/" target="_blank" rel="noopener"&gt;NVIDIA H200 MLPerf blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Blackwell MLPerf Inference v5.0: &lt;a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-massive-performance-leaps-in-mlperf-inference-v5-0/" target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;GB200 NVL72 and NVLink scale-up: &lt;a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/" target="_blank" rel="noopener"&gt;GB200 NVL72 product page&lt;/a&gt;, &lt;a href="https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/" target="_blank" rel="noopener"&gt;GB200 NVL72 technical blog&lt;/a&gt;, and &lt;a href="https://developer.nvidia.com/blog/how-nvidia-gb200-nvl72-and-nvidia-dynamo-boost-inference-performance-for-moe-models/" target="_blank" rel="noopener"&gt;GB200/Dynamo MoE blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Blackwell and MoE inference optimizations: &lt;a href="https://developer.nvidia.com/blog/delivering-massive-performance-leaps-for-mixture-of-experts-inference-on-nvidia-blackwell/" target="_blank" rel="noopener"&gt;NVIDIA technical blog&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;TensorRT-LLM and NIM: &lt;a href="https://docs.nvidia.com/tensorrt-llm/index.html" target="_blank" rel="noopener"&gt;TensorRT-LLM docs&lt;/a&gt; and &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/" target="_blank" rel="noopener"&gt;NIM overview&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

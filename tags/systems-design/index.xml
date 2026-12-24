@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Systems-Design</title><link>https://acethecloud.com/tags/systems-design/</link><description>Recent content in Systems-Design on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 09 May 2026 11:00:00 +0530</lastBuildDate><atom:link href="https://acethecloud.com/tags/systems-design/index.xml" rel="self" type="application/rss+xml"/><item><title>Production LLM Systems Tutorial 1: End-to-End Application Design</title><link>https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/</link><pubDate>Sat, 09 May 2026 11:00:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/01-end-to-end-architecture.svg" alt="End-to-end production LLM application architecture with client, gateway, orchestrator, retrieval, tools, LLM gateway, inference, streaming, and telemetry" loading="lazy" /&gt;
 &lt;figcaption&gt;A production LLM application is a request path with state, policy, retrieval, tools, model routing, and telemetry around the model call.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;The target architecture&lt;span class="hx:absolute hx:-mt-20" id="the-target-architecture"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-target-architecture"&gt;The target architecture&lt;span class="hx:absolute hx:-mt-20" id="the-target-architecture"&gt;&lt;/span&gt;
 &lt;a href="#the-target-architecture" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Start with the full request path:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;client
@@ -53,7 +53,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Do not draw &amp;ldquo;app -&amp;gt; LLM -&amp;gt; answer.&amp;rdquo; That hides every decision that matters.&lt;/p&gt;
-&lt;h2&gt;Step 1: Choose the interaction contract&lt;span class="hx:absolute hx:-mt-20" id="step-1-choose-the-interaction-contract"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-1-choose-the-interaction-contract"&gt;Step 1: Choose the interaction contract&lt;span class="hx:absolute hx:-mt-20" id="step-1-choose-the-interaction-contract"&gt;&lt;/span&gt;
 &lt;a href="#step-1-choose-the-interaction-contract" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For chat-like applications, streaming is usually the default. The user feels time to first token before they feel total latency. A 700 ms TTFT with a 6 second full answer often feels better than a silent 3 second request-response call.&lt;/p&gt;
 &lt;p&gt;Use Server-Sent Events when the server mostly streams tokens and status events to the browser. Use WebSocket when the client also needs low-latency bidirectional events, such as collaborative editing, voice turn-taking, or live tool state.&lt;/p&gt;
 &lt;p&gt;A good stream emits more than tokens:&lt;/p&gt;
@@ -80,7 +80,7 @@ data-copied-label="Copied!"
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/01-streaming-events.svg" alt="Typed streaming event contract showing started, retrieval, token delta, tool, usage, and terminal events" loading="lazy" /&gt;
 &lt;figcaption&gt;Streaming should expose typed lifecycle events, not just raw token chunks.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Step 2: Treat conversation state as product data&lt;span class="hx:absolute hx:-mt-20" id="step-2-treat-conversation-state-as-product-data"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-2-treat-conversation-state-as-product-data"&gt;Step 2: Treat conversation state as product data&lt;span class="hx:absolute hx:-mt-20" id="step-2-treat-conversation-state-as-product-data"&gt;&lt;/span&gt;
 &lt;a href="#step-2-treat-conversation-state-as-product-data" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;There are three common state models:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -110,7 +110,7 @@ data-copied-label="Copied!"
 &lt;/table&gt;
 &lt;p&gt;Do not blindly replay the full conversation. Context windows are larger now, but cost and attention quality still matter. Use a sliding window for recent turns, a summary for older turns, and retrieval for specific prior facts.&lt;/p&gt;
 &lt;p&gt;The dangerous part is tenant separation. Every session, prompt template, retrieved document, tool call, and cache entry needs a tenant boundary. If you share a semantic cache across tenants without strict namespacing, you have built a data leak with a nice latency profile.&lt;/p&gt;
-&lt;h2&gt;Step 3: Make the orchestrator explicit&lt;span class="hx:absolute hx:-mt-20" id="step-3-make-the-orchestrator-explicit"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-3-make-the-orchestrator-explicit"&gt;Step 3: Make the orchestrator explicit&lt;span class="hx:absolute hx:-mt-20" id="step-3-make-the-orchestrator-explicit"&gt;&lt;/span&gt;
 &lt;a href="#step-3-make-the-orchestrator-explicit" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The orchestrator is where the application becomes more than a prompt wrapper. It owns:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;prompt version selection&lt;/li&gt;
@@ -145,7 +145,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Agents can be useful, but do not make every request an agent loop. A password reset question, a refund policy lookup, and a code migration task do not need the same control flow.&lt;/p&gt;
-&lt;h2&gt;Step 4: Put a gateway between your app and model providers&lt;span class="hx:absolute hx:-mt-20" id="step-4-put-a-gateway-between-your-app-and-model-providers"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-4-put-a-gateway-between-your-app-and-model-providers"&gt;Step 4: Put a gateway between your app and model providers&lt;span class="hx:absolute hx:-mt-20" id="step-4-put-a-gateway-between-your-app-and-model-providers"&gt;&lt;/span&gt;
 &lt;a href="#step-4-put-a-gateway-between-your-app-and-model-providers" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;An LLM gateway pays for itself quickly. It should handle:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;provider credentials&lt;/li&gt;
@@ -159,7 +159,7 @@ data-copied-label="Copied!"
 &lt;/ul&gt;
 &lt;p&gt;Do not let every service call model providers directly. That creates duplicate retry logic, inconsistent safety policy, and impossible cost attribution.&lt;/p&gt;
 &lt;p&gt;The gateway also owns idempotency. Token-charging APIs make duplicate retries expensive. If the client retries the same request after a timeout, the backend should be able to return the prior result or resume the stream instead of generating twice.&lt;/p&gt;
-&lt;h2&gt;Step 5: Add graceful degradation&lt;span class="hx:absolute hx:-mt-20" id="step-5-add-graceful-degradation"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-5-add-graceful-degradation"&gt;Step 5: Add graceful degradation&lt;span class="hx:absolute hx:-mt-20" id="step-5-add-graceful-degradation"&gt;&lt;/span&gt;
 &lt;a href="#step-5-add-graceful-degradation" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;There are four failure modes worth designing on day one:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -188,7 +188,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Graceful degradation is not fake confidence. If the answer needs fresh retrieved evidence, say the system cannot complete the task rather than producing a polished guess.&lt;/p&gt;
-&lt;h2&gt;Step 6: Define the minimum telemetry contract&lt;span class="hx:absolute hx:-mt-20" id="step-6-define-the-minimum-telemetry-contract"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-6-define-the-minimum-telemetry-contract"&gt;Step 6: Define the minimum telemetry contract&lt;span class="hx:absolute hx:-mt-20" id="step-6-define-the-minimum-telemetry-contract"&gt;&lt;/span&gt;
 &lt;a href="#step-6-define-the-minimum-telemetry-contract" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every request should produce a trace with:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;tenant id and feature name&lt;/li&gt;
@@ -201,7 +201,7 @@ data-copied-label="Copied!"
 &lt;li&gt;final status and user feedback&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Redact sensitive fields before storage. Observability that stores raw private prompts without a policy will eventually become the incident.&lt;/p&gt;
-&lt;h2&gt;A practical build order&lt;span class="hx:absolute hx:-mt-20" id="a-practical-build-order"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-practical-build-order"&gt;A practical build order&lt;span class="hx:absolute hx:-mt-20" id="a-practical-build-order"&gt;&lt;/span&gt;
 &lt;a href="#a-practical-build-order" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Build in this order:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Gateway with auth, rate limits, and request ids.&lt;/li&gt;
@@ -216,11 +216,11 @@ data-copied-label="Copied!"
 &lt;li&gt;Human escalation for low-confidence or high-risk outputs.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;The order matters. If you add retrieval and tools before request identity, tracing, and idempotency, debugging becomes guesswork.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;OpenAI, &amp;ldquo;Streaming API responses&amp;rdquo;: &lt;a href="https://platform.openai.com/docs/guides/streaming-responses"target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/guides/streaming-responses&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;OpenAI API Reference, &amp;ldquo;Streaming events&amp;rdquo;: &lt;a href="https://platform.openai.com/docs/api-reference/responses-streaming"target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/api-reference/responses-streaming&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;MDN, &amp;ldquo;Using server-sent events&amp;rdquo;: &lt;a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"target="_blank" rel="noopener"&gt;https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;MDN, &amp;ldquo;WebSocket&amp;rdquo;: &lt;a href="https://developer.mozilla.org/docs/Web/API/WebSocket"target="_blank" rel="noopener"&gt;https://developer.mozilla.org/docs/Web/API/WebSocket&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;AWS Well-Architected, &amp;ldquo;Make all responses idempotent&amp;rdquo;: &lt;a href="https://docs.aws.amazon.com/wellarchitected/2023-04-10/framework/rel_prevent_interaction_failure_idempotent.html"target="_blank" rel="noopener"&gt;https://docs.aws.amazon.com/wellarchitected/2023-04-10/framework/rel_prevent_interaction_failure_idempotent.html&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenAI, &amp;ldquo;Streaming API responses&amp;rdquo;: &lt;a href="https://platform.openai.com/docs/guides/streaming-responses" target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/guides/streaming-responses&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenAI API Reference, &amp;ldquo;Streaming events&amp;rdquo;: &lt;a href="https://platform.openai.com/docs/api-reference/responses-streaming" target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/api-reference/responses-streaming&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;MDN, &amp;ldquo;Using server-sent events&amp;rdquo;: &lt;a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" target="_blank" rel="noopener"&gt;https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;MDN, &amp;ldquo;WebSocket&amp;rdquo;: &lt;a href="https://developer.mozilla.org/docs/Web/API/WebSocket" target="_blank" rel="noopener"&gt;https://developer.mozilla.org/docs/Web/API/WebSocket&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;AWS Well-Architected, &amp;ldquo;Make all responses idempotent&amp;rdquo;: &lt;a href="https://docs.aws.amazon.com/wellarchitected/2023-04-10/framework/rel_prevent_interaction_failure_idempotent.html" target="_blank" rel="noopener"&gt;https://docs.aws.amazon.com/wellarchitected/2023-04-10/framework/rel_prevent_interaction_failure_idempotent.html&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

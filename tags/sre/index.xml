@@ -52,7 +52,7 @@
 &lt;p&gt;In conclusion, debugging in Azure Cloud can be a complex and challenging task, but with the right tools and techniques, it is possible to identify and resolve issues in your production environment.
 Whether you are using the Azure Portal, remote debugging tools, or performance monitoring tools, it is important to approach debugging in a systematic and methodical way in order to quickly and effectively resolve issues. 💻&lt;/p&gt;</description></item><item><title>Maximize your productivity as an SRE with these 100 Linux commands 💪</title><link>https://acethecloud.com/blog/linux-commands-for-sre/</link><pubDate>Sat, 25 Dec 2021 22:18:07 +0600</pubDate><guid>https://acethecloud.com/blog/linux-commands-for-sre/</guid><description>
 &lt;p&gt;Site Reliability Engineer (SRE) is a role within an organization that is responsible for ensuring the reliability, performance, and uptime of the company&amp;rsquo;s systems and applications. SREs work closely with development teams to design, build, and maintain scalable and reliable systems, and use a combination of software engineering and operations skills to improve the reliability and performance of the company&amp;rsquo;s systems.&lt;/p&gt;
-&lt;h3&gt;Here are some tips for debugging as an SRE&lt;span class="hx:absolute hx:-mt-20" id="here-are-some-tips-for-debugging-as-an-sre"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="here-are-some-tips-for-debugging-as-an-sre"&gt;Here are some tips for debugging as an SRE&lt;span class="hx:absolute hx:-mt-20" id="here-are-some-tips-for-debugging-as-an-sre"&gt;&lt;/span&gt;
 &lt;a href="#here-are-some-tips-for-debugging-as-an-sre" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Gather as much information as possible&lt;/strong&gt; : Before starting to debug, try to gather as much information as possible about the problem. This might include logs, error messages, system metrics, and any relevant configuration files.&lt;/p&gt;
@@ -73,7 +73,7 @@ Whether you are using the Azure Portal, remote debugging tools, or performance m
 &lt;p&gt;&lt;strong&gt;Document your work&lt;/strong&gt; : Document the steps you took to debug the problem and the solution you implemented. This will help you understand the problem better and make it easier to troubleshoot similar issues in the future.&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;h3&gt;Best Practices for SRE&lt;span class="hx:absolute hx:-mt-20" id="best-practices-for-sre"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="best-practices-for-sre"&gt;Best Practices for SRE&lt;span class="hx:absolute hx:-mt-20" id="best-practices-for-sre"&gt;&lt;/span&gt;
 &lt;a href="#best-practices-for-sre" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Monitor and alert on key performance indicators (KPIs)&lt;/strong&gt; : Monitor key performance indicators (KPIs) for your systems and applications, and set up alerts to notify you when something goes wrong. This will help you quickly identify and resolve problems before they become critical.&lt;/p&gt;
@@ -97,7 +97,7 @@ Whether you are using the Azure Portal, remote debugging tools, or performance m
 &lt;p&gt;&lt;strong&gt;Document processes and procedures&lt;/strong&gt; : Document processes and procedures for common tasks, such as troubleshooting, deployment, and maintenance. This will help you and other team members understand how your systems work and how to fix problems when they arise.&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;h3&gt;Here is a list of 100 Linux commands that a SRE (Site Reliability Engineer) might find useful, along with brief descriptions and code examples for each:&lt;span class="hx:absolute hx:-mt-20" id="here-is-a-list-of-100-linux-commands-that-a-sre-site-reliability-engineer-might-find-useful-along-with-brief-descriptions-and-code-examples-for-each"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="here-is-a-list-of-100-linux-commands-that-a-sre-site-reliability-engineer-might-find-useful-along-with-brief-descriptions-and-code-examples-for-each"&gt;Here is a list of 100 Linux commands that a SRE (Site Reliability Engineer) might find useful, along with brief descriptions and code examples for each:&lt;span class="hx:absolute hx:-mt-20" id="here-is-a-list-of-100-linux-commands-that-a-sre-site-reliability-engineer-might-find-useful-along-with-brief-descriptions-and-code-examples-for-each"&gt;&lt;/span&gt;
 &lt;a href="#here-is-a-list-of-100-linux-commands-that-a-sre-site-reliability-engineer-might-find-useful-along-with-brief-descriptions-and-code-examples-for-each" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;ol&gt;
 &lt;li&gt;ls - List directory contents&lt;/li&gt;
 &lt;/ol&gt;

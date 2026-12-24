@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Observability</title><link>https://acethecloud.com/tags/observability/</link><description>Recent content in Observability on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 09 May 2026 10:20:00 +0530</lastBuildDate><atom:link href="https://acethecloud.com/tags/observability/index.xml" rel="self" type="application/rss+xml"/><item><title>Production LLM Systems Tutorial 5: Monitoring and Observability</title><link>https://acethecloud.com/blog/production-llm-systems-monitoring-observability/</link><pubDate>Sat, 09 May 2026 10:20:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-monitoring-observability/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/05-observability-layers.svg" alt="LLM observability layers for system metrics, answer quality, drift, privacy, and request tracing" loading="lazy" /&gt;
 &lt;figcaption&gt;LLM observability needs system health, quality signals, drift detection, privacy controls, and trace correlation.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Layer 1: System observability&lt;span class="hx:absolute hx:-mt-20" id="layer-1-system-observability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="layer-1-system-observability"&gt;Layer 1: System observability&lt;span class="hx:absolute hx:-mt-20" id="layer-1-system-observability"&gt;&lt;/span&gt;
 &lt;a href="#layer-1-system-observability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;System metrics answer: &amp;ldquo;Is the service healthy?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;table&gt;
@@ -97,7 +97,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;That trace tells you what to fix.&lt;/p&gt;
-&lt;h2&gt;Layer 2: Quality observability&lt;span class="hx:absolute hx:-mt-20" id="layer-2-quality-observability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="layer-2-quality-observability"&gt;Layer 2: Quality observability&lt;span class="hx:absolute hx:-mt-20" id="layer-2-quality-observability"&gt;&lt;/span&gt;
 &lt;a href="#layer-2-quality-observability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Quality metrics answer: &amp;ldquo;Is the system useful and safe?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;table&gt;
@@ -139,7 +139,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;LLM-as-judge can help, but do not treat it as truth. Judges have bias. They can prefer longer answers, familiar wording, and their own model family&amp;rsquo;s style. Calibrate judges against human-labeled examples and use pairwise comparisons when subjective quality matters.&lt;/p&gt;
-&lt;h2&gt;Layer 3: Drift observability&lt;span class="hx:absolute hx:-mt-20" id="layer-3-drift-observability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="layer-3-drift-observability"&gt;Layer 3: Drift observability&lt;span class="hx:absolute hx:-mt-20" id="layer-3-drift-observability"&gt;&lt;/span&gt;
 &lt;a href="#layer-3-drift-observability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Drift metrics answer: &amp;ldquo;Is the input or output distribution changing?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Watch:&lt;/p&gt;
 &lt;ul&gt;
@@ -154,7 +154,7 @@ data-copied-label="Copied!"
 &lt;li&gt;cost per task&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Example: if retrieval scores drop after a document migration, the model may still answer fluently, but evidence quality has degraded. That is a RAG incident, even if uptime is perfect.&lt;/p&gt;
-&lt;h2&gt;Trace schema&lt;span class="hx:absolute hx:-mt-20" id="trace-schema"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="trace-schema"&gt;Trace schema&lt;span class="hx:absolute hx:-mt-20" id="trace-schema"&gt;&lt;/span&gt;
 &lt;a href="#trace-schema" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use one trace per user request and child spans for each operation:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;trace: request_id=req_123
@@ -209,7 +209,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2&gt;Privacy rules&lt;span class="hx:absolute hx:-mt-20" id="privacy-rules"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="privacy-rules"&gt;Privacy rules&lt;span class="hx:absolute hx:-mt-20" id="privacy-rules"&gt;&lt;/span&gt;
 &lt;a href="#privacy-rules" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Prompt and response capture is sensitive. Before storing traces:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;redact PII&lt;/li&gt;
@@ -220,7 +220,7 @@ data-copied-label="Copied!"
 &lt;li&gt;avoid logging secrets in tool arguments&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;For high-risk domains, store structured summaries and references instead of raw prompts by default.&lt;/p&gt;
-&lt;h2&gt;Alerting&lt;span class="hx:absolute hx:-mt-20" id="alerting"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="alerting"&gt;Alerting&lt;span class="hx:absolute hx:-mt-20" id="alerting"&gt;&lt;/span&gt;
 &lt;a href="#alerting" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Useful alerts are tied to user impact:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -257,14 +257,14 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Do not alert on every odd model answer. Use sampling, eval thresholds, and aggregate trends.&lt;/p&gt;
-&lt;h2&gt;Tooling&lt;span class="hx:absolute hx:-mt-20" id="tooling"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tooling"&gt;Tooling&lt;span class="hx:absolute hx:-mt-20" id="tooling"&gt;&lt;/span&gt;
 &lt;a href="#tooling" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Common tools include Langfuse, LangSmith, Arize Phoenix, Helicone, Weights &amp;amp; Biases, and OpenTelemetry-based pipelines. The exact vendor matters less than the trace model. If your trace does not show retrieval, prompt version, model route, tool calls, token usage, and cost, you will still be debugging blind.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;OpenTelemetry, &amp;ldquo;Semantic conventions for generative AI systems&amp;rdquo;: &lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/"target="_blank" rel="noopener"&gt;https://opentelemetry.io/docs/specs/semconv/gen-ai/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Langfuse, &amp;ldquo;LLM Observability and Application Tracing&amp;rdquo;: &lt;a href="https://langfuse.com/docs/observability/overview"target="_blank" rel="noopener"&gt;https://langfuse.com/docs/observability/overview&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Arize Phoenix documentation: &lt;a href="https://arize.com/docs/phoenix"target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Helicone documentation: &lt;a href="https://docs.helicone.ai/getting-started/platform-overview"target="_blank" rel="noopener"&gt;https://docs.helicone.ai/getting-started/platform-overview&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenTelemetry, &amp;ldquo;Semantic conventions for generative AI systems&amp;rdquo;: &lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener"&gt;https://opentelemetry.io/docs/specs/semconv/gen-ai/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Langfuse, &amp;ldquo;LLM Observability and Application Tracing&amp;rdquo;: &lt;a href="https://langfuse.com/docs/observability/overview" target="_blank" rel="noopener"&gt;https://langfuse.com/docs/observability/overview&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Arize Phoenix documentation: &lt;a href="https://arize.com/docs/phoenix" target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Helicone documentation: &lt;a href="https://docs.helicone.ai/getting-started/platform-overview" target="_blank" rel="noopener"&gt;https://docs.helicone.ai/getting-started/platform-overview&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Agents Need Seatbelts: Guardrails and Infinite-Loop Detection for Tool-Using AI</title><link>https://acethecloud.com/blog/agent-guardrails-infinite-loop-detection/</link><pubDate>Wed, 06 May 2026 09:40:00 +0530</pubDate><guid>https://acethecloud.com/blog/agent-guardrails-infinite-loop-detection/</guid><description>
 &lt;p&gt;An agent without guardrails is just a while loop with a credit card.&lt;/p&gt;
 &lt;p&gt;Tool-using agents are powerful because they can observe, plan, call tools, inspect results, and try again. That same loop is the source of the most boring and expensive failure mode in agent systems:&lt;/p&gt;
@@ -283,7 +283,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;No explosion. No dramatic exception. Just a polite machine spending money while making no progress.&lt;/p&gt;
 &lt;p&gt;Guardrails are not a single classifier. They are a control system around the loop.&lt;/p&gt;
-&lt;h2&gt;The loop is the product&lt;span class="hx:absolute hx:-mt-20" id="the-loop-is-the-product"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-loop-is-the-product"&gt;The loop is the product&lt;span class="hx:absolute hx:-mt-20" id="the-loop-is-the-product"&gt;&lt;/span&gt;
 &lt;a href="#the-loop-is-the-product" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A production agent loop has state:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;user goal&lt;/li&gt;
@@ -332,7 +332,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;The loop is where safety and cost controls have to live. A one-time input filter is not enough.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Guardrail layers&lt;span class="hx:absolute hx:-mt-20" id="guardrail-layers"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="guardrail-layers"&gt;Guardrail layers&lt;span class="hx:absolute hx:-mt-20" id="guardrail-layers"&gt;&lt;/span&gt;
 &lt;a href="#guardrail-layers" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A useful agent stack has several guardrails:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -374,7 +374,7 @@ data-copied-label="Copied!"
 &lt;/table&gt;
 &lt;p&gt;OpenAI&amp;rsquo;s Agents SDK has guardrail concepts around validating inputs and outputs. NVIDIA NeMo Guardrails uses rails to define conversational and action constraints. LangGraph exposes recursion limits to stop runaway graph execution. AutoGen and CrewAI expose iteration or auto-reply limits. OWASP&amp;rsquo;s LLM Top 10 calls out prompt injection, sensitive information disclosure, and excessive agency as major application risks.&lt;/p&gt;
 &lt;p&gt;Different frameworks, same lesson: control the loop.&lt;/p&gt;
-&lt;h2&gt;Infinite loops are usually &amp;ldquo;no progress&amp;rdquo; loops&lt;span class="hx:absolute hx:-mt-20" id="infinite-loops-are-usually-no-progress-loops"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="infinite-loops-are-usually-no-progress-loops"&gt;Infinite loops are usually &amp;ldquo;no progress&amp;rdquo; loops&lt;span class="hx:absolute hx:-mt-20" id="infinite-loops-are-usually-no-progress-loops"&gt;&lt;/span&gt;
 &lt;a href="#infinite-loops-are-usually-no-progress-loops" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Most bad loops are not exact repeats. They are semantically repetitive:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;search &amp;#34;pricing policy&amp;#34;
@@ -427,7 +427,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;If the fingerprint repeats, or changes without adding facts, slow down or stop.&lt;/p&gt;
-&lt;h2&gt;Budgets are guardrails&lt;span class="hx:absolute hx:-mt-20" id="budgets-are-guardrails"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="budgets-are-guardrails"&gt;Budgets are guardrails&lt;span class="hx:absolute hx:-mt-20" id="budgets-are-guardrails"&gt;&lt;/span&gt;
 &lt;a href="#budgets-are-guardrails" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every agent run should have budgets:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;max steps&lt;/li&gt;
@@ -474,7 +474,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;Stopping is a feature. The agent should know when to ask for help instead of improvising forever.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Tool authorization&lt;span class="hx:absolute hx:-mt-20" id="tool-authorization"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tool-authorization"&gt;Tool authorization&lt;span class="hx:absolute hx:-mt-20" id="tool-authorization"&gt;&lt;/span&gt;
 &lt;a href="#tool-authorization" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every tool should declare:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;required permissions&lt;/li&gt;
@@ -497,7 +497,7 @@ data-copied-label="Copied!"
 &lt;li&gt;browser automation&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The model should not decide alone whether it is allowed to send money, delete data, or email a customer. That decision belongs to policy code.&lt;/p&gt;
-&lt;h2&gt;Production controls&lt;span class="hx:absolute hx:-mt-20" id="production-controls"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="production-controls"&gt;Production controls&lt;span class="hx:absolute hx:-mt-20" id="production-controls"&gt;&lt;/span&gt;
 &lt;a href="#production-controls" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Build the runtime with:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;step-by-step tracing&lt;/li&gt;
@@ -512,7 +512,7 @@ data-copied-label="Copied!"
 &lt;li&gt;replay harness for failed runs&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If you cannot replay an agent failure, you cannot debug it. If you cannot bound an agent run, you cannot price it.&lt;/p&gt;
-&lt;h2&gt;The answer is not &amp;ldquo;more guardrails&amp;rdquo;&lt;span class="hx:absolute hx:-mt-20" id="the-answer-is-not-more-guardrails"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-answer-is-not-more-guardrails"&gt;The answer is not &amp;ldquo;more guardrails&amp;rdquo;&lt;span class="hx:absolute hx:-mt-20" id="the-answer-is-not-more-guardrails"&gt;&lt;/span&gt;
 &lt;a href="#the-answer-is-not-more-guardrails" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Too many guardrails can make agents useless. The goal is not to block everything. The goal is to make the agent&amp;rsquo;s freedom explicit:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;what can it do?
@@ -533,14 +533,14 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;That is the contract. Once the contract is explicit, the agent becomes a system rather than a surprise.&lt;/p&gt;
-&lt;h2&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-worth-reading"&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
 &lt;a href="#sources-worth-reading" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://openai.github.io/openai-agents-python/guardrails/"target="_blank" rel="noopener"&gt;OpenAI Agents SDK guardrails&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.nvidia.com/nemo/guardrails/latest/"target="_blank" rel="noopener"&gt;NVIDIA NeMo Guardrails&lt;/a&gt; for conversational and action guardrails.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.langchain.com/oss/python/langgraph/GRAPH_RECURSION_LIMIT"target="_blank" rel="noopener"&gt;LangGraph recursion limit docs&lt;/a&gt; for graph loop protection.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://microsoft.github.io/autogen/"target="_blank" rel="noopener"&gt;AutoGen agent chat docs&lt;/a&gt; for agent interaction controls.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.crewai.com/"target="_blank" rel="noopener"&gt;CrewAI max iterations docs&lt;/a&gt; for execution limits.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/"target="_blank" rel="noopener"&gt;OWASP Top 10 for LLM Applications&lt;/a&gt; for prompt injection, sensitive data, and excessive agency risks.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noopener"&gt;OpenAI Agents SDK guardrails&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.nvidia.com/nemo/guardrails/latest/" target="_blank" rel="noopener"&gt;NVIDIA NeMo Guardrails&lt;/a&gt; for conversational and action guardrails.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.langchain.com/oss/python/langgraph/GRAPH_RECURSION_LIMIT" target="_blank" rel="noopener"&gt;LangGraph recursion limit docs&lt;/a&gt; for graph loop protection.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://microsoft.github.io/autogen/" target="_blank" rel="noopener"&gt;AutoGen agent chat docs&lt;/a&gt; for agent interaction controls.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.crewai.com/" target="_blank" rel="noopener"&gt;CrewAI max iterations docs&lt;/a&gt; for execution limits.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener"&gt;OWASP Top 10 for LLM Applications&lt;/a&gt; for prompt injection, sensitive data, and excessive agency risks.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Your Token Bill Has a Leak: Cost Monitoring for Hidden LLM Waste</title><link>https://acethecloud.com/blog/cost-monitoring-hidden-token-leaks/</link><pubDate>Wed, 06 May 2026 09:20:00 +0530</pubDate><guid>https://acethecloud.com/blog/cost-monitoring-hidden-token-leaks/</guid><description>
 &lt;p&gt;LLM cost leaks rarely announce themselves.&lt;/p&gt;
 &lt;p&gt;They hide in places that feel harmless:&lt;/p&gt;
@@ -555,7 +555,7 @@ data-copied-label="Copied!"
 &lt;li&gt;&amp;ldquo;temporary&amp;rdquo; debug context that became permanent&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The bill arrives later. It is always on time.&lt;/p&gt;
-&lt;h2&gt;Start with token accounting, not vibes&lt;span class="hx:absolute hx:-mt-20" id="start-with-token-accounting-not-vibes"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="start-with-token-accounting-not-vibes"&gt;Start with token accounting, not vibes&lt;span class="hx:absolute hx:-mt-20" id="start-with-token-accounting-not-vibes"&gt;&lt;/span&gt;
 &lt;a href="#start-with-token-accounting-not-vibes" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every request should produce a usage record:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -623,7 +623,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;A cost dashboard that ignores hidden work will make the wrong team look innocent.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Hidden leak 1: schema bloat&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-1-schema-bloat"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-1-schema-bloat"&gt;Hidden leak 1: schema bloat&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-1-schema-bloat"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-1-schema-bloat" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Tool schemas are useful. They are also repetitive. A large agent with dozens of tools can send thousands of schema tokens per request.&lt;/p&gt;
 &lt;p&gt;Mitigations:&lt;/p&gt;
 &lt;ul&gt;
@@ -634,7 +634,7 @@ data-copied-label="Copied!"
 &lt;li&gt;measure schema tokens separately&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If the tool list grows every sprint, your token bill is doing product management without permission.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 2: RAG over-retrieval&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-2-rag-over-retrieval"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-2-rag-over-retrieval"&gt;Hidden leak 2: RAG over-retrieval&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-2-rag-over-retrieval"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-2-rag-over-retrieval" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;RAG systems love stuffing context. The model may use three paragraphs while the prompt carries twenty.&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;ul&gt;
@@ -646,7 +646,7 @@ data-copied-label="Copied!"
 &lt;li&gt;per-source token cost&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If a chunk never supports an answer, it should not keep getting invited to dinner.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 3: retries and fallbacks&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-3-retries-and-fallbacks"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-3-retries-and-fallbacks"&gt;Hidden leak 3: retries and fallbacks&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-3-retries-and-fallbacks"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-3-retries-and-fallbacks" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Retries are necessary. Blind retries are expensive.&lt;/p&gt;
 &lt;p&gt;Record:&lt;/p&gt;
 &lt;ul&gt;
@@ -658,7 +658,7 @@ data-copied-label="Copied!"
 &lt;li&gt;user-visible success&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;A retry after a malformed JSON output is different from a retry after a timeout. One may need constrained decoding. The other may need queue control.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 4: agents that do not stop&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-4-agents-that-do-not-stop"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-4-agents-that-do-not-stop"&gt;Hidden leak 4: agents that do not stop&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-4-agents-that-do-not-stop"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-4-agents-that-do-not-stop" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Agents can burn tokens in tool loops:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;search -&amp;gt; summarize -&amp;gt; search again -&amp;gt; summarize again -&amp;gt; rethink -&amp;gt; search&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -683,7 +683,7 @@ data-copied-label="Copied!"
 &lt;li&gt;max repeated tool/action pairs&lt;/li&gt;
 &lt;li&gt;no-progress detector&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;Hidden leak 5: cancellation that does not propagate&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;Hidden leak 5: cancellation that does not propagate&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-5-cancellation-that-does-not-propagate" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;If the user closes the tab, the backend should stop generating. If the stream disconnects and the GPU keeps decoding for 30 seconds, those tokens are pure waste.&lt;/p&gt;
 &lt;p&gt;Every streaming system needs:&lt;/p&gt;
 &lt;ul&gt;
@@ -693,7 +693,7 @@ data-copied-label="Copied!"
 &lt;li&gt;aborted stream metrics&lt;/li&gt;
 &lt;li&gt;cleanup for held KV cache and queue slots&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;Cost dashboard that actually helps&lt;span class="hx:absolute hx:-mt-20" id="cost-dashboard-that-actually-helps"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="cost-dashboard-that-actually-helps"&gt;Cost dashboard that actually helps&lt;span class="hx:absolute hx:-mt-20" id="cost-dashboard-that-actually-helps"&gt;&lt;/span&gt;
 &lt;a href="#cost-dashboard-that-actually-helps" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;At minimum:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -765,7 +765,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;Use real numbers from your stack. The categories are the point; the sample values are placeholders.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Budget controls&lt;span class="hx:absolute hx:-mt-20" id="budget-controls"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="budget-controls"&gt;Budget controls&lt;span class="hx:absolute hx:-mt-20" id="budget-controls"&gt;&lt;/span&gt;
 &lt;a href="#budget-controls" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dashboards are not enough. Add controls:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;per-tenant daily and monthly budgets&lt;/li&gt;
@@ -807,7 +807,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2&gt;The metric to optimize&lt;span class="hx:absolute hx:-mt-20" id="the-metric-to-optimize"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-metric-to-optimize"&gt;The metric to optimize&lt;span class="hx:absolute hx:-mt-20" id="the-metric-to-optimize"&gt;&lt;/span&gt;
 &lt;a href="#the-metric-to-optimize" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Do not optimize for lowest token count. Optimize for:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cost per successful task inside SLO&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -824,10 +824,10 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;Sometimes a longer prompt prevents a retry. Sometimes a bigger model avoids escalation. Sometimes a semantic cache hit is safe and saves everything. Sometimes cutting context makes the answer cheap and wrong.&lt;/p&gt;
 &lt;p&gt;Cost monitoring should help engineering make those tradeoffs consciously.&lt;/p&gt;
-&lt;h2&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-worth-reading"&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
 &lt;a href="#sources-worth-reading" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://platform.openai.com/docs/api-reference"target="_blank" rel="noopener"&gt;OpenAI usage and token details&lt;/a&gt; for request usage fields such as cached and reasoning tokens.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://cookbook.openai.com/examples/completions_usage_api"target="_blank" rel="noopener"&gt;OpenAI Usage API cookbook&lt;/a&gt; for organization-level usage analysis.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/"target="_blank" rel="noopener"&gt;OpenTelemetry GenAI semantic conventions&lt;/a&gt; for tracing generative AI requests.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.litellm.ai/docs/proxy/spend_tracking"target="_blank" rel="noopener"&gt;LiteLLM spend tracking&lt;/a&gt; for practical multi-provider cost controls.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://platform.openai.com/docs/api-reference" target="_blank" rel="noopener"&gt;OpenAI usage and token details&lt;/a&gt; for request usage fields such as cached and reasoning tokens.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://cookbook.openai.com/examples/completions_usage_api" target="_blank" rel="noopener"&gt;OpenAI Usage API cookbook&lt;/a&gt; for organization-level usage analysis.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener"&gt;OpenTelemetry GenAI semantic conventions&lt;/a&gt; for tracing generative AI requests.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.litellm.ai/docs/proxy/spend_tracking" target="_blank" rel="noopener"&gt;LiteLLM spend tracking&lt;/a&gt; for practical multi-provider cost controls.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

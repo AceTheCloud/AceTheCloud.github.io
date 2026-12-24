@@ -1,9 +1,9 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Cloud-Native</title><link>https://acethecloud.com/tags/cloud-native/</link><description>Recent content in Cloud-Native on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 19 Dec 2021 20:18:07 +0600</lastBuildDate><atom:link href="https://acethecloud.com/tags/cloud-native/index.xml" rel="self" type="application/rss+xml"/><item><title>Cloud Native vs Cloud Agnostic: Weighing the Trade-Offs 🤜 🤛</title><link>https://acethecloud.com/blog/cloud-native-vs-cloud-agnostic/</link><pubDate>Sun, 19 Dec 2021 20:18:07 +0600</pubDate><guid>https://acethecloud.com/blog/cloud-native-vs-cloud-agnostic/</guid><description>
-&lt;h3&gt;Background&lt;span class="hx:absolute hx:-mt-20" id="background"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="background"&gt;Background&lt;span class="hx:absolute hx:-mt-20" id="background"&gt;&lt;/span&gt;
 &lt;a href="#background" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Speed ​​is an important factor for business in this era when customers are looking for instant gratification. If the fact doesn&amp;rsquo;t convince you, the statistics might. An element as simple as a website&amp;rsquo;s load time carries weight. Statistics indicate that the first five seconds of a page load time have the greatest impact on conversion rates. So when consumer behavior has the greatest impact, it is profitable in the long run to modernize a business model accordingly.&lt;/p&gt;
 &lt;p&gt;The faster a company can develop and ship a product to its customers, the more likely it is to avoid problems in a fast-paced environment. Cloud Native as a form of technology is designed for this. It is a behavior-driven development model designed, built, and optimized to run in the cloud.&lt;/p&gt;
 &lt;p&gt;Cloud native applications can easily be mistaken as another tool for the digital first era or another platform. However, it is a complete shift to a set of different practices, automated testing, design, customer centric model and an accelerated production environment. With shorter delivery cycles and higher quality, working in the cloud native database requires a transformation within the entire development team of an organization.&lt;/p&gt;
-&lt;h3&gt;➼ Why Cloud Native ?&lt;span class="hx:absolute hx:-mt-20" id="-why-cloud-native-"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="-why-cloud-native-"&gt;➼ Why Cloud Native ?&lt;span class="hx:absolute hx:-mt-20" id="-why-cloud-native-"&gt;&lt;/span&gt;
 &lt;a href="#-why-cloud-native-" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;There are many aspects to being cloud-native including&lt;/p&gt;
 &lt;p&gt;⇢ Infrastructure Services&lt;/p&gt;
 &lt;p&gt;⇢ Automation/Orchestration&lt;/p&gt;
@@ -11,7 +11,7 @@
 &lt;p&gt;⇢ Microservices Architecture&lt;/p&gt;
 &lt;p&gt;⇢ Observability&lt;/p&gt;
 &lt;p&gt;There&amp;rsquo;s never been a better time to realize the full potential of the cloud by refactoring or rebuilding your applications cloud-native. In essence, this means that your application is built using modern cloud technologies and is hosted and managed end-to-end in the cloud. This includes writing code, testing and deploying the code, and running those applications—all in the cloud.&lt;/p&gt;
-&lt;h3&gt;➼ Benefits for your business to go cloud-native&lt;span class="hx:absolute hx:-mt-20" id="-benefits-for-your-business-to-go-cloud-native"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="-benefits-for-your-business-to-go-cloud-native"&gt;➼ Benefits for your business to go cloud-native&lt;span class="hx:absolute hx:-mt-20" id="-benefits-for-your-business-to-go-cloud-native"&gt;&lt;/span&gt;
 &lt;a href="#-benefits-for-your-business-to-go-cloud-native" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;⇢ Reduced time to market.&lt;/p&gt;
 &lt;p&gt;⇢ Reduced cost&lt;/p&gt;
 &lt;p&gt;⇢ Improved customer experiences&lt;/p&gt;
@@ -21,14 +21,14 @@
 &lt;p&gt;⇢ Increased Security&lt;/p&gt;
 &lt;p&gt;I highly recommend this book to understand Cloud Native Design Patterns in depth
 &lt;img src="https://acethecloud.com/images/blog/cloudnativebook.jpg" alt="blog image" loading="lazy" /&gt;&lt;/p&gt;
-&lt;h3&gt;➼ Why Cloud Agnostic ?&lt;span class="hx:absolute hx:-mt-20" id="-why-cloud-agnostic-"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="-why-cloud-agnostic-"&gt;➼ Why Cloud Agnostic ?&lt;span class="hx:absolute hx:-mt-20" id="-why-cloud-agnostic-"&gt;&lt;/span&gt;
 &lt;a href="#-why-cloud-agnostic-" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;An organization is cloud-agnostic when the organization&amp;rsquo;s IT systems are not tied to a single cloud provider or do not rely on a cloud provider&amp;rsquo;s proprietary services.&lt;/p&gt;
 &lt;p&gt;Typically, services are distributed across multiple cloud providers to maintain and ensure the uptime of critical applications.&lt;/p&gt;
 &lt;p&gt;A cloud-agnostic approach has many advantages, e.g. organisation is not tied to a specific provider and has more choice and flexibility. In addition, organizations can rest assured that they will see optimal performance from their application, regardless of the cloud environment they use.&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://acethecloud.com/images/blog/nativevsagnostic.png" alt="blog image" loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;A &lt;strong&gt;cloud-agnostic&lt;/strong&gt; strategy takes the inherent flexibility of using public cloud facilities to another level. When workloads and applications are built to run on any public cloud, preferences can be set to switch them between different vendors based on their performance and cost-effectiveness in the context of dynamic factors such as geography and the strengths and offerings of different vendors. Or if temporary technical problems occur with a provider.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Cloud-agnostic&lt;/strong&gt; offers a level of flexibility that improves &lt;strong&gt;cost-efficiency&lt;/strong&gt; even more than simply using the public cloud. Especially for organizations with heavy workloads, even small cost differences can add up to significant sums. And for many digitally-enabled organizations, incremental performance gains and insurance against technical issues on the vendor side are as much an incentive to become cloud-agnostic as cost savings.&lt;/p&gt;
-&lt;h3&gt;➼ These benefits can help companies better understand what value to expect when developing a cloud-agnostic approach.&lt;span class="hx:absolute hx:-mt-20" id="-these-benefits-can-help-companies-better-understand-what-value-to-expect-when-developing-a-cloud-agnostic-approach"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="-these-benefits-can-help-companies-better-understand-what-value-to-expect-when-developing-a-cloud-agnostic-approach"&gt;➼ These benefits can help companies better understand what value to expect when developing a cloud-agnostic approach.&lt;span class="hx:absolute hx:-mt-20" id="-these-benefits-can-help-companies-better-understand-what-value-to-expect-when-developing-a-cloud-agnostic-approach"&gt;&lt;/span&gt;
 &lt;a href="#-these-benefits-can-help-companies-better-understand-what-value-to-expect-when-developing-a-cloud-agnostic-approach" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;◼ Portability ensures that an application works independently of the platform and can seamlessly migrate from one cloud platform to another.&lt;/p&gt;
 &lt;p&gt;◼ Consistent performance is a valuable characteristic of cloud agnostic, as companies benefit from a standard of performance (speed and scale) independent of the platform or infrastructure the application or service is running on.&lt;/p&gt;
 &lt;p&gt;◼ Cost optimization is a primary tenet of a cloud-agnostic architecture. As pricing models change between cloud providers, cloud-agnostic applications can be migrated easily to run in the cloud platform that delivers the best cost savings.&lt;/p&gt;
@@ -39,7 +39,7 @@
 &lt;p&gt;Cost: Cloud agnostic approaches may be more cost-effective in the long run, as they can be deployed on the most cost-effective platform at any given time. However, cloud native approaches may be more cost-effective in the short term, as they can take advantage of the specific pricing and cost optimization features of a particular cloud provider.&lt;/p&gt;
 &lt;p&gt;Ultimately, the best approach will depend on the specific needs and goals of your organization. It&amp;rsquo;s important to carefully consider the trade-offs and determine the approach that will best meet your needs.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2&gt;➼ Case Study of Acme. Inc&lt;span class="hx:absolute hx:-mt-20" id="-case-study-of-acme-inc"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="-case-study-of-acme-inc"&gt;➼ Case Study of Acme. Inc&lt;span class="hx:absolute hx:-mt-20" id="-case-study-of-acme-inc"&gt;&lt;/span&gt;
 &lt;a href="#-case-study-of-acme-inc" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;It&amp;rsquo;s not uncommon for organizations to switch from a &lt;strong&gt;cloud native to a cloud agnostic approach&lt;/strong&gt;, or vice versa, as their needs and priorities change over time. Here is a fictionalized example of a company that made such a switch:&lt;/p&gt;
 &lt;p&gt;Acme Inc. is a software company that specializes in developing cloud native applications. All of its applications were designed to be deployed and run on a specific cloud provider, using a combination of containerization and microservices to maximize scalability and reliability.&lt;/p&gt;
 &lt;p&gt;However, as the company grew and its customer base expanded, Acme found that it needed to support a wider range of cloud platforms in order to meet the needs of its customers. Some of its customers preferred to use a particular cloud provider, while others had specific compliance or regulatory requirements that dictated the use of a specific platform.&lt;/p&gt;
@@ -47,7 +47,7 @@
 &lt;p&gt;To do this, Acme adopted a number of cloud agnostic technologies, such as the Cloud Foundry platform and the Kubernetes container orchestration system. These technologies allowed Acme to deploy its applications on any cloud platform, or even on-premises, without requiring significant changes to the codebase.&lt;/p&gt;
 &lt;p&gt;The transition to a cloud agnostic approach was not without its challenges, as Acme had to invest time and resources in re-architecting its existing applications and developing new skills in cloud agnostic technologies. However, in the long run, the company believed that this investment would pay off by giving it greater flexibility and the ability to meet the needs of a wider range of customers.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2&gt;➼ Case Study of XYZ. Corp&lt;span class="hx:absolute hx:-mt-20" id="-case-study-of-xyz-corp"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="-case-study-of-xyz-corp"&gt;➼ Case Study of XYZ. Corp&lt;span class="hx:absolute hx:-mt-20" id="-case-study-of-xyz-corp"&gt;&lt;/span&gt;
 &lt;a href="#-case-study-of-xyz-corp" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;It&amp;rsquo;s not uncommon for organizations to switch from a &lt;strong&gt;cloud agnostic to a cloud native approach&lt;/strong&gt;, or vice versa, as their needs and priorities change over time. Here is a fictionalized example of a company that made such a switch:&lt;/p&gt;
 &lt;p&gt;XYZ Corp is a software company that specialized in developing cloud agnostic applications. All of its applications were designed to be deployed and run on any cloud platform or on-premises, using a combination of cloud-agnostic technologies such as Cloud Foundry and Kubernetes.&lt;/p&gt;
 &lt;p&gt;However, as the company grew and its customer base expanded, XYZ found that it was missing out on some of the specific features and services offered by a particular cloud provider. In addition, it was experiencing some challenges in scaling its applications, as they were not optimized for the cloud-specific features offered by different platforms.&lt;/p&gt;
@@ -55,7 +55,7 @@
 &lt;p&gt;To do this, XYZ adopted a number of cloud native technologies, such as containerization and microservices. These technologies allowed XYZ to take advantage of the specific features and services offered by a particular cloud provider, and to design its applications for maximum scalability and reliability in the cloud.&lt;/p&gt;
 &lt;p&gt;The transition to a cloud native approach was not without its challenges, as XYZ had to invest time and resources in re-architecting its existing applications and developing new skills in cloud native technologies. However, in the long run, the company believed that this investment would pay off by giving it greater access to the specific features and services offered by a particular cloud provider and by improving the scalability of its applications.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2&gt;Decision Making Framework&lt;span class="hx:absolute hx:-mt-20" id="decision-making-framework"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="decision-making-framework"&gt;Decision Making Framework&lt;span class="hx:absolute hx:-mt-20" id="decision-making-framework"&gt;&lt;/span&gt;
 &lt;a href="#decision-making-framework" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;So how do you decide which approach is right for your organization? Here is a decision-making framework to help you weigh the pros and cons of each approach:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;1‣ Identify your objectives:&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;What are your goals for the application? Do you need to take advantage of specific features or services offered by a particular cloud provider? Do you need to be able to deploy the application on multiple platforms, or on-premises? Answering these questions will help you determine whether a cloud native or cloud agnostic approach is more suitable for your needs.&lt;/p&gt;
@@ -75,7 +75,7 @@
 &lt;p&gt;&lt;strong&gt;Azure Queue Storage&lt;/strong&gt; : A scalable, reliable, and low-cost message queuing service that enables developers to decouple applications and build asynchronous workflows.&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://acethecloud.com/images/blog/azure-messaing-options.png" alt="AKS DevOps" loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;Below are some code samples that demonstrate how to use these messaging options in Azure:&lt;/p&gt;
-&lt;h3&gt;Azure Service Bus&lt;span class="hx:absolute hx:-mt-20" id="azure-service-bus"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-service-bus"&gt;Azure Service Bus&lt;span class="hx:absolute hx:-mt-20" id="azure-service-bus"&gt;&lt;/span&gt;
 &lt;a href="#azure-service-bus" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Service Bus is a fully managed messaging service that provides reliable message delivery and support for a variety of messaging patterns, including point-to-point, publish-subscribe, and request-response.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;
@@ -114,7 +114,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h3&gt;Azure Event Grid&lt;span class="hx:absolute hx:-mt-20" id="azure-event-grid"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-event-grid"&gt;Azure Event Grid&lt;span class="hx:absolute hx:-mt-20" id="azure-event-grid"&gt;&lt;/span&gt;
 &lt;a href="#azure-event-grid" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Event Grid is a fully managed event routing service that enables developers to build reactive and event-driven applications. Event Grid supports a wide range of event sources and can deliver events to various destinations, including Azure Functions, Azure Logic Apps, and Azure Event Hubs.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;
@@ -154,7 +154,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h3&gt;Azure Event Hubs&lt;span class="hx:absolute hx:-mt-20" id="azure-event-hubs"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-event-hubs"&gt;Azure Event Hubs&lt;span class="hx:absolute hx:-mt-20" id="azure-event-hubs"&gt;&lt;/span&gt;
 &lt;a href="#azure-event-hubs" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Queue Storage is a scalable, reliable, and low-cost message queuing service that enables developers to decouple applications and build asynchronous workflows.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;
@@ -201,7 +201,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h3&gt;Azure Queue Storage&lt;span class="hx:absolute hx:-mt-20" id="azure-queue-storage"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-queue-storage"&gt;Azure Queue Storage&lt;span class="hx:absolute hx:-mt-20" id="azure-queue-storage"&gt;&lt;/span&gt;
 &lt;a href="#azure-queue-storage" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Queue Storage is a scalable, reliable, and low-cost message queuing service that enables developers to decouple applications and build asynchronous workflows.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;
@@ -303,12 +303,12 @@ data-copied-label="Copied!"
 Here is an example of how to use the az network application-gateway create command to create a basic Application Gateway:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;az network application-gateway create &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --name myAppGateway &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --resource-group myResourceGroup &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --location eastus &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --sku Standard_v2 &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --instance-count &lt;span class="m"&gt;2&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --backend-address-pools &lt;span class="s2"&gt;&amp;#34;name=myBackendPool addresses=10.0.0.1 10.0.0.2&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --name myAppGateway &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --resource-group myResourceGroup &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --location eastus &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --sku Standard_v2 &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --instance-count &lt;span class="m"&gt;2&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --backend-address-pools &lt;span class="s2"&gt;&amp;#34;name=myBackendPool addresses=10.0.0.1 10.0.0.2&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
 title="Copy code"
@@ -321,7 +321,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;This command creates an Application Gateway with two instances and a backend pool with two addresses.&lt;/p&gt;
-&lt;p&gt;You can find more information about the az network application-gateway create command and the available options in the Azure CLI documentation &lt;a href="https://docs.microsoft.com/en-us/cli/azure/network/application-gateway/create?view=azure-cli-latest"target="_blank" rel="noopener"&gt;https://docs.microsoft.com/en-us/cli/azure/network/application-gateway/create?view=azure-cli-latest&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;You can find more information about the az network application-gateway create command and the available options in the Azure CLI documentation &lt;a href="https://docs.microsoft.com/en-us/cli/azure/network/application-gateway/create?view=azure-cli-latest" target="_blank" rel="noopener"&gt;https://docs.microsoft.com/en-us/cli/azure/network/application-gateway/create?view=azure-cli-latest&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Here is an example of configuring Nginx as a load balancer on an Azure VM using the command line:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;
@@ -359,7 +359,7 @@ data-copied-label="Copied!"
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="err"&gt;server_name&lt;/span&gt; &lt;span class="err"&gt;example.com;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="err"&gt;location&lt;/span&gt; &lt;span class="err"&gt;/&lt;/span&gt; &lt;span class="err"&gt;{&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="err"&gt;proxy_pass&lt;/span&gt; &lt;span class="err"&gt;http:&lt;/span&gt;&lt;span class="c1"&gt;//my_upstream;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="err"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
@@ -389,7 +389,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;This is a basic example of how to set up Nginx as a load balancer on an Azure VM. You can configure additional options, such as SSL/TLS offload, by adding additional directives to the configuration file.&lt;/p&gt;
-&lt;h2&gt;Cost Efficiency&lt;span class="hx:absolute hx:-mt-20" id="cost-efficiency"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="cost-efficiency"&gt;Cost Efficiency&lt;span class="hx:absolute hx:-mt-20" id="cost-efficiency"&gt;&lt;/span&gt;
 &lt;a href="#cost-efficiency" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;There are a few different factors to consider when comparing the cost of using Azure Application Gateway versus using Nginx as a load balancer on an Azure virtual machine (VM). Some of these factors include the number of requests and data transfer that the load balancer will need to handle, the number of VMs or other resources that the load balancer will be distributing traffic to, and the specific pricing options and discounts that you are eligible for.&lt;/p&gt;
 &lt;p&gt;One way to compare the cost of these two options is to use the Azure pricing calculator. This tool allows you to input specific details about your workload, such as the number of requests and data transfer, and see an estimated cost for each option.&lt;/p&gt;
 &lt;p&gt;Generally, Azure Application Gateway is a fully managed service that is designed to handle a large volume of traffic and is well-suited for high-scale applications. As a result, it may be more expensive than using Nginx as a load balancer on an Azure VM, especially if you are only handling a small volume of traffic.&lt;/p&gt;

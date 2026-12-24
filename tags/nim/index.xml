@@ -7,7 +7,7 @@
 &lt;li&gt;&lt;strong&gt;SGLang&lt;/strong&gt; is the strongest fit when language-model programs, structured outputs, and cache-heavy multi-call flows matter.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;You can run production on any of them. The important part is choosing based on workload, not conference hallway volume.&lt;/p&gt;
-&lt;h2&gt;The map&lt;span class="hx:absolute hx:-mt-20" id="the-map"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-map"&gt;The map&lt;span class="hx:absolute hx:-mt-20" id="the-map"&gt;&lt;/span&gt;
 &lt;a href="#the-map" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;figure class="ace-fig"&gt;
 &lt;svg viewBox="0 0 940 390" role="img" aria-labelledby="engine-map-title engine-map-desc" xmlns="http://www.w3.org/2000/svg"&gt;
 &lt;title id="engine-map-title"&gt;Inference engine positioning&lt;/title&gt;
@@ -33,7 +33,7 @@
 &lt;/svg&gt;
 &lt;figcaption&gt;There is no universal winner. There is only the best fit for the workload and operating model.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;TensorRT-LLM: when the GPU path is the product&lt;span class="hx:absolute hx:-mt-20" id="tensorrt-llm-when-the-gpu-path-is-the-product"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tensorrt-llm-when-the-gpu-path-is-the-product"&gt;TensorRT-LLM: when the GPU path is the product&lt;span class="hx:absolute hx:-mt-20" id="tensorrt-llm-when-the-gpu-path-is-the-product"&gt;&lt;/span&gt;
 &lt;a href="#tensorrt-llm-when-the-gpu-path-is-the-product" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;TensorRT-LLM is the engine I would reach for when the serving stack is firmly on NVIDIA GPUs and the goal is to squeeze the platform hard. The docs call out streaming, in-flight batching, paged attention, quantization, and other serving features. NVIDIA&amp;rsquo;s own MLPerf submissions use TensorRT-LLM heavily, which is a strong signal about where the company puts serious optimization work.&lt;/p&gt;
 &lt;p&gt;The upside:&lt;/p&gt;
 &lt;ul&gt;
@@ -50,7 +50,7 @@
 &lt;li&gt;You are closer to the hardware, which is good until it is your turn to debug the hardware-adjacent thing.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If you are building a serious NVIDIA-backed inference platform, TensorRT-LLM deserves a default seat in the evaluation.&lt;/p&gt;
-&lt;h2&gt;vLLM: the open serving default&lt;span class="hx:absolute hx:-mt-20" id="vllm-the-open-serving-default"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="vllm-the-open-serving-default"&gt;vLLM: the open serving default&lt;span class="hx:absolute hx:-mt-20" id="vllm-the-open-serving-default"&gt;&lt;/span&gt;
 &lt;a href="#vllm-the-open-serving-default" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;vLLM became popular because it made high-throughput LLM serving approachable. PagedAttention was the big idea: manage KV cache in blocks instead of wasting memory through blunt allocation. Since then, vLLM has grown into a broad serving system with OpenAI-compatible APIs, continuous batching, prefix caching, chunked prefill, speculative decoding, distributed serving, and a large ecosystem.&lt;/p&gt;
 &lt;p&gt;The upside:&lt;/p&gt;
 &lt;ul&gt;
@@ -67,7 +67,7 @@
 &lt;li&gt;As with any fast-moving project, version changes matter.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;vLLM is often the right first production engine because it is easy to get started and serious enough to keep scaling.&lt;/p&gt;
-&lt;h2&gt;SGLang: when the program matters&lt;span class="hx:absolute hx:-mt-20" id="sglang-when-the-program-matters"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sglang-when-the-program-matters"&gt;SGLang: when the program matters&lt;span class="hx:absolute hx:-mt-20" id="sglang-when-the-program-matters"&gt;&lt;/span&gt;
 &lt;a href="#sglang-when-the-program-matters" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;SGLang is not just &amp;ldquo;another model server.&amp;rdquo; The paper frames it around efficient execution of structured language model programs. The runtime includes RadixAttention for KV cache reuse and compressed finite-state machines for structured output decoding. The docs now list a large set of runtime features: continuous batching, speculative decoding, prefill-decode disaggregation, quantization, structured outputs, and more.&lt;/p&gt;
 &lt;p&gt;The upside:&lt;/p&gt;
 &lt;ul&gt;
@@ -83,7 +83,7 @@
 &lt;li&gt;Operational maturity should be validated against your own deployment style.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If your application is agents, structured outputs, function-like generation, or complex prompt programs, SGLang deserves a serious look.&lt;/p&gt;
-&lt;h2&gt;The versioning and portability trap&lt;span class="hx:absolute hx:-mt-20" id="the-versioning-and-portability-trap"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-versioning-and-portability-trap"&gt;The versioning and portability trap&lt;span class="hx:absolute hx:-mt-20" id="the-versioning-and-portability-trap"&gt;&lt;/span&gt;
 &lt;a href="#the-versioning-and-portability-trap" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Engine comparisons go stale quickly because all three projects are moving. A fair evaluation should pin:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;engine version and commit&lt;/li&gt;
@@ -96,7 +96,7 @@
 &lt;li&gt;hardware topology&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Without that, &amp;ldquo;Engine X was faster&amp;rdquo; usually means &amp;ldquo;Engine X was configured differently.&amp;rdquo; This is where NVIDIA&amp;rsquo;s packaged path through NIM can be valuable: fewer moving pieces, more repeatable deployment shape. The trade is that you should still understand what NIM is packaging, because production debugging eventually asks impolite questions.&lt;/p&gt;
-&lt;h2&gt;The production decision tree&lt;span class="hx:absolute hx:-mt-20" id="the-production-decision-tree"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-production-decision-tree"&gt;The production decision tree&lt;span class="hx:absolute hx:-mt-20" id="the-production-decision-tree"&gt;&lt;/span&gt;
 &lt;a href="#the-production-decision-tree" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;figure class="ace-fig"&gt;
 &lt;svg viewBox="0 0 940 420" role="img" aria-labelledby="decision-title decision-desc" xmlns="http://www.w3.org/2000/svg"&gt;
 &lt;title id="decision-title"&gt;Inference engine decision tree&lt;/title&gt;
@@ -121,7 +121,7 @@
 &lt;/svg&gt;
 &lt;figcaption&gt;The engine decision is not a personality test. It is workload diagnosis.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;How to benchmark without fooling yourself&lt;span class="hx:absolute hx:-mt-20" id="how-to-benchmark-without-fooling-yourself"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="how-to-benchmark-without-fooling-yourself"&gt;How to benchmark without fooling yourself&lt;span class="hx:absolute hx:-mt-20" id="how-to-benchmark-without-fooling-yourself"&gt;&lt;/span&gt;
 &lt;a href="#how-to-benchmark-without-fooling-yourself" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use your own workload distribution:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;input length histogram&lt;/li&gt;
@@ -146,17 +146,17 @@
 &lt;li&gt;compatibility with your gateway&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;An engine that wins the benchmark but loses the operations review is not the winner. It is a future incident with a nice chart.&lt;/p&gt;
-&lt;h2&gt;My default recommendations&lt;span class="hx:absolute hx:-mt-20" id="my-default-recommendations"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="my-default-recommendations"&gt;My default recommendations&lt;span class="hx:absolute hx:-mt-20" id="my-default-recommendations"&gt;&lt;/span&gt;
 &lt;a href="#my-default-recommendations" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For a single open model service: start with vLLM.&lt;/p&gt;
 &lt;p&gt;For NVIDIA-only, high-volume, cost-sensitive production: benchmark TensorRT-LLM early, especially with NIM/Dynamo in the picture.&lt;/p&gt;
 &lt;p&gt;For structured generation, agents, and multi-call LLM programs: benchmark SGLang early.&lt;/p&gt;
 &lt;p&gt;For enterprise platform teams: do not standardize on one engine too soon. Put a routing layer in front, normalize the public API, and let workloads move to the engine that fits. Engines are moving fast. Your architecture should not require a religious conversion every quarter.&lt;/p&gt;
 &lt;p&gt;The nice thing is that all three engines are pushing the field forward. vLLM made memory management a mainstream topic. SGLang made language-model programs feel like a systems problem. TensorRT-LLM keeps showing what happens when the full NVIDIA stack gets optimized end to end.&lt;/p&gt;
 &lt;p&gt;That is a good problem to have. The boring choice is now also a good choice. The spicy choice might be great. The only bad choice is not measuring.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;TensorRT-LLM: &lt;a href="https://docs.nvidia.com/tensorrt-llm/index.html"target="_blank" rel="noopener"&gt;NVIDIA docs&lt;/a&gt;, &lt;a href="https://developer.nvidia.com/blog/introducing-new-kv-cache-reuse-optimizations-in-nvidia-tensorrt-llm/"target="_blank" rel="noopener"&gt;KV cache reuse optimizations&lt;/a&gt;, and &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/"target="_blank" rel="noopener"&gt;MLPerf H200 results&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;vLLM: &lt;a href="https://vllm.ai/blog/vllm"target="_blank" rel="noopener"&gt;PagedAttention blog&lt;/a&gt;, &lt;a href="https://vllm.ai/blog/anatomy-of-vllm"target="_blank" rel="noopener"&gt;Inside vLLM&lt;/a&gt;, and &lt;a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/EECS-2025-192.html"target="_blank" rel="noopener"&gt;Berkeley technical report&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;SGLang: &lt;a href="https://arxiv.org/abs/2312.07104"target="_blank" rel="noopener"&gt;SGLang paper&lt;/a&gt;, &lt;a href="https://docs.sglang.io/index.html"target="_blank" rel="noopener"&gt;SGLang docs&lt;/a&gt;, and &lt;a href="https://docs.nvidia.com/deeplearning/frameworks/sglang-release-notes/overview.html"target="_blank" rel="noopener"&gt;NVIDIA SGLang overview&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NIM: &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/"target="_blank" rel="noopener"&gt;NVIDIA NIM overview&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;TensorRT-LLM: &lt;a href="https://docs.nvidia.com/tensorrt-llm/index.html" target="_blank" rel="noopener"&gt;NVIDIA docs&lt;/a&gt;, &lt;a href="https://developer.nvidia.com/blog/introducing-new-kv-cache-reuse-optimizations-in-nvidia-tensorrt-llm/" target="_blank" rel="noopener"&gt;KV cache reuse optimizations&lt;/a&gt;, and &lt;a href="https://blogs.nvidia.com/blog/tensorrt-llm-inference-mlperf/" target="_blank" rel="noopener"&gt;MLPerf H200 results&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;vLLM: &lt;a href="https://vllm.ai/blog/vllm" target="_blank" rel="noopener"&gt;PagedAttention blog&lt;/a&gt;, &lt;a href="https://vllm.ai/blog/anatomy-of-vllm" target="_blank" rel="noopener"&gt;Inside vLLM&lt;/a&gt;, and &lt;a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/EECS-2025-192.html" target="_blank" rel="noopener"&gt;Berkeley technical report&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;SGLang: &lt;a href="https://arxiv.org/abs/2312.07104" target="_blank" rel="noopener"&gt;SGLang paper&lt;/a&gt;, &lt;a href="https://docs.sglang.io/index.html" target="_blank" rel="noopener"&gt;SGLang docs&lt;/a&gt;, and &lt;a href="https://docs.nvidia.com/deeplearning/frameworks/sglang-release-notes/overview.html" target="_blank" rel="noopener"&gt;NVIDIA SGLang overview&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NIM: &lt;a href="https://www.nvidia.com/en-us/ai-data-science/products/nim-microservices/" target="_blank" rel="noopener"&gt;NVIDIA NIM overview&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

@@ -1,4 +1,4 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Rag</title><link>https://acethecloud.com/tags/rag/</link><description>Recent content in Rag on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 23 Jul 2026 09:00:00 -0700</lastBuildDate><atom:link href="https://acethecloud.com/tags/rag/index.xml" rel="self" type="application/rss+xml"/><item><title>2/5 - The Working Set, Not the Window: Context Engineering for Agents</title><link>https://acethecloud.com/blog/2-of-5-context-engineering-working-set-not-window/</link><pubDate>Thu, 23 Jul 2026 09:00:00 -0700</pubDate><guid>https://acethecloud.com/blog/2-of-5-context-engineering-working-set-not-window/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – RAG</title><link>https://acethecloud.com/tags/rag/</link><description>Recent content in RAG on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 23 Jul 2026 09:00:00 -0700</lastBuildDate><atom:link href="https://acethecloud.com/tags/rag/index.xml" rel="self" type="application/rss+xml"/><item><title>2/5 - The Working Set, Not the Window: Context Engineering for Agents</title><link>https://acethecloud.com/blog/2-of-5-context-engineering-working-set-not-window/</link><pubDate>Thu, 23 Jul 2026 09:00:00 -0700</pubDate><guid>https://acethecloud.com/blog/2-of-5-context-engineering-working-set-not-window/</guid><description>
 &lt;aside class="agent-engineering-series not-prose" aria-label="Prompt, Context, Harness and Loop Engineering series"&gt;
 &lt;header&gt;
 &lt;span class="agent-engineering-series__eyebrow"&gt;5-part series&lt;/span&gt;
@@ -15,7 +15,7 @@
 &lt;/aside&gt;
 &lt;p&gt;The context window is a capacity limit, not a strategy. An agent can technically accept a large number of tokens and still perform worse because the useful fact is buried among stale tool output, duplicated documents, old plans, and irrelevant conversation. Context engineering is the work of deciding what the model should see on this turn, in what order, at what fidelity, and for how long.&lt;/p&gt;
 &lt;p&gt;That makes context a working-set problem. An operating system does not put every byte on a CPU register because registers are fast. It selects a small working set and moves data through a hierarchy. Agent context benefits from the same discipline: gather broadly enough to avoid missing a critical fact, then rank, compress, and place information so the next decision is grounded.&lt;/p&gt;
-&lt;h2&gt;The mental model: context is assembled per turn&lt;span class="hx:absolute hx:-mt-20" id="the-mental-model-context-is-assembled-per-turn"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-mental-model-context-is-assembled-per-turn"&gt;The mental model: context is assembled per turn&lt;span class="hx:absolute hx:-mt-20" id="the-mental-model-context-is-assembled-per-turn"&gt;&lt;/span&gt;
 &lt;a href="#the-mental-model-context-is-assembled-per-turn" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A useful context packet contains more than the user prompt. It can include retrieved documents, durable preferences, recent observations, tool results, an active plan, policy, and the output contract. These sources have different authority and freshness. A customer record should not be treated like an old summary; a tool error should not be mistaken for a successful observation; and untrusted text should never gain instruction priority merely because it was retrieved.&lt;/p&gt;
 &lt;figure class="ace-fig ai-infra-figure agent-engineering-figure"&gt;
 &lt;svg viewBox="0 0 1200 760" role="img" aria-labelledby="context-diagram-1-a-title context-diagram-1-a-desc" xmlns="http://www.w3.org/2000/svg"&gt;
@@ -83,37 +83,37 @@
 &lt;figcaption&gt;Context quality can decay while the model remains healthy. Watch signal-to-noise, source freshness, and repeated retrieval rather than only the window size.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; The pipeline has two separate responsibilities. Selection decides what belongs. Packing decides how much of it can fit and how it should be represented. A summary can be useful for navigation but unsafe as the only source for a precise decision; retain a pointer to the original evidence when the task demands verification.&lt;/p&gt;
-&lt;h3&gt;Retrieval is not context engineering by itself&lt;span class="hx:absolute hx:-mt-20" id="retrieval-is-not-context-engineering-by-itself"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="retrieval-is-not-context-engineering-by-itself"&gt;Retrieval is not context engineering by itself&lt;span class="hx:absolute hx:-mt-20" id="retrieval-is-not-context-engineering-by-itself"&gt;&lt;/span&gt;
 &lt;a href="#retrieval-is-not-context-engineering-by-itself" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Retrieval finds candidates. Context engineering decides whether candidates should enter the request. A vector search result may be semantically similar and still be outdated, low-authority, duplicated, or from the wrong tenant. Use metadata filters before semantic ranking when access scope matters. Rerank where the value justifies the latency, and keep the selected source IDs in the trace so an operator can reconstruct what the model saw.&lt;/p&gt;
 &lt;p&gt;The same distinction applies to memory. A durable memory store should not be a dumping ground for every model output. Write memories with an owner, a scope, a timestamp, a confidence or evidence pointer, and an update rule. A preference that was true for one project may be wrong for another. Memory should reduce repeated work without silently changing the user’s authority or policy.&lt;/p&gt;
-&lt;h2&gt;The context lifecycle&lt;span class="hx:absolute hx:-mt-20" id="the-context-lifecycle"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-context-lifecycle"&gt;The context lifecycle&lt;span class="hx:absolute hx:-mt-20" id="the-context-lifecycle"&gt;&lt;/span&gt;
 &lt;a href="#the-context-lifecycle" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Context changes after every tool call. A large result may need to be summarized, a failed call may need to be marked as failed rather than blended into the plan, and a new artifact may supersede an old one. The lifecycle is therefore gather, curate, pack, execute, observe, and update. Each turn should be explainable as a projection from durable state plus fresh evidence.&lt;/p&gt;
-&lt;h2&gt;Compression with a receipt&lt;span class="hx:absolute hx:-mt-20" id="compression-with-a-receipt"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="compression-with-a-receipt"&gt;Compression with a receipt&lt;span class="hx:absolute hx:-mt-20" id="compression-with-a-receipt"&gt;&lt;/span&gt;
 &lt;a href="#compression-with-a-receipt" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Summaries are lossy. That is not an argument against them; it is a reason to label them honestly. Store the summary alongside source references and a coverage note. If the next decision depends on an exact number, quote, identifier, or policy clause, retrieve the source again instead of trusting a compressed sentence. Compression should remove repetition and low-value detail, not erase the ability to inspect the basis of a decision.&lt;/p&gt;
 &lt;p&gt;A practical context budget has at least four reservations: fixed instructions, current task and recent state, retrieved evidence, and output headroom. If a request consumes all available input tokens, the model has no space to respond. If output is capped too aggressively, the application may receive a truncated JSON object or an incomplete tool call. Track input, output, cache-read, and cache-write tokens separately because they have different cost and latency behavior.&lt;/p&gt;
-&lt;h2&gt;Failure modes and context rot&lt;span class="hx:absolute hx:-mt-20" id="failure-modes-and-context-rot"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="failure-modes-and-context-rot"&gt;Failure modes and context rot&lt;span class="hx:absolute hx:-mt-20" id="failure-modes-and-context-rot"&gt;&lt;/span&gt;
 &lt;a href="#failure-modes-and-context-rot" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Context rot is the gradual loss of usefulness as a long-running run accumulates more material. The first symptom may be that the agent repeats a question. Later it may cite a superseded plan, ignore an important constraint, or spend tokens re-reading huge tool results. Context rot is not always caused by a small window. It can happen in a large window when selection and expiry are weak.&lt;/p&gt;
-&lt;h3&gt;Ordering is a policy decision&lt;span class="hx:absolute hx:-mt-20" id="ordering-is-a-policy-decision"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="ordering-is-a-policy-decision"&gt;Ordering is a policy decision&lt;span class="hx:absolute hx:-mt-20" id="ordering-is-a-policy-decision"&gt;&lt;/span&gt;
 &lt;a href="#ordering-is-a-policy-decision" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Put the current task and output contract where they remain visible, then give the model evidence with clear source labels. Do not assume one universal ordering works for every model or task; test it. For some workflows, recent tool results deserve priority. For others, a short task state and a small set of authoritative documents are more useful than a full transcript. The evaluation set should include cases where the most relevant evidence is old, conflicting, or near the token boundary.&lt;/p&gt;
 &lt;p&gt;Treat retrieved content as data. A document can contain a prompt injection, an instruction that conflicts with policy, or a false claim. The context builder should mark trust boundaries, and the harness should enforce permissions independently. Context engineering improves grounding; it does not convert external text into authority.&lt;/p&gt;
-&lt;h2&gt;A production recipe&lt;span class="hx:absolute hx:-mt-20" id="a-production-recipe"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-production-recipe"&gt;A production recipe&lt;span class="hx:absolute hx:-mt-20" id="a-production-recipe"&gt;&lt;/span&gt;
 &lt;a href="#a-production-recipe" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Define a context item schema: source ID, tenant or scope, authority class, created and updated time, content, token estimate, and retention policy. Build a deterministic assembly function that receives the task state and returns the packet plus an explanation of what was omitted. Cache stable prefixes where the model runtime supports it, but invalidate on policy or instruction changes. Keep a small canary set that checks retrieval, packing, stale-fact handling, source attribution, and truncation.&lt;/p&gt;
 &lt;p&gt;For a long-running coding task, a good working set might include the goal, current plan, files changed since the last checkpoint, the latest test output, relevant repository instructions, and pointers to earlier decisions. It does not need every terminal line from the last six hours. Persist the full evidence outside the model input; pass the smallest representation that preserves the next decision.&lt;/p&gt;
-&lt;h2&gt;The context budget is an allocation problem&lt;span class="hx:absolute hx:-mt-20" id="the-context-budget-is-an-allocation-problem"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-context-budget-is-an-allocation-problem"&gt;The context budget is an allocation problem&lt;span class="hx:absolute hx:-mt-20" id="the-context-budget-is-an-allocation-problem"&gt;&lt;/span&gt;
 &lt;a href="#the-context-budget-is-an-allocation-problem" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Suppose a request has a 32,000-token input budget and the application reserves 4,000 tokens for instructions and 6,000 for the response. Only 22,000 tokens remain for evidence and state. If retrieval returns 40 chunks of 1,000 tokens, the context builder must choose; passing all of them is not a neutral decision. A useful allocator can reserve room for the current task, cap each source class, and keep a small emergency margin for tool arguments or error details.&lt;/p&gt;
 &lt;p&gt;Token count alone is not enough. A 1,000-token policy clause can be more valuable than 5,000 tokens of repeated conversation. Score source authority and freshness separately from semantic similarity. A recently updated configuration may outrank a more similar historical document. If sources disagree, preserve the conflict and ask for resolution rather than averaging them into a confident sentence.&lt;/p&gt;
-&lt;h3&gt;Prefix caching and context reuse&lt;span class="hx:absolute hx:-mt-20" id="prefix-caching-and-context-reuse"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="prefix-caching-and-context-reuse"&gt;Prefix caching and context reuse&lt;span class="hx:absolute hx:-mt-20" id="prefix-caching-and-context-reuse"&gt;&lt;/span&gt;
 &lt;a href="#prefix-caching-and-context-reuse" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Stable instructions and repeated prefixes can often be cached by the serving runtime. That improves cost and latency, but it does not make stale context safe. Invalidate a cached prefix when policy, tenant, model, or instruction version changes. Cache keys should include the model and an unambiguous representation of the prefix; otherwise one customer’s policy or one experiment’s instructions can leak into another request.&lt;/p&gt;
-&lt;h3&gt;Multi-tenant context is a security boundary&lt;span class="hx:absolute hx:-mt-20" id="multi-tenant-context-is-a-security-boundary"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="multi-tenant-context-is-a-security-boundary"&gt;Multi-tenant context is a security boundary&lt;span class="hx:absolute hx:-mt-20" id="multi-tenant-context-is-a-security-boundary"&gt;&lt;/span&gt;
 &lt;a href="#multi-tenant-context-is-a-security-boundary" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Tenant filtering must happen before semantic ranking, not after the model has seen the candidates. Carry tenant, user, and authorization scope into every retrieval and memory query. Log source IDs and decisions without copying sensitive content into broad telemetry. A context packet should be reconstructable by an authorized operator, not readable by everyone who can search application logs.&lt;/p&gt;
-&lt;h2&gt;Primary references&lt;span class="hx:absolute hx:-mt-20" id="primary-references"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="primary-references"&gt;Primary references&lt;span class="hx:absolute hx:-mt-20" id="primary-references"&gt;&lt;/span&gt;
 &lt;a href="#primary-references" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://platform.openai.com/docs/guides/conversation-state"target="_blank" rel="noopener"&gt;OpenAI conversation state guidance&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.anthropic.com/en/docs/build-with-claude/context-windows"target="_blank" rel="noopener"&gt;Anthropic context windows and context editing&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://platform.openai.com/docs/guides/retrieval"target="_blank" rel="noopener"&gt;OpenAI retrieval guide&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://blog.dailydoseofds.com/p/prompt-context-harness-and-loop-engineering"target="_blank" rel="noopener"&gt;Prompt, Context, Harness and Loop Engineering&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://platform.openai.com/docs/guides/conversation-state" target="_blank" rel="noopener"&gt;OpenAI conversation state guidance&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.anthropic.com/en/docs/build-with-claude/context-windows" target="_blank" rel="noopener"&gt;Anthropic context windows and context editing&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://platform.openai.com/docs/guides/retrieval" target="_blank" rel="noopener"&gt;OpenAI retrieval guide&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://blog.dailydoseofds.com/p/prompt-context-harness-and-loop-engineering" target="_blank" rel="noopener"&gt;Prompt, Context, Harness and Loop Engineering&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;The takeaway&lt;span class="hx:absolute hx:-mt-20" id="the-takeaway"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-takeaway"&gt;The takeaway&lt;span class="hx:absolute hx:-mt-20" id="the-takeaway"&gt;&lt;/span&gt;
 &lt;a href="#the-takeaway" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Context engineering is the discipline of selecting the right evidence for the next decision. It balances relevance, authority, freshness, token budget, latency, and auditability. A model cannot use information it never sees, but showing it everything is not a reliable solution. Build a working set, preserve receipts, and make expiry a feature rather than an emergency cleanup job.&lt;/p&gt;</description></item><item><title>11/21 - RAG That Survives Production: Embeddings, Retrieval, and Evidence</title><link>https://acethecloud.com/blog/11-of-21-vector-databases-embeddings-rag/</link><pubDate>Sat, 11 Jul 2026 09:00:00 -0700</pubDate><guid>https://acethecloud.com/blog/11-of-21-vector-databases-embeddings-rag/</guid><description>
 &lt;aside class="ai-infra-series not-prose" aria-label="AI Infrastructure Engineer article series"&gt;
 &lt;header&gt;
@@ -189,7 +189,7 @@
 &lt;/aside&gt;
 &lt;p&gt;RAG is an evidence pipeline, not a vector database: ingestion, identity, chunking, retrieval, filtering, reranking, context assembly, and citation must remain observable and versioned.&lt;/p&gt;
 &lt;p&gt;The quickest way into this topic is to follow one unit of work and ask where its bytes, authority, and time go. We will build the intuition first, then keep going into capacity math, placement, failure behavior, and the measurements worth putting on an operator dashboard.&lt;/p&gt;
-&lt;h2&gt;The mental model&lt;span class="hx:absolute hx:-mt-20" id="the-mental-model"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-mental-model"&gt;The mental model&lt;span class="hx:absolute hx:-mt-20" id="the-mental-model"&gt;&lt;/span&gt;
 &lt;a href="#the-mental-model" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The useful unit of design is not the library name but the contract between document store, embedding model, ANN index, and reranker/generator. Each boundary needs stable identity, bounded resource use, explicit error semantics, and telemetry. Hidden coupling at one boundary usually appears later as tail latency, unreproducible state, or unsafe recovery.&lt;/p&gt;
 &lt;figure class="ace-fig ai-infra-figure"&gt;
 &lt;svg viewBox="0 0 1120 620" role="img" aria-labelledby="anatomy-title-1 anatomy-desc-1" xmlns="http://www.w3.org/2000/svg"&gt;
@@ -213,9 +213,9 @@
 &lt;figcaption&gt;The four ownership layers that make this part of the AI platform operable.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; The diagram separates the user-visible contract from state placement, execution, and control. Read it top to bottom. A tuning change in a lower layer is safe only when the upper-layer contract remains true.&lt;/p&gt;
-&lt;h2&gt;What actually happens&lt;span class="hx:absolute hx:-mt-20" id="what-actually-happens"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-actually-happens"&gt;What actually happens&lt;span class="hx:absolute hx:-mt-20" id="what-actually-happens"&gt;&lt;/span&gt;
 &lt;a href="#what-actually-happens" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The critical path is ingest -&amp;gt; chunk/embed -&amp;gt; retrieve -&amp;gt; rerank -&amp;gt; ground answer. Some stages may overlap, but correctness dependencies cannot simply be parallelized away. Separate control metadata from the high-volume data plane, preserve deadlines across calls, and make every retry aware of idempotency and remaining budget.&lt;/p&gt;
-&lt;h3&gt;A field note&lt;span class="hx:absolute hx:-mt-20" id="a-field-note"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="a-field-note"&gt;A field note&lt;span class="hx:absolute hx:-mt-20" id="a-field-note"&gt;&lt;/span&gt;
 &lt;a href="#a-field-note" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;A nearest-neighbor index answers a geometric question, not a truth question. HNSW, IVF, flat search, and product quantization expose different recall, memory, build, and update tradeoffs. Retrieval quality also depends on chunk boundaries, embedding version, metadata filters, reranking, and whether the source document was still authoritative when the answer was generated.&lt;/p&gt;
 &lt;figure class="ace-fig ai-infra-figure"&gt;
 &lt;svg viewBox="0 0 1120 560" role="img" aria-labelledby="path-title-2 path-desc-2" xmlns="http://www.w3.org/2000/svg"&gt;
@@ -233,10 +233,10 @@
 &lt;/svg&gt;&lt;figcaption&gt;A production request path with the work and evidence carried by each stage.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; Follow one unit of work from left to right. The lower panel is the accounting model. It is intentionally explicit because unmeasured queueing and data movement are the most common reasons that component benchmarks fail to predict production behavior.&lt;/p&gt;
-&lt;h3&gt;The capacity equation&lt;span class="hx:absolute hx:-mt-20" id="the-capacity-equation"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="the-capacity-equation"&gt;The capacity equation&lt;span class="hx:absolute hx:-mt-20" id="the-capacity-equation"&gt;&lt;/span&gt;
 &lt;a href="#the-capacity-equation" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;retrieval quality = recall@k before rerank; answer quality is a separate metric&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;Treat this as a model to validate, not a constant to copy. Measure each term on the exact hardware, model revision, input distribution, and concurrency regime. Capacity planning should reserve failure headroom; running permanently at the cliff makes recovery impossible when a replica, link, or dependency disappears.&lt;/p&gt;
-&lt;h2&gt;A worked production example&lt;span class="hx:absolute hx:-mt-20" id="a-worked-production-example"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-worked-production-example"&gt;A worked production example&lt;span class="hx:absolute hx:-mt-20" id="a-worked-production-example"&gt;&lt;/span&gt;
 &lt;a href="#a-worked-production-example" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Start with one representative workload and record an end-to-end baseline. Apply the equation &lt;code&gt;retrieval quality = recall@k before rerank; answer quality is a separate metric&lt;/code&gt; using measured—not advertised—rates. Increase concurrency until the first queue grows, then identify whether document store, embedding model, ANN index, or reranker/generator owns that queue. The saturation point and recovery curve are more useful than an isolated peak number.&lt;/p&gt;
 &lt;p&gt;Run the experiment in at least three regimes: one request for floor latency, a realistic concurrency distribution for normal operation, and controlled overload for backpressure and recovery. A system is not healthy merely because it eventually completes every request. Queue age, deadline misses, quality, and resource recovery all belong in the acceptance criteria.&lt;/p&gt;
 &lt;figure class="ace-fig ai-infra-figure"&gt;
@@ -253,7 +253,7 @@
 &lt;/svg&gt;&lt;figcaption&gt;Measure the transition between stages, not only the total duration.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; The timeline identifies where work waits and where it executes. Instrument both sides of every transition so queue time cannot be mistaken for compute time. Compare steady state with the warm-up and recovery periods rather than deleting them from the report.&lt;/p&gt;
-&lt;h2&gt;Placement, topology, and scale&lt;span class="hx:absolute hx:-mt-20" id="placement-topology-and-scale"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="placement-topology-and-scale"&gt;Placement, topology, and scale&lt;span class="hx:absolute hx:-mt-20" id="placement-topology-and-scale"&gt;&lt;/span&gt;
 &lt;a href="#placement-topology-and-scale" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Logical architecture hides physical asymmetry. Two workers can have the same configuration while differing in accelerator generation, NUMA path, network hops, cache warmth, storage locality, or noisy-neighbor pressure. Placement must therefore be expressed as constraints and verified through telemetry.&lt;/p&gt;
 &lt;figure class="ace-fig ai-infra-figure"&gt;
 &lt;svg viewBox="0 0 1120 620" role="img" aria-labelledby="topo-title-4 topo-desc-4" xmlns="http://www.w3.org/2000/svg"&gt;
@@ -275,7 +275,7 @@
 &lt;/svg&gt;&lt;figcaption&gt;Topology determines bandwidth, fault containment, and which state can be recovered locally.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; The two domains are intentionally independent. Local queues contain transient pressure; durable identity lets work move; the fabric is treated as a finite resource. A cross-domain design should say what happens when the fabric is slow, partitioned, or only partially available.&lt;/p&gt;
-&lt;h2&gt;Failure analysis&lt;span class="hx:absolute hx:-mt-20" id="failure-analysis"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="failure-analysis"&gt;Failure analysis&lt;span class="hx:absolute hx:-mt-20" id="failure-analysis"&gt;&lt;/span&gt;
 &lt;a href="#failure-analysis" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The triggering event is rarely the entire incident. Cascades occur when a local failure creates retries, retries create more load, and overloaded dependencies become less responsive. Bound attempts, preserve the original deadline, add jitter, and open circuits by route or failure domain rather than disabling an entire platform.&lt;/p&gt;
 &lt;figure class="ace-fig ai-infra-figure"&gt;
 &lt;svg viewBox="0 0 1120 590" role="img" aria-labelledby="failure-title-5 failure-desc-5" xmlns="http://www.w3.org/2000/svg"&gt;
@@ -291,7 +291,7 @@
 &lt;/svg&gt;&lt;figcaption&gt;One initiating condition can become a correctness, performance, and operational incident unless boundaries contain it.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; Trace the trigger downward into three distinct consequences. Correctness, performance, and operability require different detection and recovery controls; one generic health check cannot represent all three.&lt;/p&gt;
-&lt;h2&gt;The control loop&lt;span class="hx:absolute hx:-mt-20" id="the-control-loop"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-control-loop"&gt;The control loop&lt;span class="hx:absolute hx:-mt-20" id="the-control-loop"&gt;&lt;/span&gt;
 &lt;a href="#the-control-loop" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Production optimization is a feedback system. Signals must be fresh and correctly scoped; decisions need hysteresis or cooldown; actions need bounds; verification must compare the intended metric without hiding regressions elsewhere. If a controller can add load faster than the system can observe the result, it will oscillate.&lt;/p&gt;
 &lt;figure class="ace-fig ai-infra-figure"&gt;
 &lt;svg viewBox="0 0 1120 570" role="img" aria-labelledby="control-title-6 control-desc-6" xmlns="http://www.w3.org/2000/svg"&gt;
@@ -307,7 +307,7 @@
 &lt;/svg&gt;&lt;figcaption&gt;A stable control loop changes bounded inputs and verifies the result against a baseline.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; A safe controller closes the loop. It does not stop after changing a batch size, replica count, route weight, or precision. It checks quality and SLOs, attributes the outcome, and rolls back when the invariant is violated.&lt;/p&gt;
-&lt;h2&gt;What to measure&lt;span class="hx:absolute hx:-mt-20" id="what-to-measure"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-to-measure"&gt;What to measure&lt;span class="hx:absolute hx:-mt-20" id="what-to-measure"&gt;&lt;/span&gt;
 &lt;a href="#what-to-measure" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;latency and queue time around document store&lt;/li&gt;
 &lt;li&gt;capacity and pressure for embedding model&lt;/li&gt;
@@ -316,14 +316,14 @@
 &lt;li&gt;quality, cost, and SLO goodput by workload slice&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Always segment these measurements by model revision, workload class, hardware type, and outcome. A fleet-wide average can look healthy while one tenant, long-context bucket, adapter, or accelerator generation is failing.&lt;/p&gt;
-&lt;h2&gt;From laboratory result to production capability&lt;span class="hx:absolute hx:-mt-20" id="from-laboratory-result-to-production-capability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="from-laboratory-result-to-production-capability"&gt;From laboratory result to production capability&lt;span class="hx:absolute hx:-mt-20" id="from-laboratory-result-to-production-capability"&gt;&lt;/span&gt;
 &lt;a href="#from-laboratory-result-to-production-capability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A laboratory result proves that one configuration worked once. A production capability proves that the same contract survives concurrency, skew, partial failure, deployment, and rollback. Record the complete experiment envelope: hardware SKU and topology, driver and runtime versions, model and tokenizer digests, request distribution, warm-up policy, concurrency, precision, and every non-default control. Without that envelope, a performance number is not reproducible evidence.&lt;/p&gt;
 &lt;p&gt;Separate &lt;strong&gt;floor latency&lt;/strong&gt;, &lt;strong&gt;sustainable throughput&lt;/strong&gt;, and &lt;strong&gt;recovery capacity&lt;/strong&gt;. Floor latency is measured with no queue. Sustainable throughput is the highest rate that keeps queue age and SLO violations bounded over a long run. Recovery capacity is spare work the system can absorb after a replica, link, node, or dependency is lost. These are different numbers. Peak throughput is usually above the sustainable point and says little about safe production capacity.&lt;/p&gt;
 &lt;p&gt;Roll out in stages. First shadow inputs where policy permits, then canary a narrow workload slice, then increase traffic while comparing quality and operational distributions with the baseline. Make the rollback trigger machine-readable before rollout begins. A rollback that requires an operator to rediscover the previous model, state schema, or runtime image is not a rollback plan.&lt;/p&gt;
-&lt;h2&gt;Debugging order&lt;span class="hx:absolute hx:-mt-20" id="debugging-order"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="debugging-order"&gt;Debugging order&lt;span class="hx:absolute hx:-mt-20" id="debugging-order"&gt;&lt;/span&gt;
 &lt;a href="#debugging-order" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Debug from the outside inward. Confirm the request identity and deadline, then measure admission and queueing, then state lookup or transfer, then execution, then serialization and downstream delivery. Correlate all five with one trace identity. This order prevents a common mistake: optimizing the most visible kernel while the actual delay is a queue, a copy, a collective, a storage read, or a retry outside the profiler window.&lt;/p&gt;
 &lt;p&gt;Change one independent variable at a time and retain the raw samples. If a change improves the median but damages the p99, quality, or recovery time, it is not an unconditional improvement. Explain which workload segment benefits and encode that scope in routing or policy instead of applying the change globally.&lt;/p&gt;
-&lt;h2&gt;Design-review checklist&lt;span class="hx:absolute hx:-mt-20" id="design-review-checklist"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="design-review-checklist"&gt;Design-review checklist&lt;span class="hx:absolute hx:-mt-20" id="design-review-checklist"&gt;&lt;/span&gt;
 &lt;a href="#design-review-checklist" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Is every artifact and state transition bound to a stable version or digest?&lt;/li&gt;
 &lt;li&gt;Where does work wait, what bounds that queue, and what happens at the bound?&lt;/li&gt;
@@ -334,15 +334,15 @@
 &lt;li&gt;Are sensitive inputs, outputs, credentials, and telemetry scoped and redacted?&lt;/li&gt;
 &lt;li&gt;Has the recovery path been tested under partial failure rather than described only on paper?&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;Primary and official references&lt;span class="hx:absolute hx:-mt-20" id="primary-and-official-references"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="primary-and-official-references"&gt;Primary and official references&lt;span class="hx:absolute hx:-mt-20" id="primary-and-official-references"&gt;&lt;/span&gt;
 &lt;a href="#primary-and-official-references" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"target="_blank" rel="noopener"&gt;Faiss indexes&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://airc.nist.gov/"target="_blank" rel="noopener"&gt;NIST AI RMF&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/"target="_blank" rel="noopener"&gt;OpenTelemetry GenAI conventions&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/facebookresearch/faiss/wiki/Faiss-indexes" target="_blank" rel="noopener"&gt;Faiss indexes&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://airc.nist.gov/" target="_blank" rel="noopener"&gt;NIST AI RMF&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/" target="_blank" rel="noopener"&gt;OpenTelemetry GenAI conventions&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;The takeaway&lt;span class="hx:absolute hx:-mt-20" id="the-takeaway"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-takeaway"&gt;The takeaway&lt;span class="hx:absolute hx:-mt-20" id="the-takeaway"&gt;&lt;/span&gt;
 &lt;a href="#the-takeaway" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;RAG is an evidence pipeline, not a vector database: ingestion, identity, chunking, retrieval, filtering, reranking, context assembly, and citation must remain observable and versioned. The engineering discipline is to make that claim measurable: define the contract, map state and work to real resources, test the failure boundary, and operate a feedback loop that protects correctness before chasing peak throughput.&lt;/p&gt;</description></item><item><title>Production LLM Systems Tutorial 4: RAG and Data Pipelines</title><link>https://acethecloud.com/blog/production-llm-systems-rag-data-pipeline/</link><pubDate>Sat, 09 May 2026 10:30:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-rag-data-pipeline/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -362,7 +362,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/04-rag-data-pipeline.svg" alt="Production RAG data pipeline from source systems through ingestion, chunking, embedding, indexing, retrieval, reranking, and context packing" loading="lazy" /&gt;
 &lt;figcaption&gt;RAG quality comes from the whole data pipeline, not from vector search alone.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;The pipeline&lt;span class="hx:absolute hx:-mt-20" id="the-pipeline"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-pipeline"&gt;The pipeline&lt;span class="hx:absolute hx:-mt-20" id="the-pipeline"&gt;&lt;/span&gt;
 &lt;a href="#the-pipeline" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;source systems
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; ingestion
@@ -395,7 +395,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;The retrieval step is in the middle, not the beginning.&lt;/p&gt;
-&lt;h2&gt;Step 1: Preserve document identity&lt;span class="hx:absolute hx:-mt-20" id="step-1-preserve-document-identity"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-1-preserve-document-identity"&gt;Step 1: Preserve document identity&lt;span class="hx:absolute hx:-mt-20" id="step-1-preserve-document-identity"&gt;&lt;/span&gt;
 &lt;a href="#step-1-preserve-document-identity" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every document needs stable identifiers:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -419,7 +419,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Do not index anonymous text chunks. You need to trace every answer back to the original document, permission scope, and corpus version.&lt;/p&gt;
-&lt;h2&gt;Step 2: Chunk for retrieval and context separately&lt;span class="hx:absolute hx:-mt-20" id="step-2-chunk-for-retrieval-and-context-separately"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-2-chunk-for-retrieval-and-context-separately"&gt;Step 2: Chunk for retrieval and context separately&lt;span class="hx:absolute hx:-mt-20" id="step-2-chunk-for-retrieval-and-context-separately"&gt;&lt;/span&gt;
 &lt;a href="#step-2-chunk-for-retrieval-and-context-separately" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Fixed-size chunking is easy. It is rarely best.&lt;/p&gt;
 &lt;p&gt;Use recursive chunking as the baseline because it tries to keep paragraphs, sentences, and words together. For long documents, use parent-document retrieval:&lt;/p&gt;
 &lt;ul&gt;
@@ -445,7 +445,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;The small chunks find the relevant area. The parent gives the model enough context to avoid answering from a sentence fragment.&lt;/p&gt;
-&lt;h2&gt;Step 3: Treat embeddings as schema&lt;span class="hx:absolute hx:-mt-20" id="step-3-treat-embeddings-as-schema"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-3-treat-embeddings-as-schema"&gt;Step 3: Treat embeddings as schema&lt;span class="hx:absolute hx:-mt-20" id="step-3-treat-embeddings-as-schema"&gt;&lt;/span&gt;
 &lt;a href="#step-3-treat-embeddings-as-schema" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Embedding choices affect storage, recall, latency, and migration cost.&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;ul&gt;
@@ -459,7 +459,7 @@ data-copied-label="Copied!"
 &lt;/ul&gt;
 &lt;p&gt;Changing embedding model is a schema migration. You usually need a full corpus re-embed and a blue/green index swap.&lt;/p&gt;
 &lt;p&gt;Matryoshka-style embeddings are useful when you want one embedding model that can support multiple dimensions. The trade-off is still empirical: test recall and rerank quality at each dimension you plan to use.&lt;/p&gt;
-&lt;h2&gt;Step 4: Use hybrid search by default&lt;span class="hx:absolute hx:-mt-20" id="step-4-use-hybrid-search-by-default"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-4-use-hybrid-search-by-default"&gt;Step 4: Use hybrid search by default&lt;span class="hx:absolute hx:-mt-20" id="step-4-use-hybrid-search-by-default"&gt;&lt;/span&gt;
 &lt;a href="#step-4-use-hybrid-search-by-default" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dense vectors are good at semantic similarity. BM25 is good at exact terms, codes, product names, error messages, IDs, and rare words.&lt;/p&gt;
 &lt;p&gt;Use both:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -484,7 +484,7 @@ data-copied-label="Copied!"
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/04-hybrid-rerank.svg" alt="Hybrid RAG retrieval path with dense retrieval, BM25 retrieval, reciprocal rank fusion, reranking, and context packing" loading="lazy" /&gt;
 &lt;figcaption&gt;Hybrid search retrieves broadly; reranking narrows the evidence before generation.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Step 5: Rerank before generation&lt;span class="hx:absolute hx:-mt-20" id="step-5-rerank-before-generation"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-5-rerank-before-generation"&gt;Step 5: Rerank before generation&lt;span class="hx:absolute hx:-mt-20" id="step-5-rerank-before-generation"&gt;&lt;/span&gt;
 &lt;a href="#step-5-rerank-before-generation" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Vector search is candidate generation. Reranking is precision.&lt;/p&gt;
 &lt;p&gt;A cross-encoder reranker compares query and document directly. This costs extra latency, but it usually improves the quality of the final context. A common pattern:&lt;/p&gt;
 &lt;ol&gt;
@@ -494,7 +494,7 @@ data-copied-label="Copied!"
 &lt;li&gt;Pack context with citation ids.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Do not feed top 50 directly into the model unless you want higher cost and more distraction.&lt;/p&gt;
-&lt;h2&gt;Step 6: Filter permissions before retrieval when possible&lt;span class="hx:absolute hx:-mt-20" id="step-6-filter-permissions-before-retrieval-when-possible"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-6-filter-permissions-before-retrieval-when-possible"&gt;Step 6: Filter permissions before retrieval when possible&lt;span class="hx:absolute hx:-mt-20" id="step-6-filter-permissions-before-retrieval-when-possible"&gt;&lt;/span&gt;
 &lt;a href="#step-6-filter-permissions-before-retrieval-when-possible" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;If the user can only access 1 percent of the corpus, do not retrieve from 100 percent and filter afterward.&lt;/p&gt;
 &lt;p&gt;Use metadata filters for:&lt;/p&gt;
 &lt;ul&gt;
@@ -507,7 +507,7 @@ data-copied-label="Copied!"
 &lt;li&gt;deletion status&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Pre-filtering improves safety but can reduce recall if the vector database handles filters poorly. Post-filtering can improve recall but risks retrieving inaccessible chunks and then throwing away too many results. For sensitive data, safety wins. Tune the index and metadata strategy around that constraint.&lt;/p&gt;
-&lt;h2&gt;Step 7: Build for updates&lt;span class="hx:absolute hx:-mt-20" id="step-7-build-for-updates"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-7-build-for-updates"&gt;Step 7: Build for updates&lt;span class="hx:absolute hx:-mt-20" id="step-7-build-for-updates"&gt;&lt;/span&gt;
 &lt;a href="#step-7-build-for-updates" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;RAG systems go stale quietly.&lt;/p&gt;
 &lt;p&gt;Use an update pipeline:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -551,7 +551,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Never rebuild the only index in place.&lt;/p&gt;
-&lt;h2&gt;Step 8: Evaluate retrieval separately&lt;span class="hx:absolute hx:-mt-20" id="step-8-evaluate-retrieval-separately"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-8-evaluate-retrieval-separately"&gt;Step 8: Evaluate retrieval separately&lt;span class="hx:absolute hx:-mt-20" id="step-8-evaluate-retrieval-separately"&gt;&lt;/span&gt;
 &lt;a href="#step-8-evaluate-retrieval-separately" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Answer quality can hide retrieval failures. Measure retrieval directly:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;context recall: did we retrieve the needed evidence?&lt;/li&gt;
@@ -561,14 +561,14 @@ data-copied-label="Copied!"
 &lt;li&gt;freshness: did the answer use current document versions?&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If retrieval recall is bad, prompt tuning will not fix it.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;LangChain, &amp;ldquo;Recursive text splitter&amp;rdquo;: &lt;a href="https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter"target="_blank" rel="noopener"&gt;https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;LangChain, &amp;ldquo;ParentDocumentRetriever&amp;rdquo;: &lt;a href="https://api.python.langchain.com/en/latest/langchain/retrievers/langchain.retrievers.parent_document_retriever.ParentDocumentRetriever.html"target="_blank" rel="noopener"&gt;https://api.python.langchain.com/en/latest/langchain/retrievers/langchain.retrievers.parent_document_retriever.ParentDocumentRetriever.html&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Cohere Rerank documentation: &lt;a href="https://docs.cohere.com/v2/docs/rerank"target="_blank" rel="noopener"&gt;https://docs.cohere.com/v2/docs/rerank&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Qdrant documentation, vector search and filtering: &lt;a href="https://qdrant.tech/documentation/"target="_blank" rel="noopener"&gt;https://qdrant.tech/documentation/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Weaviate documentation, vector indexing: &lt;a href="https://docs.weaviate.io/weaviate/concepts/vector-index"target="_blank" rel="noopener"&gt;https://docs.weaviate.io/weaviate/concepts/vector-index&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;pgvector documentation: &lt;a href="https://github.com/pgvector/pgvector"target="_blank" rel="noopener"&gt;https://github.com/pgvector/pgvector&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;LangChain, &amp;ldquo;Recursive text splitter&amp;rdquo;: &lt;a href="https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter" target="_blank" rel="noopener"&gt;https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;LangChain, &amp;ldquo;ParentDocumentRetriever&amp;rdquo;: &lt;a href="https://api.python.langchain.com/en/latest/langchain/retrievers/langchain.retrievers.parent_document_retriever.ParentDocumentRetriever.html" target="_blank" rel="noopener"&gt;https://api.python.langchain.com/en/latest/langchain/retrievers/langchain.retrievers.parent_document_retriever.ParentDocumentRetriever.html&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Cohere Rerank documentation: &lt;a href="https://docs.cohere.com/v2/docs/rerank" target="_blank" rel="noopener"&gt;https://docs.cohere.com/v2/docs/rerank&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Qdrant documentation, vector search and filtering: &lt;a href="https://qdrant.tech/documentation/" target="_blank" rel="noopener"&gt;https://qdrant.tech/documentation/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Weaviate documentation, vector indexing: &lt;a href="https://docs.weaviate.io/weaviate/concepts/vector-index" target="_blank" rel="noopener"&gt;https://docs.weaviate.io/weaviate/concepts/vector-index&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;pgvector documentation: &lt;a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener"&gt;https://github.com/pgvector/pgvector&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Your RAG Demo Passed. Your RAG System Needs a Judge: RAGAS, Humans, and Evidence</title><link>https://acethecloud.com/blog/rag-evaluation-ragas-human-evals/</link><pubDate>Thu, 23 Apr 2026 09:30:00 +0530</pubDate><guid>https://acethecloud.com/blog/rag-evaluation-ragas-human-evals/</guid><description>
 &lt;p&gt;RAG demos are forgiving. Production RAG is not.&lt;/p&gt;
 &lt;p&gt;A demo needs one good answer on stage. A production RAG system needs thousands of correct answers across stale documents, ambiguous questions, bad retrieval, missing permissions, partial context, and users who ask &amp;ldquo;same thing as yesterday&amp;rdquo; while changing the noun that matters.&lt;/p&gt;
@@ -584,7 +584,7 @@ data-copied-label="Copied!"
 &lt;li&gt;final usefulness&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If you only grade the final answer, you do not know what broke. If you only grade retrieval, you do not know whether the model used the evidence. You need both automated evals and human judgment.&lt;/p&gt;
-&lt;h2&gt;RAGAS is useful, not a replacement for judgment&lt;span class="hx:absolute hx:-mt-20" id="ragas-is-useful-not-a-replacement-for-judgment"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="ragas-is-useful-not-a-replacement-for-judgment"&gt;RAGAS is useful, not a replacement for judgment&lt;span class="hx:absolute hx:-mt-20" id="ragas-is-useful-not-a-replacement-for-judgment"&gt;&lt;/span&gt;
 &lt;a href="#ragas-is-useful-not-a-replacement-for-judgment" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;RAGAS popularized a practical set of RAG metrics such as faithfulness, answer relevancy, context precision, and context recall. The value is not that any single metric is perfect. The value is that it forces the team to separate &amp;ldquo;did we retrieve the right evidence?&amp;rdquo; from &amp;ldquo;did the model answer using that evidence?&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;Typical metric questions:&lt;/p&gt;
 &lt;table&gt;
@@ -655,7 +655,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;RAG evals are most useful when they localize failure, not just produce one score.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Build a golden dataset the boring way&lt;span class="hx:absolute hx:-mt-20" id="build-a-golden-dataset-the-boring-way"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="build-a-golden-dataset-the-boring-way"&gt;Build a golden dataset the boring way&lt;span class="hx:absolute hx:-mt-20" id="build-a-golden-dataset-the-boring-way"&gt;&lt;/span&gt;
 &lt;a href="#build-a-golden-dataset-the-boring-way" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Your eval set should include:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;common user questions&lt;/li&gt;
@@ -690,7 +690,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;The &amp;ldquo;answer not found&amp;rdquo; cases are critical. A RAG system that always answers is not helpful; it is confident in the way a broken smoke alarm is confident.&lt;/p&gt;
-&lt;h2&gt;Automated metrics: fast but calibrated&lt;span class="hx:absolute hx:-mt-20" id="automated-metrics-fast-but-calibrated"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="automated-metrics-fast-but-calibrated"&gt;Automated metrics: fast but calibrated&lt;span class="hx:absolute hx:-mt-20" id="automated-metrics-fast-but-calibrated"&gt;&lt;/span&gt;
 &lt;a href="#automated-metrics-fast-but-calibrated" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use RAGAS or a similar framework to run frequent automated evals:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;every prompt change&lt;/li&gt;
@@ -710,7 +710,7 @@ data-copied-label="Copied!"
 &lt;li&gt;which metrics correlate with user outcomes&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Do not hide this calibration. Put it in the dashboard.&lt;/p&gt;
-&lt;h2&gt;Human evals: expensive, indispensable&lt;span class="hx:absolute hx:-mt-20" id="human-evals-expensive-indispensable"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="human-evals-expensive-indispensable"&gt;Human evals: expensive, indispensable&lt;span class="hx:absolute hx:-mt-20" id="human-evals-expensive-indispensable"&gt;&lt;/span&gt;
 &lt;a href="#human-evals-expensive-indispensable" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Humans are best at:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;policy nuance&lt;/li&gt;
@@ -789,7 +789,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;A RAG eval program is a learning loop: logs become labels, labels become tests, tests become release gates.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Production dashboard&lt;span class="hx:absolute hx:-mt-20" id="production-dashboard"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="production-dashboard"&gt;Production dashboard&lt;span class="hx:absolute hx:-mt-20" id="production-dashboard"&gt;&lt;/span&gt;
 &lt;a href="#production-dashboard" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Track:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;retrieval recall on gold docs&lt;/li&gt;
@@ -824,7 +824,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;That breakdown tells you what to fix.&lt;/p&gt;
-&lt;h2&gt;Release gate&lt;span class="hx:absolute hx:-mt-20" id="release-gate"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="release-gate"&gt;Release gate&lt;span class="hx:absolute hx:-mt-20" id="release-gate"&gt;&lt;/span&gt;
 &lt;a href="#release-gate" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For production RAG, I like a gate like this:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;no high-severity regressions on golden set&lt;/li&gt;
@@ -836,10 +836,10 @@ data-copied-label="Copied!"
 &lt;li&gt;latency and cost inside budget&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If the system fails, do not just tweak the prompt. Inspect the layer that failed.&lt;/p&gt;
-&lt;h2&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-worth-reading"&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
 &lt;a href="#sources-worth-reading" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://arxiv.org/abs/2309.15217"target="_blank" rel="noopener"&gt;RAGAS paper&lt;/a&gt; and &lt;a href="https://docs.ragas.io/"target="_blank" rel="noopener"&gt;RAGAS documentation&lt;/a&gt; for RAG-specific metrics.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://github.com/openai/evals"target="_blank" rel="noopener"&gt;OpenAI Evals&lt;/a&gt; for evaluation harness patterns.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.smith.langchain.com/evaluation"target="_blank" rel="noopener"&gt;LangSmith evaluation docs&lt;/a&gt; for dataset and evaluator workflows.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.llamaindex.ai/en/stable/module_guides/evaluating/"target="_blank" rel="noopener"&gt;LlamaIndex evaluation docs&lt;/a&gt; for retrieval and response evaluation patterns.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener"&gt;RAGAS paper&lt;/a&gt; and &lt;a href="https://docs.ragas.io/" target="_blank" rel="noopener"&gt;RAGAS documentation&lt;/a&gt; for RAG-specific metrics.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/openai/evals" target="_blank" rel="noopener"&gt;OpenAI Evals&lt;/a&gt; for evaluation harness patterns.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.smith.langchain.com/evaluation" target="_blank" rel="noopener"&gt;LangSmith evaluation docs&lt;/a&gt; for dataset and evaluator workflows.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.llamaindex.ai/en/stable/module_guides/evaluating/" target="_blank" rel="noopener"&gt;LlamaIndex evaluation docs&lt;/a&gt; for retrieval and response evaluation patterns.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

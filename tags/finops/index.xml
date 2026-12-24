@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Finops</title><link>https://acethecloud.com/tags/finops/</link><description>Recent content in Finops on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 09 May 2026 09:40:00 +0530</lastBuildDate><atom:link href="https://acethecloud.com/tags/finops/index.xml" rel="self" type="application/rss+xml"/><item><title>Production LLM Systems Tutorial 9: Cost Optimization</title><link>https://acethecloud.com/blog/production-llm-systems-cost-optimization/</link><pubDate>Sat, 09 May 2026 09:40:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-cost-optimization/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/09-cost-optimization-stack.svg" alt="LLM cost optimization stack with attribution, request guardrails, cache, routing, context budgeting, batch processing, and quantization" loading="lazy" /&gt;
 &lt;figcaption&gt;Cost optimization compounds when every request has attribution and every savings layer is measured.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Step 1: Attribute cost&lt;span class="hx:absolute hx:-mt-20" id="step-1-attribute-cost"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-1-attribute-cost"&gt;Step 1: Attribute cost&lt;span class="hx:absolute hx:-mt-20" id="step-1-attribute-cost"&gt;&lt;/span&gt;
 &lt;a href="#step-1-attribute-cost" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Before optimizing, tag every request:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -58,7 +58,7 @@ data-copied-label="Copied!"
 &lt;li&gt;token budget violations&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If you cannot answer &amp;ldquo;which feature spent the money,&amp;rdquo; you do not have FinOps. You have a bill.&lt;/p&gt;
-&lt;h2&gt;Step 2: Stop duplicate generation&lt;span class="hx:absolute hx:-mt-20" id="step-2-stop-duplicate-generation"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-2-stop-duplicate-generation"&gt;Step 2: Stop duplicate generation&lt;span class="hx:absolute hx:-mt-20" id="step-2-stop-duplicate-generation"&gt;&lt;/span&gt;
 &lt;a href="#step-2-stop-duplicate-generation" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Duplicate retries are silent cost leaks.&lt;/p&gt;
 &lt;p&gt;Use:&lt;/p&gt;
 &lt;ul&gt;
@@ -70,7 +70,7 @@ data-copied-label="Copied!"
 &lt;li&gt;cached final result by request id&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;When a client times out after 15 seconds and retries, the backend should not blindly generate again. It should check whether the first request is still running or already completed.&lt;/p&gt;
-&lt;h2&gt;Step 3: Route easy work to cheaper models&lt;span class="hx:absolute hx:-mt-20" id="step-3-route-easy-work-to-cheaper-models"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-3-route-easy-work-to-cheaper-models"&gt;Step 3: Route easy work to cheaper models&lt;span class="hx:absolute hx:-mt-20" id="step-3-route-easy-work-to-cheaper-models"&gt;&lt;/span&gt;
 &lt;a href="#step-3-route-easy-work-to-cheaper-models" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Model routing often saves more than prompt tuning.&lt;/p&gt;
 &lt;p&gt;Routes:&lt;/p&gt;
 &lt;table&gt;
@@ -108,7 +108,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Measure cost per successful task, not only cost per request.&lt;/p&gt;
-&lt;h2&gt;Step 4: Use cache layers&lt;span class="hx:absolute hx:-mt-20" id="step-4-use-cache-layers"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-4-use-cache-layers"&gt;Step 4: Use cache layers&lt;span class="hx:absolute hx:-mt-20" id="step-4-use-cache-layers"&gt;&lt;/span&gt;
 &lt;a href="#step-4-use-cache-layers" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use exact cache first:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cache_key = hash(
@@ -142,7 +142,7 @@ data-copied-label="Copied!"
 &lt;li&gt;safety policy version&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Cache invalidation is a product policy. Pricing answers, legal policies, inventory, and incident status need different TTLs.&lt;/p&gt;
-&lt;h2&gt;Step 5: Budget context&lt;span class="hx:absolute hx:-mt-20" id="step-5-budget-context"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-5-budget-context"&gt;Step 5: Budget context&lt;span class="hx:absolute hx:-mt-20" id="step-5-budget-context"&gt;&lt;/span&gt;
 &lt;a href="#step-5-budget-context" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Long prompts are often self-inflicted.&lt;/p&gt;
 &lt;p&gt;Set budgets:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -164,7 +164,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Then enforce them. Retrieval should return the best evidence that fits, not every chunk that matched. Tool results should be summarized or structured. Conversation history should be compacted.&lt;/p&gt;
-&lt;h2&gt;Step 6: Use batch APIs for offline jobs&lt;span class="hx:absolute hx:-mt-20" id="step-6-use-batch-apis-for-offline-jobs"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-6-use-batch-apis-for-offline-jobs"&gt;Step 6: Use batch APIs for offline jobs&lt;span class="hx:absolute hx:-mt-20" id="step-6-use-batch-apis-for-offline-jobs"&gt;&lt;/span&gt;
 &lt;a href="#step-6-use-batch-apis-for-offline-jobs" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Not all work is interactive.&lt;/p&gt;
 &lt;p&gt;Good batch candidates:&lt;/p&gt;
 &lt;ul&gt;
@@ -176,7 +176,7 @@ data-copied-label="Copied!"
 &lt;li&gt;report generation&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;OpenAI&amp;rsquo;s Batch API, for example, is designed for asynchronous jobs with lower cost and a 24-hour completion window. That is not suitable for chat UX, but it is ideal for evals and corpus processing.&lt;/p&gt;
-&lt;h2&gt;Step 7: Quantize self-hosted models&lt;span class="hx:absolute hx:-mt-20" id="step-7-quantize-self-hosted-models"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-7-quantize-self-hosted-models"&gt;Step 7: Quantize self-hosted models&lt;span class="hx:absolute hx:-mt-20" id="step-7-quantize-self-hosted-models"&gt;&lt;/span&gt;
 &lt;a href="#step-7-quantize-self-hosted-models" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For self-hosting, quantization can reduce memory footprint and increase serving density. It can also change quality. Treat quantization as a route-specific release:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Pick target model and quantization method.&lt;/li&gt;
@@ -187,7 +187,7 @@ data-copied-label="Copied!"
 &lt;li&gt;Compare cost per successful task.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Do not approve quantization from throughput alone.&lt;/p&gt;
-&lt;h2&gt;Step 8: Add guardrails&lt;span class="hx:absolute hx:-mt-20" id="step-8-add-guardrails"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-8-add-guardrails"&gt;Step 8: Add guardrails&lt;span class="hx:absolute hx:-mt-20" id="step-8-add-guardrails"&gt;&lt;/span&gt;
 &lt;a href="#step-8-add-guardrails" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Cost guardrails:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;max input tokens per route&lt;/li&gt;
@@ -200,7 +200,7 @@ data-copied-label="Copied!"
 &lt;li&gt;alert on cost anomaly&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If a user asks for a 200-page answer, the system should negotiate scope instead of obeying.&lt;/p&gt;
-&lt;h2&gt;A sample savings stack&lt;span class="hx:absolute hx:-mt-20" id="a-sample-savings-stack"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="a-sample-savings-stack"&gt;A sample savings stack&lt;span class="hx:absolute hx:-mt-20" id="a-sample-savings-stack"&gt;&lt;/span&gt;
 &lt;a href="#a-sample-savings-stack" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Example starting point:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;100,000 requests/day
@@ -257,11 +257,11 @@ data-copied-label="Copied!"
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/09-savings-waterfall.svg" alt="LLM cost savings waterfall from baseline cost through deduplication, routing, caching, context budgeting, and serving efficiency" loading="lazy" /&gt;
 &lt;figcaption&gt;A savings waterfall keeps the conversation tied to measured cost per successful task.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;OpenAI Batch API guide: &lt;a href="https://platform.openai.com/docs/guides/batch"target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/guides/batch&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;OpenAI API pricing: &lt;a href="https://openai.com/api/pricing/"target="_blank" rel="noopener"&gt;https://openai.com/api/pricing/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;vLLM documentation: &lt;a href="https://docs.vllm.ai/"target="_blank" rel="noopener"&gt;https://docs.vllm.ai/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;NVIDIA TensorRT-LLM documentation: &lt;a href="https://docs.nvidia.com/tensorrt-llm/"target="_blank" rel="noopener"&gt;https://docs.nvidia.com/tensorrt-llm/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;LiteLLM documentation: &lt;a href="https://docs.litellm.ai/"target="_blank" rel="noopener"&gt;https://docs.litellm.ai/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenAI Batch API guide: &lt;a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener"&gt;https://platform.openai.com/docs/guides/batch&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenAI API pricing: &lt;a href="https://openai.com/api/pricing/" target="_blank" rel="noopener"&gt;https://openai.com/api/pricing/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;vLLM documentation: &lt;a href="https://docs.vllm.ai/" target="_blank" rel="noopener"&gt;https://docs.vllm.ai/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;NVIDIA TensorRT-LLM documentation: &lt;a href="https://docs.nvidia.com/tensorrt-llm/" target="_blank" rel="noopener"&gt;https://docs.nvidia.com/tensorrt-llm/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;LiteLLM documentation: &lt;a href="https://docs.litellm.ai/" target="_blank" rel="noopener"&gt;https://docs.litellm.ai/&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

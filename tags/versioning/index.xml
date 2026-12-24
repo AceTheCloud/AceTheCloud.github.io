@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Versioning</title><link>https://acethecloud.com/tags/versioning/</link><description>Recent content in Versioning on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 09 May 2026 09:30:00 +0530</lastBuildDate><atom:link href="https://acethecloud.com/tags/versioning/index.xml" rel="self" type="application/rss+xml"/><item><title>Production LLM Systems Tutorial 10: Versioning and Disaster Recovery</title><link>https://acethecloud.com/blog/production-llm-systems-versioning-disaster-recovery/</link><pubDate>Sat, 09 May 2026 09:30:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-versioning-disaster-recovery/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/10-versioning-disaster-recovery.svg" alt="LLM versioning and disaster recovery diagram with model, prompt, policy, tool schema, index, release manifest, canary, failover, rollback, and degradation" loading="lazy" /&gt;
 &lt;figcaption&gt;Every behavior-changing artifact needs a version, a release record, and a rollback path.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Version everything that changes behavior&lt;span class="hx:absolute hx:-mt-20" id="version-everything-that-changes-behavior"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="version-everything-that-changes-behavior"&gt;Version everything that changes behavior&lt;span class="hx:absolute hx:-mt-20" id="version-everything-that-changes-behavior"&gt;&lt;/span&gt;
 &lt;a href="#version-everything-that-changes-behavior" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Track versions for:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -68,7 +68,7 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Every production answer should be reproducible from version metadata.&lt;/p&gt;
-&lt;h2&gt;Model registry&lt;span class="hx:absolute hx:-mt-20" id="model-registry"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="model-registry"&gt;Model registry&lt;span class="hx:absolute hx:-mt-20" id="model-registry"&gt;&lt;/span&gt;
 &lt;a href="#model-registry" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A model registry should store:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;model name&lt;/li&gt;
@@ -103,7 +103,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2&gt;Prompt registry&lt;span class="hx:absolute hx:-mt-20" id="prompt-registry"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="prompt-registry"&gt;Prompt registry&lt;span class="hx:absolute hx:-mt-20" id="prompt-registry"&gt;&lt;/span&gt;
 &lt;a href="#prompt-registry" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Prompts are code. Version them.&lt;/p&gt;
 &lt;p&gt;A prompt registry should store:&lt;/p&gt;
 &lt;ul&gt;
@@ -149,7 +149,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2&gt;Embedding migration&lt;span class="hx:absolute hx:-mt-20" id="embedding-migration"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="embedding-migration"&gt;Embedding migration&lt;span class="hx:absolute hx:-mt-20" id="embedding-migration"&gt;&lt;/span&gt;
 &lt;a href="#embedding-migration" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Changing embedding model requires planning because old vectors and new vectors are not comparable.&lt;/p&gt;
 &lt;p&gt;Use blue/green indexes:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -172,7 +172,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Do not mix embeddings from different models in one index unless the system explicitly supports that design.&lt;/p&gt;
-&lt;h2&gt;Tool schema versioning&lt;span class="hx:absolute hx:-mt-20" id="tool-schema-versioning"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tool-schema-versioning"&gt;Tool schema versioning&lt;span class="hx:absolute hx:-mt-20" id="tool-schema-versioning"&gt;&lt;/span&gt;
 &lt;a href="#tool-schema-versioning" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Tool schemas are contracts between the model and your backend.&lt;/p&gt;
 &lt;p&gt;Version tool schemas when:&lt;/p&gt;
 &lt;ul&gt;
@@ -202,7 +202,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Old prompt versions may still produce old tool arguments. Keep compatibility or migrate prompts and tools together.&lt;/p&gt;
-&lt;h2&gt;Provider failover&lt;span class="hx:absolute hx:-mt-20" id="provider-failover"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="provider-failover"&gt;Provider failover&lt;span class="hx:absolute hx:-mt-20" id="provider-failover"&gt;&lt;/span&gt;
 &lt;a href="#provider-failover" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use a model gateway to abstract providers:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;primary route
@@ -225,7 +225,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Failover is not just swapping endpoints. Models differ in context limits, tool-call format, safety behavior, latency, cost, and output style. Run evals on fallback routes before you need them.&lt;/p&gt;
-&lt;h2&gt;Graceful degradation&lt;span class="hx:absolute hx:-mt-20" id="graceful-degradation"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="graceful-degradation"&gt;Graceful degradation&lt;span class="hx:absolute hx:-mt-20" id="graceful-degradation"&gt;&lt;/span&gt;
 &lt;a href="#graceful-degradation" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Define behavior for each dependency:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -266,7 +266,7 @@ data-copied-label="Copied!"
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/10-failover-rollback.svg" alt="LLM incident response runbook with detect, identify, fallback, rollback, verify, and cache cleanup steps" loading="lazy" /&gt;
 &lt;figcaption&gt;Reliable recovery starts with identifying the changed artifact, then failing over or rolling back the smallest safe unit.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Disaster recovery runbook&lt;span class="hx:absolute hx:-mt-20" id="disaster-recovery-runbook"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="disaster-recovery-runbook"&gt;Disaster recovery runbook&lt;span class="hx:absolute hx:-mt-20" id="disaster-recovery-runbook"&gt;&lt;/span&gt;
 &lt;a href="#disaster-recovery-runbook" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Create a runbook:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;1. Identify affected route.
@@ -289,7 +289,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Rollback should be a button or command, not a meeting.&lt;/p&gt;
-&lt;h2&gt;Release checklist&lt;span class="hx:absolute hx:-mt-20" id="release-checklist"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="release-checklist"&gt;Release checklist&lt;span class="hx:absolute hx:-mt-20" id="release-checklist"&gt;&lt;/span&gt;
 &lt;a href="#release-checklist" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Before promoting any change:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;artifact version recorded&lt;/li&gt;
@@ -304,11 +304,11 @@ data-copied-label="Copied!"
 &lt;li&gt;traces sampled and reviewed&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Reliability comes from boring release mechanics.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;MLflow Model Registry documentation: &lt;a href="https://mlflow.org/docs/latest/model-registry.html"target="_blank" rel="noopener"&gt;https://mlflow.org/docs/latest/model-registry.html&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;MLflow Prompt Registry documentation: &lt;a href="https://mlflow.org/docs/latest/genai/prompt-registry/"target="_blank" rel="noopener"&gt;https://mlflow.org/docs/latest/genai/prompt-registry/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;LiteLLM documentation: &lt;a href="https://docs.litellm.ai/"target="_blank" rel="noopener"&gt;https://docs.litellm.ai/&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;AWS Well-Architected Reliability Pillar: &lt;a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/a-reliability.html"target="_blank" rel="noopener"&gt;https://docs.aws.amazon.com/wellarchitected/latest/framework/a-reliability.html&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;OpenTelemetry GenAI semantic conventions: &lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/"target="_blank" rel="noopener"&gt;https://opentelemetry.io/docs/specs/semconv/gen-ai/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;MLflow Model Registry documentation: &lt;a href="https://mlflow.org/docs/latest/model-registry.html" target="_blank" rel="noopener"&gt;https://mlflow.org/docs/latest/model-registry.html&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;MLflow Prompt Registry documentation: &lt;a href="https://mlflow.org/docs/latest/genai/prompt-registry/" target="_blank" rel="noopener"&gt;https://mlflow.org/docs/latest/genai/prompt-registry/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;LiteLLM documentation: &lt;a href="https://docs.litellm.ai/" target="_blank" rel="noopener"&gt;https://docs.litellm.ai/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;AWS Well-Architected Reliability Pillar: &lt;a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/a-reliability.html" target="_blank" rel="noopener"&gt;https://docs.aws.amazon.com/wellarchitected/latest/framework/a-reliability.html&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;OpenTelemetry GenAI semantic conventions: &lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener"&gt;https://opentelemetry.io/docs/specs/semconv/gen-ai/&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

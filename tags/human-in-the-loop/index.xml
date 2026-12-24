@@ -1,5 +1,5 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ace The Cloud – Human-in-the-Loop</title><link>https://acethecloud.com/tags/human-in-the-loop/</link><description>Recent content in Human-in-the-Loop on Ace The Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 09 May 2026 09:50:00 +0530</lastBuildDate><atom:link href="https://acethecloud.com/tags/human-in-the-loop/index.xml" rel="self" type="application/rss+xml"/><item><title>Production LLM Systems Tutorial 8: Human-in-the-Loop Workflows</title><link>https://acethecloud.com/blog/production-llm-systems-human-in-the-loop/</link><pubDate>Sat, 09 May 2026 09:50:00 +0530</pubDate><guid>https://acethecloud.com/blog/production-llm-systems-human-in-the-loop/</guid><description>
-&lt;h2&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tutorial-series"&gt;Tutorial Series&lt;span class="hx:absolute hx:-mt-20" id="tutorial-series"&gt;&lt;/span&gt;
 &lt;a href="#tutorial-series" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-end-to-end-application-design/"&gt;End-to-End Application Design&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://acethecloud.com/blog/production-llm-systems-latency-cost-quality/"&gt;Latency, Cost, and Quality&lt;/a&gt;&lt;/li&gt;
@@ -19,7 +19,7 @@
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/08-human-in-the-loop.svg" alt="Human-in-the-loop workflow routing LLM results through a risk router into auto completion, assisted review, human approval, and feedback capture" loading="lazy" /&gt;
 &lt;figcaption&gt;Human review is a workflow with routing, ownership, SLA, decisions, and feedback loops.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Step 1: Decide when humans enter&lt;span class="hx:absolute hx:-mt-20" id="step-1-decide-when-humans-enter"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-1-decide-when-humans-enter"&gt;Step 1: Decide when humans enter&lt;span class="hx:absolute hx:-mt-20" id="step-1-decide-when-humans-enter"&gt;&lt;/span&gt;
 &lt;a href="#step-1-decide-when-humans-enter" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Use humans for risk, uncertainty, and accountability.&lt;/p&gt;
 &lt;p&gt;Common routing triggers:&lt;/p&gt;
 &lt;table&gt;
@@ -57,7 +57,7 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Do not route every hard question to a human. Route the questions where human judgment changes the outcome.&lt;/p&gt;
-&lt;h2&gt;Step 2: Define confidence as a system signal&lt;span class="hx:absolute hx:-mt-20" id="step-2-define-confidence-as-a-system-signal"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-2-define-confidence-as-a-system-signal"&gt;Step 2: Define confidence as a system signal&lt;span class="hx:absolute hx:-mt-20" id="step-2-define-confidence-as-a-system-signal"&gt;&lt;/span&gt;
 &lt;a href="#step-2-define-confidence-as-a-system-signal" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Self-reported model confidence is weak by itself. Combine signals:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;confidence =
@@ -116,7 +116,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;This should route to a human or produce a limited answer.&lt;/p&gt;
-&lt;h2&gt;Step 3: Build an escalation object&lt;span class="hx:absolute hx:-mt-20" id="step-3-build-an-escalation-object"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-3-build-an-escalation-object"&gt;Step 3: Build an escalation object&lt;span class="hx:absolute hx:-mt-20" id="step-3-build-an-escalation-object"&gt;&lt;/span&gt;
 &lt;a href="#step-3-build-an-escalation-object" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;When the system escalates, create a structured task:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -148,7 +148,7 @@ data-copied-label="Copied!"
 &lt;img src="https://acethecloud.com/images/posts/production-llm-systems/08-escalation-queue.svg" alt="Escalation object containing request id, tenant, draft answer, evidence, confidence, risk reason, SLA, owner, and correction labels" loading="lazy" /&gt;
 &lt;figcaption&gt;Escalation tasks should carry enough structured context for fast review and useful correction capture.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Step 4: Design queues by skill and SLA&lt;span class="hx:absolute hx:-mt-20" id="step-4-design-queues-by-skill-and-sla"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-4-design-queues-by-skill-and-sla"&gt;Step 4: Design queues by skill and SLA&lt;span class="hx:absolute hx:-mt-20" id="step-4-design-queues-by-skill-and-sla"&gt;&lt;/span&gt;
 &lt;a href="#step-4-design-queues-by-skill-and-sla" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;One queue is not enough.&lt;/p&gt;
 &lt;p&gt;Route by:&lt;/p&gt;
 &lt;ul&gt;
@@ -192,7 +192,7 @@ data-copied-label="Copied!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;The model should not decide final approval authority. The workflow system should.&lt;/p&gt;
-&lt;h2&gt;Step 5: Capture corrections as training data&lt;span class="hx:absolute hx:-mt-20" id="step-5-capture-corrections-as-training-data"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-5-capture-corrections-as-training-data"&gt;Step 5: Capture corrections as training data&lt;span class="hx:absolute hx:-mt-20" id="step-5-capture-corrections-as-training-data"&gt;&lt;/span&gt;
 &lt;a href="#step-5-capture-corrections-as-training-data" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A good review UI captures:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;accepted answer&lt;/li&gt;
@@ -224,7 +224,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Do not fine-tune on every correction blindly. Some corrections reflect temporary policy, bad retrieval, or one-off user context. Label first.&lt;/p&gt;
-&lt;h2&gt;Step 6: Use approval gates for actions&lt;span class="hx:absolute hx:-mt-20" id="step-6-use-approval-gates-for-actions"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-6-use-approval-gates-for-actions"&gt;Step 6: Use approval gates for actions&lt;span class="hx:absolute hx:-mt-20" id="step-6-use-approval-gates-for-actions"&gt;&lt;/span&gt;
 &lt;a href="#step-6-use-approval-gates-for-actions" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For high-impact tools, use approval before execution:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;model proposes action
@@ -266,7 +266,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;The human approves a structured action, not a paragraph.&lt;/p&gt;
-&lt;h2&gt;Step 7: Measure the workflow&lt;span class="hx:absolute hx:-mt-20" id="step-7-measure-the-workflow"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="step-7-measure-the-workflow"&gt;Step 7: Measure the workflow&lt;span class="hx:absolute hx:-mt-20" id="step-7-measure-the-workflow"&gt;&lt;/span&gt;
 &lt;a href="#step-7-measure-the-workflow" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Track:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;escalation rate&lt;/li&gt;
@@ -280,10 +280,10 @@ data-copied-label="Copied!"
 &lt;li&gt;downstream user satisfaction&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If escalation rate rises after a release, something changed. It may be model quality, retrieval quality, policy strictness, or traffic mix.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;NIST AI Risk Management Framework: &lt;a href="https://www.nist.gov/itl/ai-risk-management-framework"target="_blank" rel="noopener"&gt;https://www.nist.gov/itl/ai-risk-management-framework&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;NIST AI RMF 1.0 publication: &lt;a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10"target="_blank" rel="noopener"&gt;https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Arize Phoenix evaluation documentation: &lt;a href="https://arize.com/docs/phoenix/evaluation/llm-evals"target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix/evaluation/llm-evals&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Langfuse annotation and evaluation documentation: &lt;a href="https://langfuse.com/docs/"target="_blank" rel="noopener"&gt;https://langfuse.com/docs/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;NIST AI Risk Management Framework: &lt;a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"&gt;https://www.nist.gov/itl/ai-risk-management-framework&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;NIST AI RMF 1.0 publication: &lt;a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10" target="_blank" rel="noopener"&gt;https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Arize Phoenix evaluation documentation: &lt;a href="https://arize.com/docs/phoenix/evaluation/llm-evals" target="_blank" rel="noopener"&gt;https://arize.com/docs/phoenix/evaluation/llm-evals&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Langfuse annotation and evaluation documentation: &lt;a href="https://langfuse.com/docs/" target="_blank" rel="noopener"&gt;https://langfuse.com/docs/&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

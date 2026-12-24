@@ -6,7 +6,7 @@
 &lt;p&gt;&lt;strong&gt;Azure Queue Storage&lt;/strong&gt; : A scalable, reliable, and low-cost message queuing service that enables developers to decouple applications and build asynchronous workflows.&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://acethecloud.com/images/blog/azure-messaing-options.png" alt="AKS DevOps" loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;Below are some code samples that demonstrate how to use these messaging options in Azure:&lt;/p&gt;
-&lt;h3&gt;Azure Service Bus&lt;span class="hx:absolute hx:-mt-20" id="azure-service-bus"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-service-bus"&gt;Azure Service Bus&lt;span class="hx:absolute hx:-mt-20" id="azure-service-bus"&gt;&lt;/span&gt;
 &lt;a href="#azure-service-bus" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Service Bus is a fully managed messaging service that provides reliable message delivery and support for a variety of messaging patterns, including point-to-point, publish-subscribe, and request-response.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;
@@ -45,7 +45,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h3&gt;Azure Event Grid&lt;span class="hx:absolute hx:-mt-20" id="azure-event-grid"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-event-grid"&gt;Azure Event Grid&lt;span class="hx:absolute hx:-mt-20" id="azure-event-grid"&gt;&lt;/span&gt;
 &lt;a href="#azure-event-grid" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Event Grid is a fully managed event routing service that enables developers to build reactive and event-driven applications. Event Grid supports a wide range of event sources and can deliver events to various destinations, including Azure Functions, Azure Logic Apps, and Azure Event Hubs.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;
@@ -85,7 +85,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h3&gt;Azure Event Hubs&lt;span class="hx:absolute hx:-mt-20" id="azure-event-hubs"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-event-hubs"&gt;Azure Event Hubs&lt;span class="hx:absolute hx:-mt-20" id="azure-event-hubs"&gt;&lt;/span&gt;
 &lt;a href="#azure-event-hubs" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Queue Storage is a scalable, reliable, and low-cost message queuing service that enables developers to decouple applications and build asynchronous workflows.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;
@@ -132,7 +132,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h3&gt;Azure Queue Storage&lt;span class="hx:absolute hx:-mt-20" id="azure-queue-storage"&gt;&lt;/span&gt;
+&lt;h3 data-hextra-search-id="azure-queue-storage"&gt;Azure Queue Storage&lt;span class="hx:absolute hx:-mt-20" id="azure-queue-storage"&gt;&lt;/span&gt;
 &lt;a href="#azure-queue-storage" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Azure Queue Storage is a scalable, reliable, and low-cost message queuing service that enables developers to decouple applications and build asynchronous workflows.&lt;/p&gt;
 &lt;p&gt;Use cases:&lt;/p&gt;
 &lt;ul&gt;

@@ -12,7 +12,7 @@
 &lt;li&gt;&amp;ldquo;temporary&amp;rdquo; debug context that became permanent&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The bill arrives later. It is always on time.&lt;/p&gt;
-&lt;h2&gt;Start with token accounting, not vibes&lt;span class="hx:absolute hx:-mt-20" id="start-with-token-accounting-not-vibes"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="start-with-token-accounting-not-vibes"&gt;Start with token accounting, not vibes&lt;span class="hx:absolute hx:-mt-20" id="start-with-token-accounting-not-vibes"&gt;&lt;/span&gt;
 &lt;a href="#start-with-token-accounting-not-vibes" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every request should produce a usage record:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt;
@@ -80,7 +80,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;A cost dashboard that ignores hidden work will make the wrong team look innocent.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Hidden leak 1: schema bloat&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-1-schema-bloat"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-1-schema-bloat"&gt;Hidden leak 1: schema bloat&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-1-schema-bloat"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-1-schema-bloat" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Tool schemas are useful. They are also repetitive. A large agent with dozens of tools can send thousands of schema tokens per request.&lt;/p&gt;
 &lt;p&gt;Mitigations:&lt;/p&gt;
 &lt;ul&gt;
@@ -91,7 +91,7 @@ data-copied-label="Copied!"
 &lt;li&gt;measure schema tokens separately&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If the tool list grows every sprint, your token bill is doing product management without permission.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 2: RAG over-retrieval&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-2-rag-over-retrieval"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-2-rag-over-retrieval"&gt;Hidden leak 2: RAG over-retrieval&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-2-rag-over-retrieval"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-2-rag-over-retrieval" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;RAG systems love stuffing context. The model may use three paragraphs while the prompt carries twenty.&lt;/p&gt;
 &lt;p&gt;Track:&lt;/p&gt;
 &lt;ul&gt;
@@ -103,7 +103,7 @@ data-copied-label="Copied!"
 &lt;li&gt;per-source token cost&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If a chunk never supports an answer, it should not keep getting invited to dinner.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 3: retries and fallbacks&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-3-retries-and-fallbacks"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-3-retries-and-fallbacks"&gt;Hidden leak 3: retries and fallbacks&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-3-retries-and-fallbacks"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-3-retries-and-fallbacks" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Retries are necessary. Blind retries are expensive.&lt;/p&gt;
 &lt;p&gt;Record:&lt;/p&gt;
 &lt;ul&gt;
@@ -115,7 +115,7 @@ data-copied-label="Copied!"
 &lt;li&gt;user-visible success&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;A retry after a malformed JSON output is different from a retry after a timeout. One may need constrained decoding. The other may need queue control.&lt;/p&gt;
-&lt;h2&gt;Hidden leak 4: agents that do not stop&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-4-agents-that-do-not-stop"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-4-agents-that-do-not-stop"&gt;Hidden leak 4: agents that do not stop&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-4-agents-that-do-not-stop"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-4-agents-that-do-not-stop" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Agents can burn tokens in tool loops:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;search -&amp;gt; summarize -&amp;gt; search again -&amp;gt; summarize again -&amp;gt; rethink -&amp;gt; search&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -140,7 +140,7 @@ data-copied-label="Copied!"
 &lt;li&gt;max repeated tool/action pairs&lt;/li&gt;
 &lt;li&gt;no-progress detector&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;Hidden leak 5: cancellation that does not propagate&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;Hidden leak 5: cancellation that does not propagate&lt;span class="hx:absolute hx:-mt-20" id="hidden-leak-5-cancellation-that-does-not-propagate"&gt;&lt;/span&gt;
 &lt;a href="#hidden-leak-5-cancellation-that-does-not-propagate" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;If the user closes the tab, the backend should stop generating. If the stream disconnects and the GPU keeps decoding for 30 seconds, those tokens are pure waste.&lt;/p&gt;
 &lt;p&gt;Every streaming system needs:&lt;/p&gt;
 &lt;ul&gt;
@@ -150,7 +150,7 @@ data-copied-label="Copied!"
 &lt;li&gt;aborted stream metrics&lt;/li&gt;
 &lt;li&gt;cleanup for held KV cache and queue slots&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2&gt;Cost dashboard that actually helps&lt;span class="hx:absolute hx:-mt-20" id="cost-dashboard-that-actually-helps"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="cost-dashboard-that-actually-helps"&gt;Cost dashboard that actually helps&lt;span class="hx:absolute hx:-mt-20" id="cost-dashboard-that-actually-helps"&gt;&lt;/span&gt;
 &lt;a href="#cost-dashboard-that-actually-helps" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;At minimum:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -222,7 +222,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;Use real numbers from your stack. The categories are the point; the sample values are placeholders.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Budget controls&lt;span class="hx:absolute hx:-mt-20" id="budget-controls"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="budget-controls"&gt;Budget controls&lt;span class="hx:absolute hx:-mt-20" id="budget-controls"&gt;&lt;/span&gt;
 &lt;a href="#budget-controls" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Dashboards are not enough. Add controls:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;per-tenant daily and monthly budgets&lt;/li&gt;
@@ -264,7 +264,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;h2&gt;The metric to optimize&lt;span class="hx:absolute hx:-mt-20" id="the-metric-to-optimize"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-metric-to-optimize"&gt;The metric to optimize&lt;span class="hx:absolute hx:-mt-20" id="the-metric-to-optimize"&gt;&lt;/span&gt;
 &lt;a href="#the-metric-to-optimize" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Do not optimize for lowest token count. Optimize for:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cost per successful task inside SLO&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -281,10 +281,10 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;Sometimes a longer prompt prevents a retry. Sometimes a bigger model avoids escalation. Sometimes a semantic cache hit is safe and saves everything. Sometimes cutting context makes the answer cheap and wrong.&lt;/p&gt;
 &lt;p&gt;Cost monitoring should help engineering make those tradeoffs consciously.&lt;/p&gt;
-&lt;h2&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-worth-reading"&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
 &lt;a href="#sources-worth-reading" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://platform.openai.com/docs/api-reference"target="_blank" rel="noopener"&gt;OpenAI usage and token details&lt;/a&gt; for request usage fields such as cached and reasoning tokens.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://cookbook.openai.com/examples/completions_usage_api"target="_blank" rel="noopener"&gt;OpenAI Usage API cookbook&lt;/a&gt; for organization-level usage analysis.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/"target="_blank" rel="noopener"&gt;OpenTelemetry GenAI semantic conventions&lt;/a&gt; for tracing generative AI requests.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.litellm.ai/docs/proxy/spend_tracking"target="_blank" rel="noopener"&gt;LiteLLM spend tracking&lt;/a&gt; for practical multi-provider cost controls.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://platform.openai.com/docs/api-reference" target="_blank" rel="noopener"&gt;OpenAI usage and token details&lt;/a&gt; for request usage fields such as cached and reasoning tokens.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://cookbook.openai.com/examples/completions_usage_api" target="_blank" rel="noopener"&gt;OpenAI Usage API cookbook&lt;/a&gt; for organization-level usage analysis.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener"&gt;OpenTelemetry GenAI semantic conventions&lt;/a&gt; for tracing generative AI requests.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.litellm.ai/docs/proxy/spend_tracking" target="_blank" rel="noopener"&gt;LiteLLM spend tracking&lt;/a&gt; for practical multi-provider cost controls.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

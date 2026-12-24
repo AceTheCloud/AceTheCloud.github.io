@@ -16,7 +16,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;No explosion. No dramatic exception. Just a polite machine spending money while making no progress.&lt;/p&gt;
 &lt;p&gt;Guardrails are not a single classifier. They are a control system around the loop.&lt;/p&gt;
-&lt;h2&gt;The loop is the product&lt;span class="hx:absolute hx:-mt-20" id="the-loop-is-the-product"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-loop-is-the-product"&gt;The loop is the product&lt;span class="hx:absolute hx:-mt-20" id="the-loop-is-the-product"&gt;&lt;/span&gt;
 &lt;a href="#the-loop-is-the-product" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A production agent loop has state:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;user goal&lt;/li&gt;
@@ -65,7 +65,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;The loop is where safety and cost controls have to live. A one-time input filter is not enough.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Guardrail layers&lt;span class="hx:absolute hx:-mt-20" id="guardrail-layers"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="guardrail-layers"&gt;Guardrail layers&lt;span class="hx:absolute hx:-mt-20" id="guardrail-layers"&gt;&lt;/span&gt;
 &lt;a href="#guardrail-layers" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A useful agent stack has several guardrails:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -107,7 +107,7 @@ data-copied-label="Copied!"
 &lt;/table&gt;
 &lt;p&gt;OpenAI&amp;rsquo;s Agents SDK has guardrail concepts around validating inputs and outputs. NVIDIA NeMo Guardrails uses rails to define conversational and action constraints. LangGraph exposes recursion limits to stop runaway graph execution. AutoGen and CrewAI expose iteration or auto-reply limits. OWASP&amp;rsquo;s LLM Top 10 calls out prompt injection, sensitive information disclosure, and excessive agency as major application risks.&lt;/p&gt;
 &lt;p&gt;Different frameworks, same lesson: control the loop.&lt;/p&gt;
-&lt;h2&gt;Infinite loops are usually &amp;ldquo;no progress&amp;rdquo; loops&lt;span class="hx:absolute hx:-mt-20" id="infinite-loops-are-usually-no-progress-loops"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="infinite-loops-are-usually-no-progress-loops"&gt;Infinite loops are usually &amp;ldquo;no progress&amp;rdquo; loops&lt;span class="hx:absolute hx:-mt-20" id="infinite-loops-are-usually-no-progress-loops"&gt;&lt;/span&gt;
 &lt;a href="#infinite-loops-are-usually-no-progress-loops" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Most bad loops are not exact repeats. They are semantically repetitive:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;search &amp;#34;pricing policy&amp;#34;
@@ -160,7 +160,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;If the fingerprint repeats, or changes without adding facts, slow down or stop.&lt;/p&gt;
-&lt;h2&gt;Budgets are guardrails&lt;span class="hx:absolute hx:-mt-20" id="budgets-are-guardrails"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="budgets-are-guardrails"&gt;Budgets are guardrails&lt;span class="hx:absolute hx:-mt-20" id="budgets-are-guardrails"&gt;&lt;/span&gt;
 &lt;a href="#budgets-are-guardrails" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every agent run should have budgets:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;max steps&lt;/li&gt;
@@ -207,7 +207,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;Stopping is a feature. The agent should know when to ask for help instead of improvising forever.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Tool authorization&lt;span class="hx:absolute hx:-mt-20" id="tool-authorization"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="tool-authorization"&gt;Tool authorization&lt;span class="hx:absolute hx:-mt-20" id="tool-authorization"&gt;&lt;/span&gt;
 &lt;a href="#tool-authorization" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every tool should declare:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;required permissions&lt;/li&gt;
@@ -230,7 +230,7 @@ data-copied-label="Copied!"
 &lt;li&gt;browser automation&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The model should not decide alone whether it is allowed to send money, delete data, or email a customer. That decision belongs to policy code.&lt;/p&gt;
-&lt;h2&gt;Production controls&lt;span class="hx:absolute hx:-mt-20" id="production-controls"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="production-controls"&gt;Production controls&lt;span class="hx:absolute hx:-mt-20" id="production-controls"&gt;&lt;/span&gt;
 &lt;a href="#production-controls" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Build the runtime with:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;step-by-step tracing&lt;/li&gt;
@@ -245,7 +245,7 @@ data-copied-label="Copied!"
 &lt;li&gt;replay harness for failed runs&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;If you cannot replay an agent failure, you cannot debug it. If you cannot bound an agent run, you cannot price it.&lt;/p&gt;
-&lt;h2&gt;The answer is not &amp;ldquo;more guardrails&amp;rdquo;&lt;span class="hx:absolute hx:-mt-20" id="the-answer-is-not-more-guardrails"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-answer-is-not-more-guardrails"&gt;The answer is not &amp;ldquo;more guardrails&amp;rdquo;&lt;span class="hx:absolute hx:-mt-20" id="the-answer-is-not-more-guardrails"&gt;&lt;/span&gt;
 &lt;a href="#the-answer-is-not-more-guardrails" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Too many guardrails can make agents useless. The goal is not to block everything. The goal is to make the agent&amp;rsquo;s freedom explicit:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;what can it do?
@@ -266,20 +266,20 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;That is the contract. Once the contract is explicit, the agent becomes a system rather than a surprise.&lt;/p&gt;
-&lt;h2&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-worth-reading"&gt;Sources worth reading&lt;span class="hx:absolute hx:-mt-20" id="sources-worth-reading"&gt;&lt;/span&gt;
 &lt;a href="#sources-worth-reading" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://openai.github.io/openai-agents-python/guardrails/"target="_blank" rel="noopener"&gt;OpenAI Agents SDK guardrails&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.nvidia.com/nemo/guardrails/latest/"target="_blank" rel="noopener"&gt;NVIDIA NeMo Guardrails&lt;/a&gt; for conversational and action guardrails.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.langchain.com/oss/python/langgraph/GRAPH_RECURSION_LIMIT"target="_blank" rel="noopener"&gt;LangGraph recursion limit docs&lt;/a&gt; for graph loop protection.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://microsoft.github.io/autogen/"target="_blank" rel="noopener"&gt;AutoGen agent chat docs&lt;/a&gt; for agent interaction controls.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.crewai.com/"target="_blank" rel="noopener"&gt;CrewAI max iterations docs&lt;/a&gt; for execution limits.&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/"target="_blank" rel="noopener"&gt;OWASP Top 10 for LLM Applications&lt;/a&gt; for prompt injection, sensitive data, and excessive agency risks.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://openai.github.io/openai-agents-python/guardrails/" target="_blank" rel="noopener"&gt;OpenAI Agents SDK guardrails&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.nvidia.com/nemo/guardrails/latest/" target="_blank" rel="noopener"&gt;NVIDIA NeMo Guardrails&lt;/a&gt; for conversational and action guardrails.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.langchain.com/oss/python/langgraph/GRAPH_RECURSION_LIMIT" target="_blank" rel="noopener"&gt;LangGraph recursion limit docs&lt;/a&gt; for graph loop protection.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://microsoft.github.io/autogen/" target="_blank" rel="noopener"&gt;AutoGen agent chat docs&lt;/a&gt; for agent interaction controls.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.crewai.com/" target="_blank" rel="noopener"&gt;CrewAI max iterations docs&lt;/a&gt; for execution limits.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener"&gt;OWASP Top 10 for LLM Applications&lt;/a&gt; for prompt injection, sensitive data, and excessive agency risks.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Why Agentic Workloads Break Traditional Inference Gateways</title><link>https://acethecloud.com/blog/agentic-workloads-break-traditional-inference-gateways/</link><pubDate>Fri, 10 Oct 2025 00:00:00 +0530</pubDate><guid>https://acethecloud.com/blog/agentic-workloads-break-traditional-inference-gateways/</guid><description>
 &lt;p&gt;A chatbot request is a request. An agentic request is a small road trip.&lt;/p&gt;
 &lt;p&gt;It may call a model, search files, run code, ask another model, inspect an API response, retry a tool call, summarize intermediate state, and then finally answer the user with the confidence of someone who just spent tokens like a startup with fresh funding.&lt;/p&gt;
 &lt;p&gt;Traditional gateways are not bad. They are simply looking at the wrong unit of work. They see HTTP requests. Agent systems create &lt;strong&gt;workflows&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;That difference breaks routing, quotas, observability, cancellation, and cost control.&lt;/p&gt;
-&lt;h2&gt;The request exploded&lt;span class="hx:absolute hx:-mt-20" id="the-request-exploded"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-request-exploded"&gt;The request exploded&lt;span class="hx:absolute hx:-mt-20" id="the-request-exploded"&gt;&lt;/span&gt;
 &lt;a href="#the-request-exploded" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;In classic inference, the gateway sees one prompt and one stream. In agentic inference, the gateway may see a chain:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;User asks for an outcome.&lt;/li&gt;
@@ -321,13 +321,13 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;Agentic systems turn a request into a graph. Billing it like one HTTP call is adorable and doomed.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;What breaks first&lt;span class="hx:absolute hx:-mt-20" id="what-breaks-first"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-breaks-first"&gt;What breaks first&lt;span class="hx:absolute hx:-mt-20" id="what-breaks-first"&gt;&lt;/span&gt;
 &lt;a href="#what-breaks-first" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Quotas break.&lt;/strong&gt; A user may send one request that triggers twenty model calls. Rate limiting by requests per minute becomes meaningless. You need budgets by input tokens, output tokens, tool calls, wall-clock time, and maybe &amp;ldquo;number of ambitious sub-plans before coffee.&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Retries break.&lt;/strong&gt; Retrying an HTTP request is easy. Retrying step 11 of an agent workflow is not. Did the tool mutate state? Did the previous model call already emit partial output? Is the cache still warm? A blind retry can double-spend tokens or duplicate side effects.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Observability breaks.&lt;/strong&gt; A 200 response from the gateway does not tell you which tool failed, which model call consumed the budget, or why the agent looped. You need traces across model calls, tool calls, cache events, and policy decisions.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Cancellation breaks.&lt;/strong&gt; If the user disconnects, the gateway must stop the workflow, not just close a socket. Otherwise GPUs keep generating, tools keep running, and the bill keeps walking.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Cache assumptions break.&lt;/strong&gt; Agents reuse stable context: system prompts, tool schemas, developer instructions, memory summaries, repository maps. They also generate throwaway context: failed attempts, scratch reasoning, intermediate tool blobs. Treating all tokens equally is expensive.&lt;/p&gt;
-&lt;h2&gt;The gateway has to become workflow-aware&lt;span class="hx:absolute hx:-mt-20" id="the-gateway-has-to-become-workflow-aware"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-gateway-has-to-become-workflow-aware"&gt;The gateway has to become workflow-aware&lt;span class="hx:absolute hx:-mt-20" id="the-gateway-has-to-become-workflow-aware"&gt;&lt;/span&gt;
 &lt;a href="#the-gateway-has-to-become-workflow-aware" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;An agentic inference gateway should understand:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;task ID, not just request ID&lt;/li&gt;
@@ -370,7 +370,7 @@ data-copied-label="Copied!"
 &lt;/svg&gt;
 &lt;figcaption&gt;For agents, the gateway is less like a bouncer and more like an air-traffic controller with a token calculator.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;Why tool use raises the stakes&lt;span class="hx:absolute hx:-mt-20" id="why-tool-use-raises-the-stakes"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="why-tool-use-raises-the-stakes"&gt;Why tool use raises the stakes&lt;span class="hx:absolute hx:-mt-20" id="why-tool-use-raises-the-stakes"&gt;&lt;/span&gt;
 &lt;a href="#why-tool-use-raises-the-stakes" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;MCP and tool-calling ecosystems make agents useful because models can reach external systems. They also make agents risky because tools are not text; tools do things.&lt;/p&gt;
 &lt;p&gt;The MCP specification is refreshingly direct about this: tools can represent arbitrary code execution and require explicit user consent, clear UI, and careful trust boundaries. OpenAI&amp;rsquo;s recent agent tooling moves in the same direction: give agents real execution environments, but wrap them with sandboxing, state management, and controlled tools.&lt;/p&gt;
 &lt;p&gt;Infrastructure has to assume:&lt;/p&gt;
@@ -382,7 +382,7 @@ data-copied-label="Copied!"
 &lt;li&gt;a runaway agent can burn budget quickly&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;This is why I do not buy the &amp;ldquo;just put an HTTP proxy in front&amp;rdquo; story for serious agents. You need policy at the boundary where model calls meet tools, files, networks, and humans.&lt;/p&gt;
-&lt;h2&gt;The trace shape I would insist on&lt;span class="hx:absolute hx:-mt-20" id="the-trace-shape-i-would-insist-on"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-trace-shape-i-would-insist-on"&gt;The trace shape I would insist on&lt;span class="hx:absolute hx:-mt-20" id="the-trace-shape-i-would-insist-on"&gt;&lt;/span&gt;
 &lt;a href="#the-trace-shape-i-would-insist-on" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;For an agentic request, a useful trace should show more than &amp;ldquo;POST /chat took 41 seconds.&amp;rdquo; It should include:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;one workflow ID across the entire task&lt;/li&gt;
@@ -395,11 +395,11 @@ data-copied-label="Copied!"
 &lt;li&gt;final cost attribution by step&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;That trace is not just for debugging. It is how you discover that the &amp;ldquo;slow model&amp;rdquo; was actually a tool loop, a cache miss, and a retry policy having a small meeting behind your back.&lt;/p&gt;
-&lt;h2&gt;The NVIDIA angle: cache is the agent tax&lt;span class="hx:absolute hx:-mt-20" id="the-nvidia-angle-cache-is-the-agent-tax"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-nvidia-angle-cache-is-the-agent-tax"&gt;The NVIDIA angle: cache is the agent tax&lt;span class="hx:absolute hx:-mt-20" id="the-nvidia-angle-cache-is-the-agent-tax"&gt;&lt;/span&gt;
 &lt;a href="#the-nvidia-angle-cache-is-the-agent-tax" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Agentic workflows are particularly cache-heavy. They carry persistent system prompts, tool schemas, project context, memory summaries, and multi-step state. NVIDIA Dynamo&amp;rsquo;s agentic inference work points at the key optimization: not all context has equal value. Persistent context should be retained. Ephemeral context can be evicted sooner. TensorRT-LLM&amp;rsquo;s priority-based KV retention APIs are a concrete mechanism in that direction.&lt;/p&gt;
 &lt;p&gt;That matters because agentic workloads do not just increase token count. They increase &lt;strong&gt;token reuse opportunities&lt;/strong&gt;. If the runtime and gateway can identify stable prefixes, they can avoid recomputing expensive context. If they cannot, every tool loop becomes a fresh bill.&lt;/p&gt;
 &lt;p&gt;This is the subtle NVIDIA advantage I would pay attention to: the company is not only building faster kernels. It is building a memory and routing story around the workload that agents actually create.&lt;/p&gt;
-&lt;h2&gt;What to build&lt;span class="hx:absolute hx:-mt-20" id="what-to-build"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-to-build"&gt;What to build&lt;span class="hx:absolute hx:-mt-20" id="what-to-build"&gt;&lt;/span&gt;
 &lt;a href="#what-to-build" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;An agent-ready gateway should provide:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;workflow-level token budgets&lt;/li&gt;
@@ -414,10 +414,10 @@ data-copied-label="Copied!"
 &lt;p&gt;The funny thing is that many teams will rediscover this by accident. They will ship an agent, celebrate the demo, then wonder why cost and latency look like someone spilled coffee on the graph. The answer will be in the execution tree.&lt;/p&gt;
 &lt;p&gt;The model is not the whole system anymore. The agent runtime is the system. The gateway is where that runtime touches infrastructure. Make it boring, observable, and slightly paranoid.&lt;/p&gt;
 &lt;p&gt;That is how you keep the road trip from turning into an expense report with a steering wheel.&lt;/p&gt;
-&lt;h2&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="sources-and-receipts"&gt;Sources and receipts&lt;span class="hx:absolute hx:-mt-20" id="sources-and-receipts"&gt;&lt;/span&gt;
 &lt;a href="#sources-and-receipts" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;OpenAI agent infrastructure: &lt;a href="https://openai.com/index/equip-responses-api-computer-environment"target="_blank" rel="noopener"&gt;Responses API computer environment&lt;/a&gt; and &lt;a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk"target="_blank" rel="noopener"&gt;Agents SDK evolution&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;MCP protocol and tool safety: &lt;a href="https://modelcontextprotocol.io/specification/draft"target="_blank" rel="noopener"&gt;MCP specification&lt;/a&gt; and &lt;a href="https://modelcontextprotocol.io/specification/draft/server/tools"target="_blank" rel="noopener"&gt;MCP tools specification&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;NVIDIA agentic inference and cache behavior: &lt;a href="https://developer.nvidia.com/blog/full-stack-optimizations-for-agentic-inference-with-nvidia-dynamo/"target="_blank" rel="noopener"&gt;Full-stack optimizations for agentic inference with Dynamo&lt;/a&gt; and &lt;a href="https://developer.nvidia.com/blog/introducing-new-kv-cache-reuse-optimizations-in-nvidia-tensorrt-llm/"target="_blank" rel="noopener"&gt;TensorRT-LLM KV cache reuse optimizations&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Kubernetes AI gateway direction: &lt;a href="https://kubernetes.io/blog/2026/03/09/announcing-ai-gateway-wg/"target="_blank" rel="noopener"&gt;AI Gateway Working Group announcement&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;OpenAI agent infrastructure: &lt;a href="https://openai.com/index/equip-responses-api-computer-environment" target="_blank" rel="noopener"&gt;Responses API computer environment&lt;/a&gt; and &lt;a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk" target="_blank" rel="noopener"&gt;Agents SDK evolution&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;MCP protocol and tool safety: &lt;a href="https://modelcontextprotocol.io/specification/draft" target="_blank" rel="noopener"&gt;MCP specification&lt;/a&gt; and &lt;a href="https://modelcontextprotocol.io/specification/draft/server/tools" target="_blank" rel="noopener"&gt;MCP tools specification&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;NVIDIA agentic inference and cache behavior: &lt;a href="https://developer.nvidia.com/blog/full-stack-optimizations-for-agentic-inference-with-nvidia-dynamo/" target="_blank" rel="noopener"&gt;Full-stack optimizations for agentic inference with Dynamo&lt;/a&gt; and &lt;a href="https://developer.nvidia.com/blog/introducing-new-kv-cache-reuse-optimizations-in-nvidia-tensorrt-llm/" target="_blank" rel="noopener"&gt;TensorRT-LLM KV cache reuse optimizations&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Kubernetes AI gateway direction: &lt;a href="https://kubernetes.io/blog/2026/03/09/announcing-ai-gateway-wg/" target="_blank" rel="noopener"&gt;AI Gateway Working Group announcement&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item></channel></rss>

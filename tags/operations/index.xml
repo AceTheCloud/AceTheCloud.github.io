@@ -53,7 +53,7 @@
 &lt;/svg&gt;
 &lt;figcaption&gt;The VP Operations role becomes the company control plane: making speed observable, repeatable, and recoverable.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;The role has changed because the company has changed&lt;span class="hx:absolute hx:-mt-20" id="the-role-has-changed-because-the-company-has-changed"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-role-has-changed-because-the-company-has-changed"&gt;The role has changed because the company has changed&lt;span class="hx:absolute hx:-mt-20" id="the-role-has-changed-because-the-company-has-changed"&gt;&lt;/span&gt;
 &lt;a href="#the-role-has-changed-because-the-company-has-changed" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;AI companies do not scale like classic SaaS companies.&lt;/p&gt;
 &lt;p&gt;The product may change weekly because models change. Infrastructure cost can move faster than revenue if teams do not watch token economics. Customers ask hard questions about data, security, explainability, and reliability before they expand. Talent markets are noisy because everyone now claims to be &amp;ldquo;AI-native.&amp;rdquo; Internal teams use AI tools differently, sometimes brilliantly and sometimes dangerously.&lt;/p&gt;
 &lt;p&gt;This creates a new operating reality:&lt;/p&gt;
@@ -65,7 +65,7 @@
 &lt;li&gt;Governance has to protect the company without killing speed.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The VP Operations has to connect all of this.&lt;/p&gt;
-&lt;h2&gt;1. Build the operating rhythm without creating meeting theater&lt;span class="hx:absolute hx:-mt-20" id="1-build-the-operating-rhythm-without-creating-meeting-theater"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="1-build-the-operating-rhythm-without-creating-meeting-theater"&gt;1. Build the operating rhythm without creating meeting theater&lt;span class="hx:absolute hx:-mt-20" id="1-build-the-operating-rhythm-without-creating-meeting-theater"&gt;&lt;/span&gt;
 &lt;a href="#1-build-the-operating-rhythm-without-creating-meeting-theater" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The first responsibility is cadence.&lt;/p&gt;
 &lt;p&gt;AI companies move quickly, but speed without rhythm becomes noise. The VP Operations should define how the company reviews priorities, customer risk, product progress, hiring, capacity, security, revenue, and spend.&lt;/p&gt;
 &lt;p&gt;The important part is not the number of meetings. It is the quality of decisions those meetings create.&lt;/p&gt;
@@ -79,7 +79,7 @@
 &lt;li&gt;Which decisions are blocked because ownership is unclear?&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The best VP Operations leaders do not add process for its own sake. They remove ambiguity.&lt;/p&gt;
-&lt;h2&gt;2. Turn metrics into a shared language&lt;span class="hx:absolute hx:-mt-20" id="2-turn-metrics-into-a-shared-language"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="2-turn-metrics-into-a-shared-language"&gt;2. Turn metrics into a shared language&lt;span class="hx:absolute hx:-mt-20" id="2-turn-metrics-into-a-shared-language"&gt;&lt;/span&gt;
 &lt;a href="#2-turn-metrics-into-a-shared-language" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every AI company has dashboards. Fewer have shared interpretation.&lt;/p&gt;
 &lt;p&gt;The VP Operations should help the leadership team agree on a small set of metrics that describe the business honestly. For an AI company, that usually means combining business, product, reliability, talent, and cost signals.&lt;/p&gt;
 &lt;figure class="ace-fig"&gt;
@@ -127,7 +127,7 @@
 &lt;p&gt;The warning sign is when each function has its own truth.&lt;/p&gt;
 &lt;p&gt;Sales says enterprise demand is strong. Product says enterprise features are not ready. Engineering says infrastructure costs are rising. Finance says margin is slipping. Customer success says the customers are asking for more handholding. Talent says the hiring plan assumes skills the market cannot supply quickly.&lt;/p&gt;
 &lt;p&gt;The VP Operations has to make these truths visible in one room.&lt;/p&gt;
-&lt;h2&gt;3. Own the talent system as a strategic asset&lt;span class="hx:absolute hx:-mt-20" id="3-own-the-talent-system-as-a-strategic-asset"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="3-own-the-talent-system-as-a-strategic-asset"&gt;3. Own the talent system as a strategic asset&lt;span class="hx:absolute hx:-mt-20" id="3-own-the-talent-system-as-a-strategic-asset"&gt;&lt;/span&gt;
 &lt;a href="#3-own-the-talent-system-as-a-strategic-asset" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;In an AI company, talent strategy cannot be a hiring spreadsheet.&lt;/p&gt;
 &lt;p&gt;The VP Operations should work closely with people, finance, and functional leaders to answer a harder question: what kind of organization are we actually building?&lt;/p&gt;
 &lt;p&gt;That includes:&lt;/p&gt;
@@ -142,7 +142,7 @@
 &lt;p&gt;The companies that scale well will stop hiring only by title. They will hire by workflow.&lt;/p&gt;
 &lt;p&gt;For example, &amp;ldquo;customer success&amp;rdquo; in an AI company may include onboarding, prompt design support, eval interpretation, compliance coordination, usage analysis, and escalation triage. That is not the same job description as five years ago.&lt;/p&gt;
 &lt;p&gt;The VP Operations should help redesign roles before the company solves every problem by adding headcount.&lt;/p&gt;
-&lt;h2&gt;4. Protect customer trust as an operating system, not a slogan&lt;span class="hx:absolute hx:-mt-20" id="4-protect-customer-trust-as-an-operating-system-not-a-slogan"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="4-protect-customer-trust-as-an-operating-system-not-a-slogan"&gt;4. Protect customer trust as an operating system, not a slogan&lt;span class="hx:absolute hx:-mt-20" id="4-protect-customer-trust-as-an-operating-system-not-a-slogan"&gt;&lt;/span&gt;
 &lt;a href="#4-protect-customer-trust-as-an-operating-system-not-a-slogan" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;AI companies sell possibility. Customers buy trust.&lt;/p&gt;
 &lt;p&gt;That trust is built through sales promises, product behavior, documentation, onboarding, support, security reviews, incident response, and renewal conversations. If those pieces are disconnected, the company looks more mature in the pitch than it feels after purchase.&lt;/p&gt;
 &lt;p&gt;The VP Operations should make customer trust operational:&lt;/p&gt;
@@ -154,7 +154,7 @@
 &lt;li&gt;Launch criteria that include customer support readiness, not only product readiness.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;In AI, a vague answer can become a lost deal. &amp;ldquo;The model sometimes does that&amp;rdquo; is not an enterprise operating posture.&lt;/p&gt;
-&lt;h2&gt;5. Make cost discipline a product capability&lt;span class="hx:absolute hx:-mt-20" id="5-make-cost-discipline-a-product-capability"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="5-make-cost-discipline-a-product-capability"&gt;5. Make cost discipline a product capability&lt;span class="hx:absolute hx:-mt-20" id="5-make-cost-discipline-a-product-capability"&gt;&lt;/span&gt;
 &lt;a href="#5-make-cost-discipline-a-product-capability" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;AI cost is not just a finance problem.&lt;/p&gt;
 &lt;p&gt;Token usage, inference architecture, vendor choice, prompt length, retrieval quality, caching, evaluation strategy, support workflows, and customer behavior all affect margin. A VP Operations does not need to become an ML systems engineer, but they do need to make sure the business understands the economics of its own product.&lt;/p&gt;
 &lt;p&gt;The right questions sound like this:&lt;/p&gt;
@@ -166,7 +166,7 @@
 &lt;li&gt;Where would cost cutting damage quality or trust?&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Cost discipline in an AI company should not feel like a freeze. It should feel like better routing.&lt;/p&gt;
-&lt;h2&gt;6. Create governance that helps the business move faster&lt;span class="hx:absolute hx:-mt-20" id="6-create-governance-that-helps-the-business-move-faster"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="6-create-governance-that-helps-the-business-move-faster"&gt;6. Create governance that helps the business move faster&lt;span class="hx:absolute hx:-mt-20" id="6-create-governance-that-helps-the-business-move-faster"&gt;&lt;/span&gt;
 &lt;a href="#6-create-governance-that-helps-the-business-move-faster" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Governance is often introduced too late, after a customer asks for it or a risk event makes it urgent.&lt;/p&gt;
 &lt;p&gt;The VP Operations should help design governance early enough that it becomes a sales advantage and an internal accelerator.&lt;/p&gt;
 &lt;p&gt;Useful governance includes:&lt;/p&gt;
@@ -179,7 +179,7 @@
 &lt;li&gt;What is the escalation path when output quality, privacy, or safety is questioned?&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The best governance is lightweight, clear, and enforced through the way work happens. It should make good decisions easier and risky decisions harder.&lt;/p&gt;
-&lt;h2&gt;7. Design the company for decision speed&lt;span class="hx:absolute hx:-mt-20" id="7-design-the-company-for-decision-speed"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="7-design-the-company-for-decision-speed"&gt;7. Design the company for decision speed&lt;span class="hx:absolute hx:-mt-20" id="7-design-the-company-for-decision-speed"&gt;&lt;/span&gt;
 &lt;a href="#7-design-the-company-for-decision-speed" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;As AI companies grow, they often develop a strange failure mode: everyone is busy, everyone is smart, and decisions still take too long.&lt;/p&gt;
 &lt;p&gt;That happens when ownership is fuzzy.&lt;/p&gt;
 &lt;p&gt;The VP Operations should clarify decision rights. Not every decision needs consensus. Not every disagreement needs a meeting. Not every executive needs to approve every cross-functional choice.&lt;/p&gt;
@@ -235,7 +235,7 @@
 &lt;/svg&gt;
 &lt;figcaption&gt;The first six months should make the company easier to run, not simply more managed.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2&gt;8. Make internal AI adoption useful, not performative&lt;span class="hx:absolute hx:-mt-20" id="8-make-internal-ai-adoption-useful-not-performative"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="8-make-internal-ai-adoption-useful-not-performative"&gt;8. Make internal AI adoption useful, not performative&lt;span class="hx:absolute hx:-mt-20" id="8-make-internal-ai-adoption-useful-not-performative"&gt;&lt;/span&gt;
 &lt;a href="#8-make-internal-ai-adoption-useful-not-performative" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;AI companies can be surprisingly undisciplined about their own AI usage.&lt;/p&gt;
 &lt;p&gt;Some teams automate everything. Some teams avoid the tools. Some produce impressive demos that never become daily habits. Some quietly create risk by pasting sensitive data into tools without clear policy.&lt;/p&gt;
 &lt;p&gt;The VP Operations should help turn internal AI adoption into an operating program:&lt;/p&gt;
@@ -248,7 +248,7 @@
 &lt;li&gt;Shared examples of good prompts, automations, and agent workflows.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The point is not to force everyone to use AI. The point is to help every function understand where AI can improve the work and where human judgment must remain in control.&lt;/p&gt;
-&lt;h2&gt;9. Build recovery muscles before the company needs them&lt;span class="hx:absolute hx:-mt-20" id="9-build-recovery-muscles-before-the-company-needs-them"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="9-build-recovery-muscles-before-the-company-needs-them"&gt;9. Build recovery muscles before the company needs them&lt;span class="hx:absolute hx:-mt-20" id="9-build-recovery-muscles-before-the-company-needs-them"&gt;&lt;/span&gt;
 &lt;a href="#9-build-recovery-muscles-before-the-company-needs-them" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every growing company has incidents. AI companies have extra categories: model behavior shifts, evaluation gaps, vendor outages, unexpected cost spikes, hallucinated customer-facing content, privacy concerns, and workflow automations that do the wrong thing quickly.&lt;/p&gt;
 &lt;p&gt;The VP Operations should help build recovery capability:&lt;/p&gt;
 &lt;ul&gt;
@@ -259,7 +259,7 @@
 &lt;li&gt;Clear ownership for follow-up work.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The goal is not perfection. The goal is fast detection, honest communication, and visible learning.&lt;/p&gt;
-&lt;h2&gt;10. Protect culture while increasing pace&lt;span class="hx:absolute hx:-mt-20" id="10-protect-culture-while-increasing-pace"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="10-protect-culture-while-increasing-pace"&gt;10. Protect culture while increasing pace&lt;span class="hx:absolute hx:-mt-20" id="10-protect-culture-while-increasing-pace"&gt;&lt;/span&gt;
 &lt;a href="#10-protect-culture-while-increasing-pace" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Operations has a cultural role.&lt;/p&gt;
 &lt;p&gt;A company can be fast and thoughtful. It can be ambitious and humane. It can use AI aggressively and still respect customers, employees, and risk. But those outcomes do not happen by accident.&lt;/p&gt;
 &lt;p&gt;The VP Operations helps define what the company rewards:&lt;/p&gt;
@@ -272,14 +272,14 @@
 &lt;li&gt;Focus over constant context switching.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Culture is not only values on a page. It is what the operating system makes easy.&lt;/p&gt;
-&lt;h2&gt;The traps to avoid&lt;span class="hx:absolute hx:-mt-20" id="the-traps-to-avoid"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="the-traps-to-avoid"&gt;The traps to avoid&lt;span class="hx:absolute hx:-mt-20" id="the-traps-to-avoid"&gt;&lt;/span&gt;
 &lt;a href="#the-traps-to-avoid" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;There are a few traps that can make the role smaller than it should be.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Becoming the meeting owner instead of the operating architect.&lt;/strong&gt; The value is not in running the meeting. The value is in making the decision better.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Treating AI as only a product issue.&lt;/strong&gt; AI affects pricing, hiring, support, security, procurement, onboarding, and internal productivity.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Optimizing for control at the expense of trust.&lt;/strong&gt; Great operators create visibility and accountability without making talented people feel managed by paperwork.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Letting metrics become decoration.&lt;/strong&gt; If a metric never changes a decision, remove it.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Hiring before redesigning work.&lt;/strong&gt; Some scaling problems need people. Some need clearer ownership, better tools, or fewer handoffs.&lt;/p&gt;
-&lt;h2&gt;What great looks like&lt;span class="hx:absolute hx:-mt-20" id="what-great-looks-like"&gt;&lt;/span&gt;
+&lt;h2 data-hextra-search-id="what-great-looks-like"&gt;What great looks like&lt;span class="hx:absolute hx:-mt-20" id="what-great-looks-like"&gt;&lt;/span&gt;
 &lt;a href="#what-great-looks-like" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A great VP Operations in an AI company makes the company feel calmer without making it slower.&lt;/p&gt;
 &lt;p&gt;Customers get clearer promises. Teams know what matters. Leaders see tradeoffs earlier. Hiring gets sharper. AI adoption becomes practical. Risk is handled before it becomes drama. Costs are visible enough to manage. Decisions move faster because ownership is clear.&lt;/p&gt;
 &lt;p&gt;That is the real job.&lt;/p&gt;
